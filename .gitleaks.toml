@@ -82,3 +82,8 @@ regexes = ['''^whisper-[a-z0-9.-]+$''']
 description = "aria-keyshortcuts attribute values are keyboard shortcuts, not keys"
 regexTarget = "match"
 regexes = ['''^aria-keyshortcuts="[^"]*"$''']
+
+[[allowlists]]
+description = "Browser storage key names (intelliai.sidebarWidth and the like) are not keys"
+regexTarget = "match"
+regexes = ['''_KEY = "intelliai\.[A-Za-z][A-Za-z0-9.]*"''']
