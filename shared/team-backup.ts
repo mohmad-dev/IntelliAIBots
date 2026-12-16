@@ -197,7 +197,7 @@ export function parseTeamBackup(input: unknown): TeamBackup {
   for (const routine of backup.routines) {
     if (!bots.has(routine.botId)) throw new Error("Invalid backup: unknown routine bot");
     if (routine.target === "room-goal") {
-      if (routine.runOn !== "intelliai") throw new Error("Invalid backup: room goals must run on this computer");
+      if (routine.runOn !== "maus") throw new Error("Invalid backup: room goals must run on this computer");
       const group = backup.groups.find((candidate) => candidate.key === routine.groupId);
       if (routine.groupId !== undefined && (!groups.has(routine.groupId) || !group || group.dm || !group.memberIds.includes(routine.botId))) {
         throw new Error("Invalid backup: unknown routine room or coordinator");

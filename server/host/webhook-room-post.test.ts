@@ -19,7 +19,7 @@ const trigger = {
   name: "Ops brief",
   prompt: "",
   botId: "intelliai-1",
-  runOn: "intelliai",
+  runOn: "maus",
   delivery: "post",
   groupId: "room-1",
   enabled: true,

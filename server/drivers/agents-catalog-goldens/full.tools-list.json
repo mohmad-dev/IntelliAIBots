@@ -1765,10 +1765,10 @@
           "run_on": {
             "type": "string",
             "enum": [
-              "intelliai",
+              "maus",
               "box"
             ],
-            "description": "Omit normally: intelliai (default) = the bot's configured computer, INCLUDING a self-hosted VPS; box = its cloud computer."
+            "description": "Omit normally: maus (default) = the bot's configured computer, INCLUDING a self-hosted VPS; box = its cloud computer."
           },
           "timeout_minutes": {
             "type": "integer",

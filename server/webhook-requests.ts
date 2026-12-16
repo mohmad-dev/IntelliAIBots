@@ -46,7 +46,7 @@ const INSTRUCTIONS_MAX = 20_000;
 const definitionSchema = z.object({
   name: z.string().trim().min(1, "A webhook trigger needs a name").max(NAME_MAX),
   instructions: z.string().trim().max(INSTRUCTIONS_MAX).default(""),
-  runOn: runOnSchema.default("intelliai"),
+  runOn: runOnSchema.default("maus"),
   eventTypes: z.array(z.string().trim().min(1).max(200)).max(20).optional(),
   payloadFilter: z.record(z.string().trim().min(1).max(200), z.string().trim().max(200)).optional(),
   sameConversation: z.boolean().optional(),
