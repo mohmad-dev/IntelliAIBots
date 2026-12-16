@@ -62,7 +62,7 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
   var MODULES = ${scriptJson(JSX_PAGE_MODULES)};
   var OPTIONS = ${scriptJson(JSX_TRANSFORM_OPTIONS)};
   var html = doc.documentElement;
-  var mount = doc.getElementById("intelliai-root");
+  var mount = doc.getElementById("mausbot-root");
   if (!html.getAttribute("data-theme")) {
     var dark = win.matchMedia && win.matchMedia("(prefers-color-scheme: dark)");
     var follow = function () { html.setAttribute("data-theme", dark && dark.matches ? "dark" : "light"); };
@@ -234,7 +234,7 @@ const BASE_STYLE = [
   "html,body{margin:0}",
   "body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary,#1d1d1f);",
   "background:var(--color-background-primary,#fff);-webkit-font-smoothing:antialiased}",
-  "#intelliai-root:empty::before{content:\"Loading\\2026\";display:block;box-sizing:border-box;min-height:100vh;padding:24px;font:14px/20px system-ui,sans-serif;opacity:.6}",
+  "#mausbot-root:empty::before{content:\"Loading\\2026\";display:block;box-sizing:border-box;min-height:100vh;padding:24px;font:14px/20px system-ui,sans-serif;opacity:.6}",
   ".intelliai-problem{position:fixed;inset:12px;overflow:auto;z-index:2147483646;border-radius:12px;padding:16px 18px;",
   "font:14px/1.5 system-ui,sans-serif;background:#fff6f5;color:#5c1712;border:1px solid #f3c2bd;box-shadow:0 8px 24px rgba(0,0,0,.12)}",
   "[data-theme=dark] .intelliai-problem{background:#2a1513;color:#ffd9d4;border-color:#6b2a24}",
@@ -257,7 +257,7 @@ function shell(input: { title: string; head: string; boot: string }): string {
     `<style type="text/tailwindcss">${TAILWIND_SETUP}</style>`,
     `<style>${BASE_STYLE}</style>`,
     input.head,
-    "</head><body><div id=\"intelliai-root\"></div>",
+    "</head><body><div id=\"mausbot-root\"></div>",
     `<script type="module">${input.boot}</script>`,
     "</body></html>",
   ].join("");

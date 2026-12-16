@@ -30,13 +30,13 @@ async function doctorOnce(ctx: VerbContext): Promise<VerbOutcome> {
   const availableCount = typeof models?.counted === "number" ? models.counted : availableEngines.length;
   const quietly = <T>(read: Promise<T>) => read.catch(() => null);
   const [server, session, config] = await Promise.all([
-    quietly(client.json<Rec>("/.well-known/intelliai/environment")),
+    quietly(client.json<Rec>("/.well-known/openmausbot/environment")),
     quietly(client.json<Rec>("/api/auth/session")),
     quietly(client.json<Rec>("/api/config")),
   ]);
   const problems: string[] = [];
   const warnings: string[] = [];
-  const isOmb = health.app === "intelliai";
+  const isOmb = health.app === "openmausbot";
   if (!isOmb) problems.push(`${client.baseUrl} answered, but it is not IntelliAI`);
   const tooOld = Boolean(server) && server!.capabilities?.jobs !== true;
   if (tooOld) problems.push(`IntelliAI ${server!.version ?? "(unknown version)"} is too old for the headless commands: it cannot report a conversation's job`);

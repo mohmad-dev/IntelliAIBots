@@ -58,7 +58,7 @@ case "$*" in
   *channels/stable.json*) [ "\${FAKE_STABLE_CODE:-404}" = 000 ] && { printf 000; exit 7; }; printf '%s' "\${FAKE_STABLE_BODY:-}" >"$out"; printf '%s' "\${FAKE_STABLE_CODE:-404}" ;;
   *releases/latest*) printf '{"tag_name": "v0.1.151"}' ;;
   */deploy/update.sh*) echo "# the updater; it reads podman.unit" >"$out" ;;
-  */api/health*) [ -f "$FAKE/active" ] && echo '{"app":"intelliai"}' ;;
+  */api/health*) [ -f "$FAKE/active" ] && echo '{"app":"openmausbot"}' ;;
   *) exit 22 ;;
 esac`,
 };

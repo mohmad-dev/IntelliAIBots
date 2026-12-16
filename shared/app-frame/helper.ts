@@ -9,6 +9,8 @@
 //     room: boolean,                    // shown in a room: send and setContext resolve and do nothing
 //   }
 //
+// `window.mausbot` is the same object, and the mount stays `#mausbot-root`: pages written before the rename use them.
+//
 // Outside a room it also reports the person's text selection (intelliai/notifications/selection), so the host can
 // offer to cite it in the chat's composer. Everywhere it reports whether the page, as rendered, opens with a heading
 // (intelliai/notifications/heading), so the host's card knows whether to put the page's title above it.
@@ -225,7 +227,7 @@ const helperSource = (room: boolean) => `(function () {
         var found = opensWithHeading(window, document);
         if (found !== null || last !== undefined) return send(found === true);
         if (waiting !== null) return;
-        var mount = document.getElementById("intelliai-root");
+        var mount = document.getElementById("mausbot-root");
         var drawing = Boolean(mount) && !mount.firstChild;
         if (drawing) notify("${APP_HEADING_METHOD}", { heading: null });
         waiting = setTimeout(function () { waiting = null; send(false); }, drawing ? ${HEADING_DRAWING_MS} : ${HEADING_WAIT_MS});
@@ -306,6 +308,7 @@ const helperSource = (room: boolean) => `(function () {
     }).then(function () {});
   };
   Object.defineProperty(window, "intelliai", { value: api, enumerable: true });
+  Object.defineProperty(window, "mausbot", { value: api });
 })();`;
 
 export const APP_HELPER_SOURCE = helperSource(false);

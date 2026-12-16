@@ -269,7 +269,7 @@ contains "$OUT/update.txt" "Updated from $OLD_VERSION to $NEW_VERSION." "the upd
 new_image=$(sed -n 's/^Image=//p' "$UNIT")
 { [ "$new_image" != "$image" ] && grep -qx "OMB_IMAGE=$new_image" "$DIR/.env"; } || fail "the unit and .env do not name the new image"
 [ "$(podman inspect -f '{{.Image}}' intelliai)" = "$(podman image inspect -f '{{.Id}}' "$new_image")" ] || fail "the server does not run the new image"
-in_server sh -c 'curl -sf http://127.0.0.1:8799/.well-known/intelliai/environment' | grep -q "\"version\":\"$NEW_VERSION\"" || fail "the server does not say it is $NEW_VERSION"
+in_server sh -c 'curl -sf http://127.0.0.1:8799/.well-known/openmausbot/environment' | grep -q "\"version\":\"$NEW_VERSION\"" || fail "the server does not say it is $NEW_VERSION"
 in_server intelliai bots --json | grep -q Probe || fail "the bot made before the update is gone"
 podman volume ls -q | grep -q "^intelliai_data-before-update-" || fail "no copy of the data was kept"
 finding "update: $OLD_VERSION -> $NEW_VERSION by digest, data copied to a Podman volume first, the bot made before it still there"

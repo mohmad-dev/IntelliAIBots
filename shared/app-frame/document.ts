@@ -39,10 +39,11 @@ export function buildSrcdoc(input: { html: string; csp: string; botHelper?: bool
   return `${head}${base}${helper}${stripDocumentPreamble(input.html)}`;
 }
 
-/** `window.intelliai` on a published page, where no chat answers it: send and setContext do nothing, open opens a tab. */
+/** `window.intelliai` on a published page, where no chat answers it: send and setContext do nothing, open opens a tab. Pages
+ * published before the rename call it `window.mausbot`. */
 const PUBLISHED_INTELLIAI = "window.intelliai={theme:matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\"," +
   "send:function(){return Promise.resolve()},setContext:function(){return Promise.resolve()}," +
-  "open:function(u){window.open(String(u),\"_blank\",\"noopener\");return Promise.resolve()}};";
+  "open:function(u){window.open(String(u),\"_blank\",\"noopener\");return Promise.resolve()}};window.mausbot=window.intelliai;";
 
 /** A bot's HTML page as a published page serves it: the theme colours the chat would give it, and a quiet intelliai. */
 export function publishedBotHtml(html: string): string {

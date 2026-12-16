@@ -783,3 +783,21 @@ describe("stop while an advertisement is still binding", () => {
     expect(responder.advertising).toBe(false);
   });
 });
+
+describe("a service with an older type too", () => {
+  const both: ServiceInfo = { ...service, alsoTypes: ["_openmausbot._tcp"] };
+  const LEGACY_SERVICE_NAME = "_openmausbot._tcp.local";
+
+  it("answers a browse for the older type, as phones from before the rename send it", () => {
+    const { answers, additionals } = answersFor(decodeMessage(query(LEGACY_SERVICE_NAME, TYPE.PTR))!, both);
+    expect(answers).toEqual([expect.objectContaining({ type: TYPE.PTR, data: "Milind's computer._openmausbot._tcp.local" })]);
+    expect(additionals).toContainEqual(expect.objectContaining({ type: TYPE.SRV, data: { port: 8800, target: service.host } }));
+  });
+
+  it("still answers the current type, and announces both with one set of addresses", () => {
+    expect(answersFor(decodeMessage(query(SERVICE_NAME, TYPE.PTR))!, both).answers[0]).toMatchObject({ data: INSTANCE });
+    const records = announcement(both);
+    expect(records.filter((record) => record.type === TYPE.PTR).map((record) => record.name).sort()).toEqual([LEGACY_SERVICE_NAME, SERVICE_NAME].sort());
+    expect(records.filter((record) => record.type === TYPE.A)).toHaveLength(1);
+  });
+});

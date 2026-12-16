@@ -63,7 +63,7 @@ function serverHandler(sessions: SessionRegistry, relay: () => PhoneRelay | null
       return;
     }
     const gate = resolveRequestAuth(req, { sessions, cookieName: "omb_session", streamPath: "/api/events", url });
-    if (url.pathname === "/api/health" && !gate.auth) return send(200, { app: "intelliai" });
+    if (url.pathname === "/api/health" && !gate.auth) return send(200, { app: "openmausbot" });
     if (!gate.auth) return send(gate.status, { error: gate.error });
     return send(200, { kind: gate.auth.kind, id: gate.auth.kind === "session" ? gate.auth.session.id : null, source: requestSource(req), host: req.headers.host, via: gate.auth.kind === "session" ? gate.auth.via : null });
   };
@@ -168,7 +168,7 @@ describe("phones through IntelliAI Relay on a server", () => {
     await waitFor(() => server.relay.admitted(b64u(server.hostId)).has(admissionHash(admission(credentialHash(opened.credential), server.hostId))));
 
     const session = await waitFor(() => viaRelay(server, k, opened.credential).catch(() => null), 6_000);
-    expect(json(await http(session, "GET", "/api/health"))).toEqual({ app: "intelliai" });
+    expect(json(await http(session, "GET", "/api/health"))).toEqual({ app: "openmausbot" });
     expect(await http(session, "GET", "/api/auth/session").then((reply) => [reply.status, json(reply).error])).toEqual([401, "pair this phone first"]);
 
     const paired = await http(session, "POST", "/api/pair", { body: JSON.stringify({ credential: opened.credential, deviceName: "Pixel" }), headers: { "content-type": "application/json" } });

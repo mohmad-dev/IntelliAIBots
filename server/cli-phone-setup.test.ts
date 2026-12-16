@@ -63,7 +63,7 @@ describe("phone origin validation", () => {
     "https://[::ffff:0.0.0.0]", "https://user:password@intelliai.example", "https://intelliai.example/pair",
     "https://intelliai.example/?token=secret", "https://intelliai.example/#code=ABCD-EFGH-JKLM",
     "https://intelliai.example/?", "https://intelliai.example/#", "https://intelliai.\nexample",
-    "https://intelliai.example\\private", "intelliai://pair?token=secret",
+    "https://intelliai.example\\private", "openmausbot://pair?token=secret",
   ])("rejects a local, credential-bearing or non-origin input: %s", (input) => {
     expect(normalizePhoneOrigin(input)).toBeNull();
   });

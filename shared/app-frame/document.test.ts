@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { BOT_HTML_CSP, mcpAppCsp } from "./csp.ts";
-import { botHtmlDocument, buildSrcdoc, CSP_META_PREFIX, mcpAppDocument, stripDocumentPreamble } from "./document.ts";
+import { botHtmlDocument, buildSrcdoc, CSP_META_PREFIX, mcpAppDocument, publishedBotHtml, stripDocumentPreamble } from "./document.ts";
 import { APP_HELPER_SOURCE, APP_ROOM_HELPER_SOURCE, APP_THEME_STYLE } from "./helper.ts";
 import { APP_POINT_SOURCE } from "./point.ts";
 
@@ -90,5 +90,16 @@ describe("documents", () => {
     expect(doc.csp).toBe(mcpAppCsp(network));
     expect(doc.srcdoc).toBe(`${CSP_META_PREFIX}${mcpAppCsp(network)}"><html><body>app</body></html>`);
     expect(doc).toMatchObject({ tool: { name: "create_view" }, toolInput: { a: 1 }, network });
+  });
+});
+
+describe("a published bot page", () => {
+  it("answers to window.mausbot too, as pages published before the rename call it", () => {
+    const script = /<script>(.*?)<\/script>/s.exec(publishedBotHtml("<p>hi</p>"))![1];
+    const matchMedia = () => ({ matches: false });
+    const page: Record<string, unknown> = {};
+    new Function("window", "matchMedia", script)(page, matchMedia);
+    expect(page.intelliai).toBeTypeOf("object");
+    expect(page.mausbot).toBe(page.intelliai);
   });
 });

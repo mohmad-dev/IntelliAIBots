@@ -308,7 +308,7 @@ export function systemProbe(): HostProbe {
     async serverAnswers(port) {
       try {
         const response = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(2_000) });
-        return ((await response.json()) as { app?: unknown }).app === "intelliai";
+        return ((await response.json()) as { app?: unknown }).app === "openmausbot";
       } catch {
         return false;
       }

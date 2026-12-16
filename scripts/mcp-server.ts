@@ -95,7 +95,7 @@ export async function probeBaseUrls(candidates: string[]): Promise<string> {
       const health = await fetchJson(`${candidate}/api/health`, {
         signal: AbortSignal.timeout(Math.min(requestTimeoutMs(), 2_000)),
       });
-      if (health?.app !== "intelliai") {
+      if (health?.app !== "openmausbot") {
         failures.push(`${candidate} answered, but it was not IntelliAI`);
         continue;
       }
@@ -802,11 +802,11 @@ export async function handleToolCall(
   switch (name) {
     case "get_system_health": {
       const res = await fetcher("/api/health");
-      if (res?.app !== "intelliai") throw new Error("The configured endpoint is not an IntelliAI server");
+      if (res?.app !== "openmausbot") throw new Error("The configured endpoint is not an IntelliAI server");
       return {
         status: "connected",
         endpoint: discoveredBaseUrl ?? OMB_BASE_URL,
-        app: "intelliai",
+        app: "openmausbot",
         packaged: Boolean(res.static),
       };
     }

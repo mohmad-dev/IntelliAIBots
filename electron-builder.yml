@@ -4,7 +4,7 @@ artifactName: IntelliAI-${version}-${arch}.${ext}
 
 protocols:
   - name: IntelliAI package install
-    schemes: [intelliai]
+    schemes: [intelliai, openmausbot]
 
 # In-app auto-update reads latest-mac.yml + the .zip (macOS) or latest.yml +
 # the NSIS .exe (Windows) from the PUBLIC releases in this source repo.
@@ -139,6 +139,7 @@ mac:
     NSLocalNetworkUsageDescription: IntelliAI connects to your phones and your other computers on this network and on Tailscale.
     NSBonjourServices:
       - _intelliai._tcp
+      - _openmausbot._tcp
     NSScreenCaptureUsageDescription: IntelliAI uses Screen Recording so bots can see this Mac before acting.
     NSDownloadsFolderUsageDescription: IntelliAI looks in Downloads for the file your Grok Bot saved when you move it here.
   # Notarization runs manually after the build (notarytool + staple),

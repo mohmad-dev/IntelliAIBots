@@ -243,6 +243,8 @@ export interface ServiceInfo {
   name: string;
   /** e.g. "_intelliai._tcp" */
   type: string;
+  /** Other types the same service answers to, e.g. "_openmausbot._tcp", which phones from before the rename browse. */
+  alsoTypes?: string[];
   port: number;
   /** the name our A records claim, e.g. "intelliai-1a2b3c4d.local" */
   host: string;
@@ -285,9 +287,15 @@ export function serviceRecords(service: ServiceInfo) {
   };
 }
 
+function eachType(service: ServiceInfo): ServiceInfo[] {
+  return [service, ...(service.alsoTypes ?? []).map((type) => ({ ...service, type, alsoTypes: undefined }))];
+}
+
 export function announcement(service: ServiceInfo): ResourceRecord[] {
-  const { ptr, srv, txt, addresses } = serviceRecords(service);
-  return [ptr, srv, txt, ...addresses];
+  return dedupe(eachType(service).flatMap((typed) => {
+    const { ptr, srv, txt, addresses } = serviceRecords(typed);
+    return [ptr, srv, txt, ...addresses];
+  }));
 }
 
 /** A PTR question is answered with SRV, TXT and A in the additional section
@@ -297,10 +305,17 @@ export function answersFor(
   service: ServiceInfo,
 ): { answers: ResourceRecord[]; additionals: ResourceRecord[] } {
   if (message.response) return { answers: [], additionals: [] };
-  const { serviceName, instance, ptr, srv, txt, addresses } = serviceRecords(service);
   const answers: ResourceRecord[] = [];
   const additionals: ResourceRecord[] = [];
 
+  for (const typed of eachType(service)) answerAs(message, typed, answers, additionals);
+
+  const deduped = dedupe(answers);
+  return { answers: deduped, additionals: dedupe(additionals, deduped) };
+}
+
+function answerAs(message: DnsMessage, service: ServiceInfo, answers: ResourceRecord[], additionals: ResourceRecord[]): void {
+  const { serviceName, instance, ptr, srv, txt, addresses } = serviceRecords(service);
   for (const question of message.questions) {
     const name = question.name.toLowerCase();
     const asks = (type: number) => question.type === type || question.type === TYPE.ANY;
@@ -320,9 +335,6 @@ export function answersFor(
       answers.push(...addresses);
     }
   }
-
-  const deduped = dedupe(answers);
-  return { answers: deduped, additionals: dedupe(additionals, deduped) };
 }
 
 

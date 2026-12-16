@@ -45,7 +45,7 @@ afterEach(() => {
 });
 
 async function start(source: string, more: Record<string, unknown> = {}) {
-  document.body.innerHTML = "<div id=\"intelliai-root\"></div>";
+  document.body.innerHTML = "<div id=\"mausbot-root\"></div>";
   const problems: Problem[] = [];
   const loads: string[] = [];
   const root = await runtime({
@@ -56,7 +56,7 @@ async function start(source: string, more: Record<string, unknown> = {}) {
   }) as { unmount(): void } | null;
   if (root) roots.push(root);
   await new Promise((resolve) => setTimeout(resolve, 30));
-  return { problems, loads, overlay: document.querySelector<HTMLElement>("[data-page-problem]"), rendered: document.getElementById("intelliai-root")! };
+  return { problems, loads, overlay: document.querySelector<HTMLElement>("[data-page-problem]"), rendered: document.getElementById("mausbot-root")! };
 }
 
 const PRICING = `import { useState } from "react";

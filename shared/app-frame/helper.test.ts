@@ -208,6 +208,15 @@ describe("the bot-page helper", () => {
     expect(() => { "use strict"; (page.frame as { intelliai: unknown }).intelliai = {}; }).toThrow();
     expect(page.intelliai()).toBe(original);
   });
+
+  it("answers to window.mausbot too, as pages written before the rename call it, and that name cannot be replaced either", async () => {
+    const page = boot();
+    await expect.poll(() => page.bridge.initialized).toBe(true);
+    const frame = page.frame as { mausbot: unknown };
+    expect(frame.mausbot).toBe(page.intelliai());
+    expect(() => { "use strict"; frame.mausbot = {}; }).toThrow();
+    expect(frame.mausbot).toBe(page.intelliai());
+  });
 });
 
 describe("the text the person selects in a bot page", () => {

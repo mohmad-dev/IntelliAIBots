@@ -70,11 +70,12 @@ test("the wrong kind of code says what it is, in either field", () => {
 });
 
 test("app links naming a server are read; a phone's link to a computer is named", () => {
-  const parsed = parseServerInput(`intelliai://pair?address=${encodeURIComponent("https://intelliai.example.com")}&code=${CODE}`);
+  const parsed = parseServerInput(`openmausbot://pair?address=${encodeURIComponent("https://intelliai.example.com")}&code=${CODE}`);
   assert.deepEqual(parsed, { ok: true, candidates: ["https://intelliai.example.com"], code: CODE, credential: null });
   const token = `omb_pair_${"b".repeat(43)}`;
-  assert.equal(parseServerInput(`intelliai://pair?address=${encodeURIComponent("http://192.168.1.20:8799")}&token=${token}`).credential, token);
-  assert.equal(parseServerInput("intelliai://pair?address=192.168.1.20&port=8810&token=x").problem, "phoneLink");
+  assert.equal(parseServerInput(`openmausbot://pair?address=${encodeURIComponent("http://192.168.1.20:8799")}&token=${token}`).credential, token);
+  assert.equal(parseServerInput("openmausbot://pair?address=192.168.1.20&port=8810&token=x").problem, "phoneLink");
+  assert.deepEqual(parseServerInput(`intelliai://pair?address=${encodeURIComponent("https://intelliai.example.com")}&code=${CODE}`), parsed);
 });
 
 test("anything that is not a server address is refused", () => {
