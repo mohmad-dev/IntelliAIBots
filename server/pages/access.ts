@@ -14,7 +14,7 @@ export type PagesAccess =
   | { kind: "desktop"; url: string; token: string }
   | { kind: "home"; url: string; machineId: string; secret: string };
 
-/** Must match openmaus-cloud server/cloud-pages.ts `homeSignature`: each Admin route signs over a label of its own
+/** Must match intelliai-cloud server/cloud-pages.ts `homeSignature`: each Admin route signs over a label of its own
  * (`omb-pages-v1` for page tokens, `omb-community-v1` for community submissions). */
 export function pagesHomeSignature(secret: string, machineId: string, timestamp: string, nonce: string, body: string, label = "omb-pages-v1"): string {
   const bodyHash = createHash("sha256").update(body).digest("base64url");
@@ -48,10 +48,10 @@ function adminUrl(value: unknown): string | null {
   }
 }
 
-/** `{ type: "openmausbot:included-pages", access: { url, token } | null }` from the desktop's main process. True when it
+/** `{ type: "intelliai:included-pages", access: { url, token } | null }` from the desktop's main process. True when it
  * was one (then applied), false for any other message; a malformed one throws and changes nothing. */
 export function applyIncludedPagesMessage(message: unknown): boolean {
-  if (!message || typeof message !== "object" || (message as { type?: unknown }).type !== "openmausbot:included-pages") return false;
+  if (!message || typeof message !== "object" || (message as { type?: unknown }).type !== "intelliai:included-pages") return false;
   const access = (message as { access?: unknown }).access;
   if (access === null) {
     desktopPages = null;

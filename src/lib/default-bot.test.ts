@@ -9,39 +9,39 @@ vi.mock("../../shared/edition", async (original) => ({ ...await original<typeof 
 const bot = (id: string, fields: DefaultBotFields = {}): DefaultBotFields & { id: string } => ({ id, ...fields });
 
 describe("IntelliAI in the sidebar", () => {
-  it("leaves out a IntelliAI whose Show switch is off, and on a Team Cloud other people's, but keeps the viewer's own", () => {
+  it("leaves out an IntelliAI whose Show switch is off, and on a Team Cloud other people's, but keeps the viewer's own", () => {
     const bots = [
-      bot("maus", { defaultBot: {} }),
-      bot("ada-maus", { defaultBot: { person: "ada@example.com" } }),
-      bot("bea-maus", { defaultBot: { person: "bea@example.com" } }),
+      bot("intelliai", { defaultBot: {} }),
+      bot("ada-intelliai", { defaultBot: { person: "ada@example.com" } }),
+      bot("bea-intelliai", { defaultBot: { person: "bea@example.com" } }),
       bot("writer"),
     ];
     const shown = (viewerEmail: string | null) => partitionSidebarBots(bots, { viewerEmail }).unsectionedBots.map((entry) => entry.id);
-    expect(shown("ada@example.com")).toEqual(["maus", "ada-maus", "writer"]);
-    expect(shown(null)).toEqual(["maus", "writer"]);
-    bots[0] = bot("maus", { defaultBot: {}, sidebarHidden: true });
+    expect(shown("ada@example.com")).toEqual(["intelliai", "ada-intelliai", "writer"]);
+    expect(shown(null)).toEqual(["intelliai", "writer"]);
+    bots[0] = bot("intelliai", { defaultBot: {}, sidebarHidden: true });
     expect(shown(null)).toEqual(["writer"]);
     expect(hiddenFromSidebar(bots[0]!, null)).toBe(true);
     expect(someoneElsesDefaultBot(bots[2]!, "ADA@example.com".toLowerCase())).toBe(true);
   });
 
   it("finds the viewer's own IntelliAI: their own on a team, the place's otherwise, none until the viewer is known", () => {
-    const team = [bot("ada-maus", { defaultBot: { person: "ada@example.com" } }), bot("writer")];
+    const team = [bot("ada-intelliai", { defaultBot: { person: "ada@example.com" } }), bot("writer")];
     expect(myDefaultBot(team, undefined)).toBeUndefined();
-    expect(myDefaultBot(team, "ada@example.com")?.id).toBe("ada-maus");
+    expect(myDefaultBot(team, "ada@example.com")?.id).toBe("ada-intelliai");
     expect(myDefaultBot(team, "bea@example.com")).toBeUndefined();
-    const place = [bot("writer"), bot("maus", { defaultBot: {} })];
-    expect(myDefaultBot(place, null)?.id).toBe("maus");
-    expect(myDefaultBot(place, "owner@example.com")?.id).toBe("maus");
+    const place = [bot("writer"), bot("intelliai", { defaultBot: {} })];
+    expect(myDefaultBot(place, null)?.id).toBe("intelliai");
+    expect(myDefaultBot(place, "owner@example.com")?.id).toBe("intelliai");
   });
 });
 
 describe("IntelliAI's identity is its mark, never its name", () => {
   it("keeps finding a renamed IntelliAI for the Settings switch and the sidebar, and keeps it out of the list while its welcome is open", () => {
-    const bots = [bot("writer"), { ...bot("maus", { defaultBot: {} }), name: "Jarvis" }];
-    expect(myDefaultBot(bots, null)?.id).toBe("maus");
-    expect(partitionSidebarBots(bots, { viewerEmail: null }).unsectionedBots.map((entry) => entry.id)).toEqual(["writer", "maus"]);
-    expect(partitionSidebarBots(bots, { viewerEmail: null, welcoming: "maus" }).unsectionedBots.map((entry) => entry.id)).toEqual(["writer"]);
+    const bots = [bot("writer"), { ...bot("intelliai", { defaultBot: {} }), name: "Jarvis" }];
+    expect(myDefaultBot(bots, null)?.id).toBe("intelliai");
+    expect(partitionSidebarBots(bots, { viewerEmail: null }).unsectionedBots.map((entry) => entry.id)).toEqual(["writer", "intelliai"]);
+    expect(partitionSidebarBots(bots, { viewerEmail: null, welcoming: "intelliai" }).unsectionedBots.map((entry) => entry.id)).toEqual(["writer"]);
   });
 });
 
@@ -73,47 +73,47 @@ describe("what IntelliAI offers to set up", () => {
 });
 
 describe("the first run's Chief step", () => {
-  const maus = { id: "maus", defaultBot: {}, chiefOfStaff: true };
+  const intelliai = { id: "intelliai", defaultBot: {}, chiefOfStaff: true };
 
-  it("shows for a IntelliAI not yet introduced, where it is the Chief or there is none", () => {
-    expect(chiefStepFits([maus], maus)).toBe(true);
-    expect(chiefStepFits([{ ...maus, chiefOfStaff: false }], { ...maus, chiefOfStaff: false })).toBe(true);
+  it("shows for an IntelliAI not yet introduced, where it is the Chief or there is none", () => {
+    expect(chiefStepFits([intelliai], intelliai)).toBe(true);
+    expect(chiefStepFits([{ ...intelliai, chiefOfStaff: false }], { ...intelliai, chiefOfStaff: false })).toBe(true);
   });
 
   it("is skipped where another bot is the Chief, once IntelliAI has met the person, and with no IntelliAI", () => {
-    const other = { ...maus, chiefOfStaff: false };
+    const other = { ...intelliai, chiefOfStaff: false };
     expect(chiefStepFits([other, { id: "research", chiefOfStaff: true }], other)).toBe(false);
-    expect(chiefStepFits([{ ...maus, welcomed: true }], { ...maus, welcomed: true })).toBe(false);
+    expect(chiefStepFits([{ ...intelliai, welcomed: true }], { ...intelliai, welcomed: true })).toBe(false);
     expect(chiefStepFits([{ id: "research" }], undefined)).toBe(false);
   });
 
   it("keeps a Chief in another department out of it", () => {
-    const other = { ...maus, chiefOfStaff: false };
+    const other = { ...intelliai, chiefOfStaff: false };
     expect(chiefStepFits([other, { id: "sales", chiefOfStaff: true, section: "Sales" }], other)).toBe(true);
   });
 });
 
 describe("who becomes the Chief of Staff on the first run", () => {
   type Candidate = { id: string; defaultBot?: { person?: string }; chiefOfStaff?: boolean; section?: string; hidden?: boolean };
-  const maus: Candidate = { id: "maus", defaultBot: {}, chiefOfStaff: true };
+  const intelliai: Candidate = { id: "intelliai", defaultBot: {}, chiefOfStaff: true };
   const research: Candidate = { id: "research" };
 
   it("finds the Chief in IntelliAI's own department, never a department's or a hidden one", () => {
-    expect(chiefFor([maus, research], maus)?.id).toBe("maus");
-    expect(chiefFor([{ ...maus, chiefOfStaff: false }, { ...research, chiefOfStaff: true }], maus)?.id).toBe("research");
-    expect(chiefFor([{ ...maus, chiefOfStaff: false }, { id: "sales", section: "Sales", chiefOfStaff: true }], maus)).toBeUndefined();
-    expect(chiefFor([{ ...maus, chiefOfStaff: false }, { id: "old", chiefOfStaff: true, hidden: true }], maus)).toBeUndefined();
+    expect(chiefFor([intelliai, research], intelliai)?.id).toBe("intelliai");
+    expect(chiefFor([{ ...intelliai, chiefOfStaff: false }, { ...research, chiefOfStaff: true }], intelliai)?.id).toBe("research");
+    expect(chiefFor([{ ...intelliai, chiefOfStaff: false }, { id: "sales", section: "Sales", chiefOfStaff: true }], intelliai)).toBeUndefined();
+    expect(chiefFor([{ ...intelliai, chiefOfStaff: false }, { id: "old", chiefOfStaff: true, hidden: true }], intelliai)).toBeUndefined();
   });
 
   it("offers the person's own bots there to choose from, never IntelliAI, a hidden bot or someone else's", () => {
-    const bots: Candidate[] = [maus, research, { id: "sales", section: "Sales" }, { id: "gone", hidden: true }, { id: "ada-maus", defaultBot: { person: "ada@example.com" } }];
-    expect(chiefChoices(bots, maus, null).map((bot) => bot.id)).toEqual(["research"]);
-    expect(chiefChoices([maus], maus, null)).toEqual([]);
+    const bots: Candidate[] = [intelliai, research, { id: "sales", section: "Sales" }, { id: "gone", hidden: true }, { id: "ada-intelliai", defaultBot: { person: "ada@example.com" } }];
+    expect(chiefChoices(bots, intelliai, null).map((bot) => bot.id)).toEqual(["research"]);
+    expect(chiefChoices([intelliai], intelliai, null)).toEqual([]);
   });
 
   it("Create makes IntelliAI the Chief only where there is none, and never takes the role from a Chief someone has", () => {
     expect(createChiefPatch({ defaultBot: {} }, undefined)).toEqual({ welcomed: true, chiefOfStaff: true });
-    expect(createChiefPatch({ defaultBot: {} }, maus)).toEqual({ welcomed: true });
-    expect(createChiefPatch({ defaultBot: {}, sidebarHidden: true }, maus), "back in the sidebar").toEqual({ welcomed: true, sidebarHidden: false });
+    expect(createChiefPatch({ defaultBot: {} }, intelliai)).toEqual({ welcomed: true });
+    expect(createChiefPatch({ defaultBot: {}, sidebarHidden: true }, intelliai), "back in the sidebar").toEqual({ welcomed: true, sidebarHidden: false });
   });
 });

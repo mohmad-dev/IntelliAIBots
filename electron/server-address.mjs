@@ -1,4 +1,4 @@
-// What a person types or pastes to reach a IntelliAI server: a pairing link, an address, an address and a code typed
+// What a person types or pastes to reach an IntelliAI server: a pairing link, an address, an address and a code typed
 // apart, or a code on its own. One reader for the desktop's Connect sheet, `intelliai connect` and the MCP bridge.
 import { isTailnetHost, isTailnetName } from "./tailnet.mjs";
 
@@ -123,7 +123,7 @@ function decoded(value) {
   }
 }
 
-/** `{ address, secret }` from an `openmausbot://pair` link; only one naming a server's own http(s) origin. */
+/** `{ address, secret }` from an `intelliai://pair` link; only one naming a server's own http(s) origin. */
 function appLink(url) {
   const address = url.searchParams.get("address") ?? "";
   if (!/^https?:\/\//i.test(address)) return null;
@@ -150,7 +150,7 @@ export function parseServerInput(addressInput, codeInput = "") {
   if (asCode.kind === "wrong" && asCode.problem !== "notACode") return { ok: false, problem: asCode.problem };
   if (/[\s\\]/.test(text)) return { ok: false, problem: "notAnAddress" };
   let secret = null;
-  if (/^openmausbot:/i.test(text)) {
+  if (/^intelliai:/i.test(text)) {
     let link;
     try {
       link = appLink(new URL(text));

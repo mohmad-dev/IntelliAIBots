@@ -18,7 +18,7 @@ export const BOX_ENV_NAMES: ReadonlySet<string> = new Set([
  * token); env.test.ts lists every `OMB_` name the server knows, so a new one needs a decision. */
 export const BOX_ENV_OMB_NAMES: ReadonlySet<string> = new Set([
   "OMB_HARNESS_URL", "OMB_BOT_ID", "OMB_THREAD_ID", "OMB_COMMS_TOKEN", "OMB_EXTERNAL_RUNTIME",
-  "OMB_CHIEF_OF_STAFF", "OMB_MAUSBOT", "OMB_SKILL_AUTHORING_ENABLED", "OMB_MEMORY_ENABLED", "OMB_SHARED_COMPUTERS_ENABLED",
+  "OMB_CHIEF_OF_STAFF", "OMB_INTELLIAI", "OMB_SKILL_AUTHORING_ENABLED", "OMB_MEMORY_ENABLED", "OMB_SHARED_COMPUTERS_ENABLED",
   "OMB_VOICE_NOTES", "OMB_X_RESEARCH", "OMB_RESEARCH", "OMB_TEAM_PEOPLE", "OMB_COMPUTER_SELECTION", "OMB_ROOM",
   "OMB_IMAGE_GENERATION", "OMB_MEETINGS", "OMB_APP_HOSTING", "OMB_TOOLS_OFF", "OMB_LOCAL_VM", "OMB_AGENTS_TOOL_BRIDGE", "OMB_AGENTS_DEFER_TOOLS", "OMB_TOOL_LIMIT", "OMB_TOOL_SCHEMA_PROFILE",
   "OMB_MCP_CONFIG", "OMB_MCP_RESTART", "OMB_MCP_RESULT_BUDGET",
@@ -36,7 +36,7 @@ export const BOX_ENV_OMB_PREFIXES: readonly string[] = ["OMB_MCP_TOKEN_", "OMB_G
 
 /** Prefixes of the engines' own settings and keys (T0b replaces the keys with per-turn broker tokens). */
 export const BOX_ENV_PREFIXES: readonly string[] = [
-  "LC_", "OPENMAUSBOT_", "NPM_CONFIG_", "npm_config_",
+  "LC_", "INTELLIAI_", "NPM_CONFIG_", "npm_config_",
   "ANTHROPIC_", "CLAUDE_", "CODEX_", "OPENAI_", "OPENCODE_", "OPENROUTER_", "GEMINI_", "GOOGLE_", "GROK_", "XAI_",
   "MISTRAL_", "CEREBRAS_", "GROQ_", "GREENFERENCE_", "MODELGO_", "META_", "MINIMAX_", "KIMI_", "MOONSHOT_", "CURSOR_", "FACTORY_", "CLINE_", "HERMES_",
   "MUSE_", "PI_", "DWEB_", "UNSLOTH_", "FAKE_CLAUDE_", "MCP_", "ANTIGRAVITY_", "AGY_",
@@ -44,11 +44,11 @@ export const BOX_ENV_PREFIXES: readonly string[] = [
 
 /** Never, whatever the allow-list says: the control plane's settings and secrets, and the server's own placement. The
  * CLI's session token and server address (server/headless/client.ts) too: nothing in a box reads them, and one an
- * operator set on the server would otherwise pass under the engines' OPENMAUSBOT_ prefix. */
+ * operator set on the server would otherwise pass under the engines' INTELLIAI_ prefix. */
 export const BOX_ENV_NEVER: ReadonlySet<string> = new Set([
   "OMB_LICENSE_KEY", "OMB_INSTALLATION_CREDENTIAL", "OMB_LOOPBACK_TRUST", "OMB_CLOUD_SECRETS_FD",
   "OMB_DATA_DIR", "OMB_STATIC_DIR", "OMB_DUCKDB_DIR", "OMB_PORT", "OMB_WEBHOOK_PORT",
-  "OPENMAUSBOT_TOKEN", "OPENMAUSBOT_URL",
+  "INTELLIAI_TOKEN", "INTELLIAI_URL",
 ]);
 export const BOX_ENV_NEVER_PREFIXES: readonly string[] = ["OMB_CLOUD_"];
 

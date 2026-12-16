@@ -8,7 +8,7 @@ import { launchVerificationServer, type VerificationServer } from "../scripts/co
 const owner = randomBytes(32).toString("base64url");
 let fixture: VerificationServer;
 
-async function call(method: string, path: string, body?: unknown, headers: Record<string, string> = { "x-openmausbot-desktop-owner": owner }) {
+async function call(method: string, path: string, body?: unknown, headers: Record<string, string> = { "x-intelliai-desktop-owner": owner }) {
   const response = await fetch(fixture.info.url + path, {
     method, headers: { "content-type": "application/json", ...headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }), signal: AbortSignal.timeout(15_000),
@@ -25,7 +25,7 @@ const make = async (body: object) => {
 beforeAll(async () => {
   // The launcher's own setup calls come from the app: only they carry the owner header by themselves.
   const real = globalThis.fetch;
-  globalThis.fetch = (input, init = {}) => real(input, { ...init, headers: { ...Object.fromEntries(new Headers(init.headers)), "x-openmausbot-desktop-owner": owner } });
+  globalThis.fetch = (input, init = {}) => real(input, { ...init, headers: { ...Object.fromEntries(new Headers(init.headers)), "x-intelliai-desktop-owner": owner } });
   try { fixture = await launchVerificationServer({ ...process.env, OMB_TEST_DESKTOP_OWNER_TOKEN: owner }); } finally { globalThis.fetch = real; }
 }, 90_000);
 afterAll(async () => { await fixture?.close(); });
@@ -46,7 +46,7 @@ it("a new bot and its threads start at Ask; a level the person chose, in the req
 it("without the desktop's owner header, nothing on the loopback API raises a bot, a thread or the New-bot defaults", async () => {
   const bot = await make({ name: "Guarded" });
   // What a bot's own command could send: no owner header, plain or with a browser's origin.
-  for (const headers of [{}, { origin: fixture.info.url }, { "x-openmausbot-desktop-owner": "guess" }] as Record<string, string>[]) {
+  for (const headers of [{}, { origin: fixture.info.url }, { "x-intelliai-desktop-owner": "guess" }] as Record<string, string>[]) {
     for (const [method, path, body] of [
       ["PATCH", `/api/bots/${bot.id}`, { approvalMode: "full" }],
       ["PATCH", `/api/bots/${bot.id}`, { approvalMode: "auto", applyToAllThreads: true }],

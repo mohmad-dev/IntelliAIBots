@@ -16,7 +16,7 @@ export const TEAM_PLANS_URL = HELP_PAGE_URL;
 export const CLOUD_PLAN_URL = HELP_PAGE_URL;
 /** A reserved example address, shown only as the placeholder of the (hidden) organization portal field. */
 export const EXAMPLE_ADMIN_ORIGIN = "https://admin.example.com";
-/** The Admin's team People page (openmaus-cloud docs/team-seats.md): people, seats and roles are managed there, never in
+/** The Admin's team People page (intelliai-cloud docs/team-seats.md): people, seats and roles are managed there, never in
  * the app. `invite` opens its invite box (Owner and Admins); `seats` its seat stepper (the Owner, whose card pays). */
 export const TEAM_PEOPLE_PAGES = { invite: "people?do=invite", seats: "people?do=seats" } as const;
 /** `cloudPage`: the Admin's Cloud pages for this team's Cloud (`<admin origin>/cloud`), sent by the server. */

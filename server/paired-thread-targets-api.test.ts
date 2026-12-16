@@ -138,8 +138,8 @@ describe("paired thread targets through an isolated HTTP fixture", () => {
     const before = await page(bot.threadId);
     const spoofed = await api("POST", `/api/bots/${bot.id}/messages`, { text: "Unauthorized", threadId: bot.threadId }, {
       "x-forwarded-for": "203.0.113.5",
-      "x-openmausbot-companion": "1",
-      "x-openmausbot-companion-device": "not-authenticated",
+      "x-intelliai-companion": "1",
+      "x-intelliai-companion-device": "not-authenticated",
     });
     expect(spoofed.status).toBe(403);
     expect((await page(bot.threadId)).messages).toEqual(before.messages);

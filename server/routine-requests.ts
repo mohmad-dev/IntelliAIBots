@@ -202,7 +202,7 @@ function text(value: string, field: string, max: number): string {
 }
 
 function runOn(value: RoutineRequestRunOn | undefined): RoutineRequestRunOn {
-  return value ?? "maus";
+  return value ?? "intelliai";
 }
 
 function duration(value: number | undefined): number {

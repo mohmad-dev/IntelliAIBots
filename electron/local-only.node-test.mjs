@@ -129,11 +129,11 @@ test("remote desktop: a managed upstream companion address is refused, a Tailsca
 
 test("connected apps: the managed broker is off, even when configured, and nothing registers", async () => {
   assert.equal(managedComposioBrokerUrl("", true), "", "no default broker in a shipped build");
-  assert.equal(managedComposioBrokerUrl("https://openmausbot-composio.milindsoni201.workers.dev", true), "");
-  assert.equal(managedComposioAccess("https://openmausbot-composio.milindsoni201.workers.dev", { composioBrokerToken: "a".repeat(64) }), null);
+  assert.equal(managedComposioBrokerUrl("https://intelliai-composio.milindsoni201.workers.dev", true), "");
+  assert.equal(managedComposioAccess("https://intelliai-composio.milindsoni201.workers.dev", { composioBrokerToken: "a".repeat(64) }), null);
   let fetched = 0;
   const credentials = {};
-  await ensureManagedComposioCredentials({ brokerUrl: "https://openmausbot-composio.milindsoni201.workers.dev", credentials, fetchImpl: async () => { fetched++; return new Response("{}"); }, saveCredentials: async () => {} });
+  await ensureManagedComposioCredentials({ brokerUrl: "https://intelliai-composio.milindsoni201.workers.dev", credentials, fetchImpl: async () => { fetched++; return new Response("{}"); }, saveCredentials: async () => {} });
   await registerManagedComposio({ brokerUrl: managedComposioBrokerUrl("", true), updateCredentials: async () => { fetched++; } });
   assert.equal(fetched, 0);
   assert.deepEqual(credentials, {});

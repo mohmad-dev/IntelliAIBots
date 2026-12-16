@@ -97,7 +97,7 @@ export const RELAY_NOT_WITH_TUNNEL = "--relay cannot be used on a machine whose 
 export function relayProblemLines(status: PhoneRelayStatus | null, prefix: string): string[] {
   if (!status) return [`IntelliAI Relay is off on this server. Start it with: ${prefix} serve --relay`];
   if (status.grant === "tunnel") return [`IntelliAI Relay stays off here: ${status.reason ?? "this machine holds a tunnel address"}. A relay token would make that tunnel go for good; use the relay on a machine signed in with ${prefix} login --relay.`];
-  if (status.grant === "signed-out") return [`IntelliAI Relay needs this machine signed in to a IntelliAI account: ${prefix} login --relay (then leave the server running; it connects within a minute).`];
+  if (status.grant === "signed-out") return [`IntelliAI Relay needs this machine signed in to an IntelliAI account: ${prefix} login --relay (then leave the server running; it connects within a minute).`];
   if (status.grant === "unavailable") return ["IntelliAI Relay is not available for this machine right now. The server keeps working here; it asks again every half hour."];
   if (status.grant === "failed") return ["The IntelliAI account service did not answer. The server keeps working here and keeps trying."];
   if (status.grant === "waiting") return ["Still asking the IntelliAI account service for a relay pass…"];

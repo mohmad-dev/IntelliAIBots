@@ -540,7 +540,7 @@
       "use_tool"
     ]
   },
-  "default+mausbot": {
+  "default+intelliai": {
     "bytes": 18062,
     "sha256": "42396c2032cf42f5cbb376260bc9c09be6f4288ad5195de8020c3e6c9c34e73e",
     "tools": [
@@ -564,7 +564,7 @@
       "use_tool"
     ]
   },
-  "skills+shared+voice+mausbot": {
+  "skills+shared+voice+intelliai": {
     "bytes": 18910,
     "sha256": "41146f9f70a36d0e94d8332637fa7be3d99cc84dc48cd5451094bffd37fb43ae",
     "tools": [

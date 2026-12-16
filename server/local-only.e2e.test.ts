@@ -21,6 +21,6 @@ describe("a booted local-only server", () => {
     await new Promise((resolve) => setTimeout(resolve, 5_000));
     const log = readFileSync(server.logPath, "utf8");
     expect(log.match(/\[local-only\] refused request to \S+/g) ?? []).toEqual([]);
-    expect(log).not.toMatch(/openmausbot\.com|mausbot\.(page|cloud|si)|milindsoni201|posthog/i);
+    expect(log).not.toMatch(/intelliai\.com|intelliai\.(page|cloud|si)|milindsoni201|posthog/i);
   }, 60_000);
 });

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import type { RoutineRequestOperation } from "../shared/routine-request.ts";
 import { ROUTINE_CHECKS, type RoutineCheck } from "../shared/routines.ts";
+import { loadRunOn } from "../shared/run-on.ts";
 import { isEffortLevel, type ModelSelection } from "../shared/wire.ts";
 import { isModelVariant } from "./contracts.ts";
 import { ROUTINE_PARTS, type PartPair, type RoutinePart } from "./package-parts.ts";
@@ -98,7 +99,7 @@ export function loadRoutine(routine: Routine, now: number): Routine | null {
     schedule,
     target,
     groupId: loadGroupId(routine.groupId, target),
-    runOn: routine.runOn ?? "maus",
+    runOn: loadRunOn(routine.runOn),
     timeoutMinutes: loadTimeoutMinutes(routine.timeoutMinutes),
     attachments: loadAttachments(routine.attachments),
     sourceThreadId: persistedSourceThreadId.parse(routine.sourceThreadId),
@@ -127,7 +128,7 @@ export function loadRun(run: RoutineRun): RoutineRun {
     target,
     goalStatus: loadGoalStatus(run.goalStatus, target),
     groupId: loadGroupId(run.groupId, target),
-    runOn: run.runOn ?? "maus",
+    runOn: loadRunOn(run.runOn),
     timeoutMinutes: loadTimeoutMinutes(run.timeoutMinutes),
     attachments: loadAttachments(run.attachments),
     sourceThreadId: persistedSourceThreadId.parse(run.sourceThreadId),

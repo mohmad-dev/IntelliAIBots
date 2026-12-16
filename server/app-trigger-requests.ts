@@ -9,6 +9,7 @@ import { instructionsUpdateRefusal } from "./automation-instructions.ts";
 import { newId } from "./contracts.ts";
 import { UNDO_STALE } from "./direct-apply.ts";
 import { redactSecretsInText } from "./redact.ts";
+import { runOnSchema } from "../shared/run-on.ts";
 
 export interface AppTriggerRequestCard {
   title: string;
@@ -46,7 +47,7 @@ const definitionSchema = z.object({
   account: z.string().trim().max(128).optional(),
   filter: filterSchema.optional(),
   config: z.record(z.string(), z.unknown()).optional(),
-  runOn: z.enum(["maus", "cloud"]).optional(),
+  runOn: runOnSchema.optional(),
   sameConversation: z.boolean().optional(),
 }).strict();
 const changesSchema = definitionSchema.pick({ name: true, instructions: true, filter: true, config: true, runOn: true, sameConversation: true }).partial()

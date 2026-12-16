@@ -10,7 +10,7 @@ change to it on `main` and every install that runs this version or later picks i
   `https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/announcements/announcements.json` when a page of the app
   asks for the cards: at launch, then about hourly while the app is in use. Whoever can merge to `main` can publish a card;
   there is no other sign-in and no backend.
-- **The server fetches, the page decides.** The desktop app's own server, a IntelliAI Cloud and a self-hosted server all
+- **The server fetches, the page decides.** The desktop app's own server, an IntelliAI Cloud and a self-hosted server all
   download the file the same way (`server/announcements/feed.ts`) and hand the cards to their pages at
   `GET /api/announcements`. Each page then decides, from what it already knows, whether a card is for the person looking
   at it (`src/lib/announcements.ts`). Nothing about the person goes anywhere.
@@ -139,7 +139,7 @@ so a card written for a newer app never reaches an older one by accident):
 | --- | --- | --- |
 | `minVersion`, `maxVersion` | `"0.1.153"` | The page's app version, inclusive. A Cloud's page has its Cloud's version. |
 | `platforms` | `mac`, `windows`, `linux`, `ios`, `android` | The device the page is open on. |
-| `surfaces` | `desktop`, `cloud`, `server` | The desktop app's own page; a IntelliAI Cloud's page (in a browser or in the desktop's window); any other server's page (self-hosted, or the app in a browser). |
+| `surfaces` | `desktop`, `cloud`, `server` | The desktop app's own page; an IntelliAI Cloud's page (in a browser or in the desktop's window); any other server's page (self-hosted, or the app in a browser). |
 | `plans` | `none`, `cloud`, `team` | `none`: no Cloud plan of one's own (signed out, or a free account); `cloud`: a Cloud of one's own, or its page; `team`: a Team Cloud's page. Known on the desktop app's page and on a Cloud's page; a card with `plans` never shows on another server's page. |
 | `people` | `new`, `existing` | `existing`: a bot here has answered someone before this launch; `new`: none has. |
 | `languages` | the language codes above | The app's language, or its language without the region. |

@@ -22,7 +22,7 @@ test("the packaged server forks the bootstrap with a compile cache under userDat
 
 test("a server tree without the bootstrap forks index.js with no cache, as before", () => {
   const resourcesPath = path.join("/opt", "IntelliAI", "resources");
-  assert.deepEqual(serverChildLaunch({ resourcesPath, userData: "/home/someone/.config/OpenMausBot", env: {}, exists: () => false }), {
+  assert.deepEqual(serverChildLaunch({ resourcesPath, userData: "/home/someone/.config/IntelliAI", env: {}, exists: () => false }), {
     entry: path.join(resourcesPath, "server", "index.js"),
     compileCacheDir: null,
   });
@@ -32,15 +32,15 @@ test("no cache where the app's path changes every launch: AppImage and App Trans
   // Node keys cache entries by full path, so these would never hit and would add an entry every launch.
   const appImage = serverChildLaunch({
     resourcesPath: "/tmp/.mount_OpenMaXk3f9a/resources",
-    userData: "/home/someone/.config/OpenMausBot",
-    env: { APPIMAGE: "/home/someone/OpenMausBot.AppImage" },
+    userData: "/home/someone/.config/IntelliAI",
+    env: { APPIMAGE: "/home/someone/IntelliAI.AppImage" },
     exists: () => true,
   });
   assert.equal(appImage.entry, path.join("/tmp/.mount_OpenMaXk3f9a/resources", "server", "desktop-entry.mjs"));
   assert.equal(appImage.compileCacheDir, null);
   const translocated = serverChildLaunch({
-    resourcesPath: "/private/var/folders/xy/T/AppTranslocation/2F1C/d/OpenMausBot.app/Contents/Resources",
-    userData: "/Users/someone/Library/Application Support/OpenMausBot",
+    resourcesPath: "/private/var/folders/xy/T/AppTranslocation/2F1C/d/IntelliAI.app/Contents/Resources",
+    userData: "/Users/someone/Library/Application Support/IntelliAI",
     env: {},
     exists: () => true,
   });

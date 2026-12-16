@@ -1,7 +1,7 @@
 // Adapted from pingdotgg/t3code@00cdceb1 packages/client-runtime/src/preview/serverBrowserStream.ts, MIT License,
-// Copyright (c) 2026 T3 Tools Inc. (full text in third_party/t3-code/LICENSE); modified: OpenMausBot's routes and
+// Copyright (c) 2026 T3 Tools Inc. (full text in third_party/t3-code/LICENSE); modified: IntelliAI's routes and
 // access, a viewer that may operate sizes the page while it only watches, a larger frame cap is sent in place and a
-// reconnect opens with the newest size and cap, and OpenMausBot's own messages are passed on.
+// reconnect opens with the newest size and cap, and IntelliAI's own messages are passed on.
 
 import { HELP_PAGE_URL } from "../../shared/help-page";
 import { t } from "./i18n";
@@ -259,7 +259,7 @@ export interface PreviewStreamEvents {
   readonly onPopup?: (tabId: string) => void;
   /** The page opened a file picker (`null` once answered or replaced). */
   readonly onFileChooser?: (chooser: PreviewStreamFileChooser | null) => void;
-  /** OpenMausBot's own messages: tabs, nav, selectPopup, cursor, authPrompt, starting, notice, asleep, awake. */
+  /** IntelliAI's own messages: tabs, nav, selectPopup, cursor, authPrompt, starting, notice, asleep, awake. */
   readonly onMessage?: (message: Readonly<Record<string, unknown>>) => void;
   /** Input sent while disconnected is dropped. */
   readonly onConnectedChange: (connected: boolean) => void;
@@ -547,7 +547,7 @@ export function createPreviewFramePainter(
 /** A malformed reason still stops the viewer, with the sandbox steps. */
 const decodeHostSetup = (reason: string): PreviewStreamHostSetup => {
   try {
-    // An older server's command for either need was `openmausbot browser setup`, which never existed.
+    // An older server's command for either need was `intelliai browser setup`, which never existed.
     const need = (JSON.parse(reason) as { need?: unknown }).need;
     if (need === "libraries") return { need, command: PREVIEW_STREAM_LIBRARIES_COMMAND };
     if (need === "container") return { need, command: PREVIEW_STREAM_SANDBOX_OFF };

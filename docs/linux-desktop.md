@@ -152,7 +152,7 @@ switched off yet: which process makes it is still to be measured before adding a
 `--disable-component-update`.
 
 Application data remains local in `~/.intelliai` (older installs: `~/.openmausbot`). Electron browser data and window state use the normal XDG
-configuration directory (`~/.config/openmausbot` unless the environment overrides it).
+configuration directory (`~/.config/intelliai` unless the environment overrides it).
 
 ## Develop the desktop shell
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CURSOR_STATES } from "@/components/CursorAvatar";
 import { CHARACTER_FACES, CHARACTER_JOBS, characterImage, colorway, DOING_STATES, FACE_FOR_STATE, IDLE_MOODS, jobForBot, nextIdleBeat } from "./character";
-import { MAUS_COLOR_NAMES } from "./mascot";
+import { INTELLIAI_COLOR_NAMES } from "./mascot";
 
 const images = [40, 88, 256, 512].map((px) => ({ body: "character", px, url: `/character-${px}.webp` }));
 
@@ -14,14 +14,14 @@ describe("the IntelliAI character", () => {
     expect(colorway("orange").filter).toBeUndefined();
     expect(colorway("chrome").filter).toBeUndefined();
     expect(colorway("silver").filter).toContain("grayscale");
-    for (const color of MAUS_COLOR_NAMES.filter((name) => !["orange", "chrome", "silver"].includes(name))) {
+    for (const color of INTELLIAI_COLOR_NAMES.filter((name) => !["orange", "chrome", "silver"].includes(name))) {
       expect(colorway(color).filter, color).toMatch(/^hue-rotate\(-?\d+deg\) saturate\(1\.15\)$/);
       expect(colorway(color).glow, color).toMatch(/^#[0-9a-f]{6}$/);
     }
   });
 
   it("turns the shortest way round the colour wheel", () => {
-    for (const color of MAUS_COLOR_NAMES) {
+    for (const color of INTELLIAI_COLOR_NAMES) {
       const turn = /hue-rotate\((-?\d+)deg\)/.exec(colorway(color).filter ?? "");
       if (turn) expect(Math.abs(Number(turn[1])), color).toBeLessThanOrEqual(180);
     }

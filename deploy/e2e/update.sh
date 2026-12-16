@@ -7,7 +7,7 @@
 # tried again on request), an update whose terminal hangs up half-way (it finishes), a refused downgrade, and a
 # `docker compose stop` that fails (no copy, nothing changed), and the Update server button (deploy/update-runner.sh
 # under systemd): a request the server writes, carrying flags and another image, still runs only the standard update.
-#   LAYOUT=installer  /opt/openmausbot with compose.yaml and a ./data folder, as deploy/install.sh lays it out
+#   LAYOUT=installer  /opt/intelliai with compose.yaml and a ./data folder, as deploy/install.sh lays it out
 #   LAYOUT=checkout   a copy of deploy/ with docker-compose.yml and the named volume `data`
 #   OUT=<evidence folder> LAYOUT=installer bash deploy/e2e/update.sh
 # It removes whatever is in its install folder first. Nothing reaches a real server: the domain is made up.
@@ -19,8 +19,8 @@ REPO=ghcr.io/waelboussaa/intelliai
 FROM=${FROM_VERSION:-0.1.150}
 TO=${TO_VERSION:-0.1.151}
 mkdir -p "$OUT"
-if [ "$LAYOUT" = installer ]; then DIR=/opt/openmausbot DATA=/opt/openmausbot/data
-else DIR=/srv/openmausbot-e2e/deploy DATA=deploy_data; fi
+if [ "$LAYOUT" = installer ]; then DIR=/opt/intelliai DATA=/opt/intelliai/data
+else DIR=/srv/intelliai-e2e/deploy DATA=deploy_data; fi
 # Under umask 000, as a root shell may have it: what update.sh writes must not take its modes from there.
 UPDATE=(bash -c "umask 000; exec bash \"\$0\" \"\$@\"" "$ROOT/deploy/update.sh" --dir "$DIR")
 
@@ -31,11 +31,11 @@ fail() {
   exit 1
 }
 running_image() { docker inspect -f '{{.Image}}' "$(cd "$DIR" && docker compose ps -q omb)"; }
-version() { (cd "$DIR" && docker compose exec -T omb curl -sf http://127.0.0.1:8799/.well-known/openmausbot/environment) | sed -n 's/.*"version":"\([^"]*\)".*/\1/p'; }
+version() { (cd "$DIR" && docker compose exec -T omb curl -sf http://127.0.0.1:8799/.well-known/intelliai/environment) | sed -n 's/.*"version":"\([^"]*\)".*/\1/p'; }
 wait_version() { for _ in $(seq 1 60); do [ "$(version)" = "$1" ] && return 0; sleep 3; done; return 1; }
 in_data() { docker run --rm --network none --user 0:0 -v "$DATA:/d" --entrypoint sh "$REPO:v$FROM" -c "$1"; }
 # The copies of the data the updates made: one Docker volume each, and never more than one once an update is done.
-copies() { docker volume ls -q --filter label=com.mausbot.role=update-backup; }
+copies() { docker volume ls -q --filter label=com.intelliai.role=update-backup; }
 copy() {
   local found
   found=$(copies)
@@ -66,7 +66,7 @@ prepare_like_a_server() {
 prepare_like_a_server
 
 step "a $LAYOUT install on $FROM"
-for old in /opt/openmausbot /srv/openmausbot-e2e/deploy; do
+for old in /opt/intelliai /srv/intelliai-e2e/deploy; do
   if [ -d "$old" ]; then (cd "$old" && docker compose down -v) >/dev/null 2>&1; fi
 done
 for volume in $(copies); do docker volume rm -f "$volume" >/dev/null 2>&1; done
@@ -76,7 +76,7 @@ if [ "$LAYOUT" = installer ]; then
   mkdir -p "$DIR/caddy/data" "$DIR/caddy/config"
   cp "$ROOT/deploy/Caddyfile" "$DIR/Caddyfile"
   cat >"$DIR/compose.yaml" <<'COMPOSE'
-name: openmausbot
+name: intelliai
 services:
   omb:
     image: ${OMB_IMAGE:?run the installer again}
@@ -93,7 +93,7 @@ services:
       OMB_WEBHOOK_PORT: "8800"
       OMB_PUBLIC_URL: https://${DOMAIN}
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q intelliai"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -272,23 +272,23 @@ step "11. the Update server button: the server asks with a file, systemd runs th
 cp "$ROOT/deploy/update.sh" "$DIR/update.sh"
 OMB_RUNNER_GAP_S=0 OMB_RUNNER_QUIET_S=0 bash "$ROOT/deploy/update-runner.sh" --install --dir "$DIR" | tee "$OUT/11-install.txt"
 [ "${PIPESTATUS[0]}" = 0 ] || fail "update-runner.sh --install failed"
-systemctl is-active --quiet openmausbot-update.path || fail "the path unit is not watching"
+systemctl is-active --quiet intelliai-update.path || fail "the path unit is not watching"
 wait_version "$FROM" || fail "$FROM did not come back with the button's folders"
 in_server() { (cd "$DIR" && docker compose exec -T omb sh -c "$1"); }
 if in_server 'echo x > /run/omb-update/status/last' 2>/dev/null; then fail "the server can write the runner's status"; fi
 # As a server that wants more than "update now" would: flags, an image of its choosing, an older version.
 in_server "printf '%s\\n' --rollback --allow-older 'image=$REPO:v$FROM' 'version=0.1.1' > /run/omb-update/request/request" || fail "the server could not leave its request"
-for _ in $(seq 1 120); do grep -qx 'state=done' /var/lib/openmausbot-update/status/last && grep -qx 'run=1' /var/lib/openmausbot-update/status/last && break; sleep 3; done
-tee "$OUT/11-last.txt" </var/lib/openmausbot-update/status/last
-grep -qx 'result=updated' /var/lib/openmausbot-update/status/last || fail "the button's update did not end as updated"
+for _ in $(seq 1 120); do grep -qx 'state=done' /var/lib/intelliai-update/status/last && grep -qx 'run=1' /var/lib/intelliai-update/status/last && break; sleep 3; done
+tee "$OUT/11-last.txt" </var/lib/intelliai-update/status/last
+grep -qx 'result=updated' /var/lib/intelliai-update/status/last || fail "the button's update did not end as updated"
 wait_version "$TO" || fail "after the button's update the server says $(version)"
 grep -qx "OMB_IMAGE=$STABLE" "$DIR/.env" || fail "the button's update did not pin the stable image"
-[ ! -e /var/lib/openmausbot-update/request/request ] || fail "the request was left behind"
-journalctl -u openmausbot-update.service --no-pager >"$OUT/11-journal.txt" 2>&1 || true
+[ ! -e /var/lib/intelliai-update/request/request ] || fail "the request was left behind"
+journalctl -u intelliai-update.service --no-pager >"$OUT/11-journal.txt" 2>&1 || true
 bash "$ROOT/deploy/update-runner.sh" --remove --dir "$DIR" >/dev/null || fail "update-runner.sh --remove failed"
-[ ! -e /etc/systemd/system/openmausbot-update.path ] || fail "--remove left the path unit"
+[ ! -e /etc/systemd/system/intelliai-update.path ] || fail "--remove left the path unit"
 
 (cd "$DIR" && docker compose down -v) >/dev/null 2>&1
 for volume in $(copies); do docker volume rm -f "$volume" >/dev/null 2>&1; done
-docker image rm -f omb-e2e-broken:1 openmausbot-before-update:local >/dev/null 2>&1
+docker image rm -f omb-e2e-broken:1 intelliai-before-update:local >/dev/null 2>&1
 step "ALL PASSED ($LAYOUT)"

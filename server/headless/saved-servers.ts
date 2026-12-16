@@ -32,7 +32,7 @@ export interface SavedServersOptions {
   security?: SecurityRunner;
 }
 
-const KEYCHAIN_SERVICE = "openmausbot-cli";
+const KEYCHAIN_SERVICE = "intelliai-cli";
 const NAME = /^[\w.-]{1,80}$/;
 
 const runSecurity: SecurityRunner = (args, stdin) => {
@@ -41,10 +41,10 @@ const runSecurity: SecurityRunner = (args, stdin) => {
 };
 
 export function cliConfigDir(env: NodeJS.ProcessEnv, platform: NodeJS.Platform = process.platform): string | null {
-  if (env.XDG_CONFIG_HOME?.trim()) return join(env.XDG_CONFIG_HOME.trim(), "openmausbot");
-  if (platform === "win32" && env.APPDATA?.trim()) return join(env.APPDATA.trim(), "openmausbot");
+  if (env.XDG_CONFIG_HOME?.trim()) return join(env.XDG_CONFIG_HOME.trim(), "intelliai");
+  if (platform === "win32" && env.APPDATA?.trim()) return join(env.APPDATA.trim(), "intelliai");
   const home = env.HOME?.trim() || env.USERPROFILE?.trim();
-  return home ? join(home, ".config", "openmausbot") : null;
+  return home ? join(home, ".config", "intelliai") : null;
 }
 
 /** `security -i` reads its command from stdin, so the session never appears in a process list. */
@@ -181,7 +181,7 @@ export function savedSessionHeaders(origin: string, env: NodeJS.ProcessEnv = pro
     const saved = new SavedServers({ env });
     const server = saved.at(origin);
     if (!server) return {};
-    const live = await fetch(`${origin}/.well-known/openmausbot/environment`, { signal: AbortSignal.timeout(3_000) })
+    const live = await fetch(`${origin}/.well-known/intelliai/environment`, { signal: AbortSignal.timeout(3_000) })
       .then((response) => response.json() as Promise<{ environmentId?: unknown }>, () => null);
     const token = live?.environmentId === server.environmentId ? saved.token(server.name) : null;
     return token ? { authorization: `Bearer ${token}` } : {};

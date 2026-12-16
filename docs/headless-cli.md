@@ -22,7 +22,7 @@ files it links, and writes everything to `./rehearsal`.
 
 ```sh
 intelliai login                     # the IntelliAI app on this computer
-intelliai login https://maus.example.com   # a Cloud or a server elsewhere
+intelliai login https://intelliai.example.com   # a Cloud or a server elsewhere
 ```
 
 `login` asks the server, and the person allows it with one click. On this
@@ -35,7 +35,7 @@ the same computer is its owner, so `login` signs in without a card.
 
 The sign-in lasts 30 days and renews while you use it. It is kept in the macOS
 Keychain, or on Linux and Windows in a file only you can read
-(`~/.config/openmausbot/`), and it is never printed or taken on the command
+(`~/.config/intelliai/`), and it is never printed or taken on the command
 line. `--scope chat` signs in for chat only. Every command then goes to that
 server, with that sign-in, and the sign-in is sent only to the exact address
 it was made at.
@@ -59,7 +59,7 @@ Full access, which runs as you.
 
 ## Which workspace, and as whom
 
-- `--url URL` or `OPENMAUSBOT_URL`: a workspace somewhere else. `https://`
+- `--url URL` or `INTELLIAI_URL`: a workspace somewhere else. `https://`
   works anywhere; plain `http://` works only on this computer or a private
   network (a LAN address, Tailscale's 100.x or `*.ts.net`, `*.local`).
 - `--port N` or `OMB_PORT`: this computer, on that port.
@@ -74,19 +74,19 @@ serve` treats a command on its own computer as its owner, and needs no
 sign-in. For scripts and CI, a token in a file works anywhere:
 
 ```sh
-intelliai connect https://maus.example.com --code 7KQ2-M9XD-H4TP --out ~/.intelliai-token
-intelliai doctor --url https://maus.example.com --token-file ~/.intelliai-token
+intelliai connect https://intelliai.example.com --code 7KQ2-M9XD-H4TP --out ~/.intelliai-token
+intelliai doctor --url https://intelliai.example.com --token-file ~/.intelliai-token
 ```
 
 `connect` also takes the whole link the server printed
-(`https://maus.example.com/pair#code=…`), so `--code` can be left out then.
+(`https://intelliai.example.com/pair#code=…`), so `--code` can be left out then.
 Make the pairing code in the app's Settings → Phone & devices, or on a server
 with `intelliai pair` (add `--client --ttl 24h` for a chat-only code that
 stays open up to a day; a code works once). On a server you started with
 `intelliai serve`, `connect` makes the code itself (`--client` gives a token
 that can chat but not change settings). The token goes to a file only
 you can read, and is never printed. Pass it with `--token-file FILE` or
-`OPENMAUSBOT_TOKEN`; there is no `--token` flag, because a command line can be
+`INTELLIAI_TOKEN`; there is no `--token` flag, because a command line can be
 read by other programs. A token is never sent while the command is still
 looking for a server: with a token, name the server.
 
@@ -552,7 +552,7 @@ section, or `intelliai engine set`, can set it later instead).
 
 The step fails when the job fails (exit 1), needs someone (exit 3) or runs out
 of time (exit 4). To drive a workspace that is already running elsewhere, set
-`OPENMAUSBOT_URL` and pass a token made with `intelliai connect` as a secret
+`INTELLIAI_URL` and pass a token made with `intelliai connect` as a secret
 file (`--token-file`).
 
 ## For other agents

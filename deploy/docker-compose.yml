@@ -30,13 +30,13 @@ services:
     shm_size: 512m
     volumes:
       - data:/data
-      - edge:/run/openmausbot
+      - edge:/run/intelliai
     environment:
       OMB_PORT: "8799"
       OMB_WEBHOOK_PORT: "8800"
       # What Caddy connects to (deploy/Caddyfile).
-      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
-      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_TUNNEL_SOCKET: /run/intelliai/http.sock
+      OMB_WEBHOOK_SOCKET: /run/intelliai/hooks.sock
       # what the app prints as hook URLs — Caddy passes /hooks/* straight through
       OMB_WEBHOOK_PUBLIC_URL: https://${DOMAIN}
       # pairing links for remote clients point here (deploy/local/README.md)
@@ -55,7 +55,7 @@ services:
       # container in once first: docker compose exec omb intelliai login --relay
       OMB_PHONE_RELAY:
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q intelliai"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -76,7 +76,7 @@ services:
       DOMAIN: ${DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - edge:/run/openmausbot
+      - edge:/run/intelliai
       - caddy_data:/data
       - caddy_config:/config
 

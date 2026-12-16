@@ -14,7 +14,7 @@ import { availableTools, catalogProfileFromEnv } from "./drivers/agents-catalog.
 import { createBrief } from "./host/brief.ts";
 
 const selection = (): ModelSelection => ({ instanceId: "claude", model: "claude-sonnet-5" });
-const placeMausBots = (store: Store) => store.bots.filter((bot) => bot.defaultBot && !bot.defaultBot.person);
+const placeIntelliAIs = (store: Store) => store.bots.filter((bot) => bot.defaultBot && !bot.defaultBot.person);
 const intros = (store: Store, bot: BotRecord) => (bot.tasks ?? []).flatMap((task) => store.messagesFor(task.threadId)).filter((message) => message.helperIntro);
 const boot = (store: Store) => ensureDefaultBot(store, { dataDir: DATA_DIR });
 /** Who the daily brief comes from, as the server picks it. */
@@ -41,9 +41,9 @@ describe("IntelliAI, every person's helper", () => {
     again.seedIfEmpty();
     boot(again);
     expect(again.bots).toHaveLength(1);
-    const maus = placeMausBots(again)[0]!;
-    expect(maus).toMatchObject({ name: "IntelliAI", color: "chrome", chiefOfStaff: true, defaultBot: {}, approvalMode: "ask" });
-    expect(intros(again, maus)).toHaveLength(1);
+    const intelliai = placeIntelliAIs(again)[0]!;
+    expect(intelliai).toMatchObject({ name: "IntelliAI", color: "chrome", chiefOfStaff: true, defaultBot: {}, approvalMode: "ask" });
+    expect(intros(again, intelliai)).toHaveLength(1);
   });
 
   it("leaves a Team Cloud member's IntelliAI uncrowned: only its person's own requests reach a bot everyone sees, and it manages none", () => {
@@ -56,21 +56,21 @@ describe("IntelliAI, every person's helper", () => {
     expect(canManage(own, fox)).toBe(false);
   });
 
-  it("gives an existing install without one a IntelliAI once on update, beside its Chief, which stays exactly as it was", () => {
+  it("gives an existing install without one an IntelliAI once on update, beside its Chief, which stays exactly as it was", () => {
     const store = new Store(selection);
     const chief = store.createBot({ name: "Pixel" });
     store.setChiefOfStaff(chief.id);
     store.createBot({ name: "Writer", title: "Writer", soul: "Write." });
     const before = structuredClone(store.bot(chief.id));
-    const maus = boot(store)!;
-    expect(maus).toMatchObject({ name: "IntelliAI", color: "chrome", defaultBot: {} });
-    expect(maus.chiefOfStaff).toBeFalsy();
-    expect(chiefLevel(maus)).toBe(true);
+    const intelliai = boot(store)!;
+    expect(intelliai).toMatchObject({ name: "IntelliAI", color: "chrome", defaultBot: {} });
+    expect(intelliai.chiefOfStaff).toBeFalsy();
+    expect(chiefLevel(intelliai)).toBe(true);
     expect(store.bot(chief.id)).toEqual(before);
-    expect(intros(store, maus)).toHaveLength(1);
+    expect(intros(store, intelliai)).toHaveLength(1);
     const restarted = new Store(selection);
     boot(restarted);
-    expect(placeMausBots(restarted).map((bot) => bot.id)).toEqual([maus.id]);
+    expect(placeIntelliAIs(restarted).map((bot) => bot.id)).toEqual([intelliai.id]);
     expect(restarted.bots).toHaveLength(3);
     expect(restarted.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([chief.id]);
   });
@@ -105,10 +105,10 @@ describe("IntelliAI, every person's helper", () => {
   it("makes IntelliAI the Chief of a place that has none, so the brief has someone to come from", () => {
     const store = new Store(selection);
     store.createBot({ name: "Pixel" });
-    const maus = boot(store)!;
-    expect(store.bot(maus.id)?.chiefOfStaff).toBe(true);
-    expect(briefChief(store)?.id).toBe(maus.id);
-    expect(intros(store, maus)[0]?.text).toContain("Hey! I'm IntelliAI. I'm new here. I'm here to be your Chief of Staff. I can manage your other bots.");
+    const intelliai = boot(store)!;
+    expect(store.bot(intelliai.id)?.chiefOfStaff).toBe(true);
+    expect(briefChief(store)?.id).toBe(intelliai.id);
+    expect(intros(store, intelliai)[0]?.text).toContain("Hey! I'm IntelliAI. I'm new here. I'm here to be your Chief of Staff. I can manage your other bots.");
   });
 
   it("makes an adopted IntelliAI the Chief when its place has none left", () => {
@@ -125,53 +125,53 @@ describe("IntelliAI, every person's helper", () => {
     const store = new Store(selection);
     const chief = store.createBot({ name: "Clive" });
     store.setChiefOfStaff(chief.id);
-    const maus = boot(store)!;
-    expect(store.bot(maus.id)?.chiefOfStaff).toBeFalsy();
-    expect(briefChief(store)?.id).toBe(maus.id);
-    expect(intros(store, maus)[0]?.text).toContain("your helper for everything here");
-    expect(intros(store, maus)[0]?.text).toContain("keep an eye on your day");
-    expect(intros(store, maus)[0]?.text).not.toContain("Chief of Staff");
+    const intelliai = boot(store)!;
+    expect(store.bot(intelliai.id)?.chiefOfStaff).toBeFalsy();
+    expect(briefChief(store)?.id).toBe(intelliai.id);
+    expect(intros(store, intelliai)[0]?.text).toContain("your helper for everything here");
+    expect(intros(store, intelliai)[0]?.text).toContain("keep an eye on your day");
+    expect(intros(store, intelliai)[0]?.text).not.toContain("Chief of Staff");
   });
 
-  it("keeps a IntelliAI Chief hidden from the sidebar working as the Chief", () => {
+  it("keeps an IntelliAI Chief hidden from the sidebar working as the Chief", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
-    store.patchBot(maus.id, { sidebarHidden: true });
+    const intelliai = boot(store)!;
+    store.patchBot(intelliai.id, { sidebarHidden: true });
     const restarted = new Store(selection);
     boot(restarted);
-    expect(restarted.bot(maus.id)).toMatchObject({ chiefOfStaff: true, sidebarHidden: true });
-    expect(briefChief(restarted)?.id).toBe(maus.id);
+    expect(restarted.bot(intelliai.id)).toMatchObject({ chiefOfStaff: true, sidebarHidden: true });
+    expect(briefChief(restarted)?.id).toBe(intelliai.id);
   });
 
   it("shows a hidden IntelliAI again after a profile rename or a department move", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
+    const intelliai = boot(store)!;
     const hiddenAfter = (change: () => unknown) => {
-      store.patchBot(maus.id, { sidebarHidden: true });
+      store.patchBot(intelliai.id, { sidebarHidden: true });
       change();
-      return store.bot(maus.id)?.sidebarHidden;
+      return store.bot(intelliai.id)?.sidebarHidden;
     };
-    expect(hiddenAfter(() => store.patchBotProfile(maus.id, { title: "Helper" }))).toBe(true);
-    expect(hiddenAfter(() => store.patchBotProfile(maus.id, { name: "Nova" }))).toBe(false);
-    expect(hiddenAfter(() => store.setBotsSection([maus.id], "Work"))).toBe(false);
-    expect(hiddenAfter(() => store.setBotsSection([maus.id], "Work"))).toBe(true);
-    expect(hiddenAfter(() => store.updateTeamMembers("Work", [], [maus.id]))).toBe(false);
-    expect(hiddenAfter(() => store.updateTeamMembers("Work", [maus.id], []))).toBe(false);
+    expect(hiddenAfter(() => store.patchBotProfile(intelliai.id, { title: "Helper" }))).toBe(true);
+    expect(hiddenAfter(() => store.patchBotProfile(intelliai.id, { name: "Nova" }))).toBe(false);
+    expect(hiddenAfter(() => store.setBotsSection([intelliai.id], "Work"))).toBe(false);
+    expect(hiddenAfter(() => store.setBotsSection([intelliai.id], "Work"))).toBe(true);
+    expect(hiddenAfter(() => store.updateTeamMembers("Work", [], [intelliai.id]))).toBe(false);
+    expect(hiddenAfter(() => store.updateTeamMembers("Work", [intelliai.id], []))).toBe(false);
   });
 
   it("shows a hidden IntelliAI again after its department is deleted or a reviewed setup renames it", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
-    store.setBotsSection([maus.id], "Work");
-    store.patchBot(maus.id, { sidebarHidden: true });
+    const intelliai = boot(store)!;
+    store.setBotsSection([intelliai.id], "Work");
+    store.patchBot(intelliai.id, { sidebarHidden: true });
     expect(store.deleteSection("Work")).toBeUndefined();
-    expect(store.bot(maus.id)?.sidebarHidden).toBe(false);
-    store.patchBot(maus.id, { sidebarHidden: true });
-    store.applyTeamSetup({ version: 1, requestId: "setup-rename", botId: maus.id, threadId: maus.threadId,
+    expect(store.bot(intelliai.id)?.sidebarHidden).toBe(false);
+    store.patchBot(intelliai.id, { sidebarHidden: true });
+    store.applyTeamSetup({ version: 1, requestId: "setup-rename", botId: intelliai.id, threadId: intelliai.threadId,
       reason: "Requested", createdAt: 1, requesterRevision: "fixture", newTeams: [], operations: [
-        { action: "update", botId: maus.id, fields: { name: "Nova" } },
+        { action: "update", botId: intelliai.id, fields: { name: "Nova" } },
       ] });
-    expect(store.bot(maus.id)).toMatchObject({ name: "Nova", sidebarHidden: false });
+    expect(store.bot(intelliai.id)).toMatchObject({ name: "Nova", sidebarHidden: false });
   });
 
   it("knows a renamed IntelliAI by its mark: no second one on update, Chief tools kept", () => {
@@ -179,77 +179,77 @@ describe("IntelliAI, every person's helper", () => {
     store.createBot({ name: "Writer" });
     const chief = store.createBot({ name: "Clive" });
     store.setChiefOfStaff(chief.id);
-    const maus = boot(store)!;
-    store.patchBot(maus.id, { name: "Jarvis", color: "blue" });
+    const intelliai = boot(store)!;
+    store.patchBot(intelliai.id, { name: "Jarvis", color: "blue" });
     const restarted = new Store(selection);
     boot(restarted);
-    expect(placeMausBots(restarted).map((bot) => [bot.id, bot.name])).toEqual([[maus.id, "Jarvis"]]);
-    expect(chiefLevel(restarted.bot(maus.id))).toBe(true);
+    expect(placeIntelliAIs(restarted).map((bot) => [bot.id, bot.name])).toEqual([[intelliai.id, "Jarvis"]]);
+    expect(chiefLevel(restarted.bot(intelliai.id))).toBe(true);
     expect(restarted.bots).toHaveLength(3);
   });
 
-  it("never takes a first bot that is not a new install's IntelliAI: it gets a IntelliAI beside it", () => {
+  it("never takes a first bot that is not a new install's IntelliAI: it gets an IntelliAI beside it", () => {
     const store = new Store(selection);
     const pixel = store.createBot({ name: "Pixel" });
-    const maus = boot(store)!;
-    expect(maus.id).not.toBe(pixel.id);
+    const intelliai = boot(store)!;
+    expect(intelliai.id).not.toBe(pixel.id);
     expect(store.bot(pixel.id)?.defaultBot).toBeUndefined();
   });
 
   it("introduces itself once: not again after the asks were answered or dismissed, nor after a restart", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
-    const [intro] = intros(store, maus);
+    const intelliai = boot(store)!;
+    const [intro] = intros(store, intelliai);
     expect(intro?.card?.options).toHaveLength(4);
-    store.appendMessage(maus.threadId, { role: "user", kind: "text", text: "What can you do?" });
-    expect(store.messagesFor(maus.threadId).find((message) => message.id === intro!.id)?.card?.dismissed).toBe(true);
+    store.appendMessage(intelliai.threadId, { role: "user", kind: "text", text: "What can you do?" });
+    expect(store.messagesFor(intelliai.threadId).find((message) => message.id === intro!.id)?.card?.dismissed).toBe(true);
     for (let restart = 0; restart < 2; restart++) boot(new Store(selection));
     const after = new Store(selection);
-    expect(intros(after, after.bot(maus.id)!)).toHaveLength(1);
+    expect(intros(after, after.bot(intelliai.id)!)).toHaveLength(1);
   });
 
   it("never counts its intro as something that needs the person", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
-    expect(intros(store, maus)).toHaveLength(1);
+    const intelliai = boot(store)!;
+    expect(intros(store, intelliai)).toHaveLength(1);
     expect(mdb.attentionRows(0).filter((row) => row.kind === "options")).toEqual([]);
   });
 
   it("is hidden, never deleted or archived, and a hidden IntelliAI is never made again", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
+    const intelliai = boot(store)!;
     const other = store.createBot({ name: "Writer" });
-    expect(() => store.deleteBot(maus.id)).toThrow(/IntelliAI can't be deleted or archived/);
-    expect(store.bot(maus.id)).toBeTruthy();
-    expect(defaultBotPatchRefusal(maus, { hidden: true })).toMatch(/Show IntelliAI in the sidebar/);
+    expect(() => store.deleteBot(intelliai.id)).toThrow(/IntelliAI can't be deleted or archived/);
+    expect(store.bot(intelliai.id)).toBeTruthy();
+    expect(defaultBotPatchRefusal(intelliai, { hidden: true })).toMatch(/Show IntelliAI in the sidebar/);
     expect(defaultBotPatchRefusal(other, { sidebarHidden: true })).toMatch(/Only IntelliAI/);
-    expect(defaultBotPatchRefusal(maus, { sidebarHidden: "yes" })).toBe("sidebarHidden must be true or false");
-    expect(defaultBotPatchRefusal(maus, { sidebarHidden: true })).toBeNull();
-    store.patchBot(maus.id, { sidebarHidden: true });
+    expect(defaultBotPatchRefusal(intelliai, { sidebarHidden: "yes" })).toBe("sidebarHidden must be true or false");
+    expect(defaultBotPatchRefusal(intelliai, { sidebarHidden: true })).toBeNull();
+    store.patchBot(intelliai.id, { sidebarHidden: true });
     const restarted = new Store(selection);
     boot(restarted);
-    expect(placeMausBots(restarted).map((bot) => [bot.id, bot.sidebarHidden])).toEqual([[maus.id, true]]);
-    restarted.patchBot(maus.id, { sidebarHidden: false });
-    expect(new Store(selection).bot(maus.id)?.sidebarHidden).toBe(false);
+    expect(placeIntelliAIs(restarted).map((bot) => [bot.id, bot.sidebarHidden])).toEqual([[intelliai.id, true]]);
+    restarted.patchBot(intelliai.id, { sidebarHidden: false });
+    expect(new Store(selection).bot(intelliai.id)?.sidebarHidden).toBe(false);
   });
 
   it("demotes to a regular bot on defaultBot: null, then it can be deleted", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
+    const intelliai = boot(store)!;
     const other = store.createBot({ name: "Writer" });
-    expect(defaultBotPatchRefusal(maus, { defaultBot: {} })).toMatch(/only be cleared/);
-    expect(defaultBotPatchRefusal(maus, { defaultBot: null })).toBeNull();
+    expect(defaultBotPatchRefusal(intelliai, { defaultBot: {} })).toMatch(/only be cleared/);
+    expect(defaultBotPatchRefusal(intelliai, { defaultBot: null })).toBeNull();
     expect(defaultBotPatchRefusal(other, { defaultBot: null })).toBeNull();
-    store.patchBot(maus.id, { defaultBot: undefined });
-    expect(store.bot(maus.id)?.defaultBot).toBeUndefined();
-    expect(() => store.deleteBot(maus.id)).not.toThrow();
-    expect(store.bot(maus.id)).toBeNull();
+    store.patchBot(intelliai.id, { defaultBot: undefined });
+    expect(store.bot(intelliai.id)?.defaultBot).toBeUndefined();
+    expect(() => store.deleteBot(intelliai.id)).not.toThrow();
+    expect(store.bot(intelliai.id)).toBeNull();
   });
 
   it("is never made twice for one place, even once its mark is gone", () => {
     const store = new Store(selection);
-    const maus = boot(store)!;
-    store.patchBot(maus.id, { defaultBot: undefined });
+    const intelliai = boot(store)!;
+    store.patchBot(intelliai.id, { defaultBot: undefined });
     expect(boot(store)).toBeNull();
     expect(store.bots).toHaveLength(1);
   });
@@ -260,7 +260,7 @@ describe("IntelliAI, every person's helper", () => {
     const second = store.createBot({ name: "IntelliAI 2" });
     store.patchBot(second.id, { defaultBot: {} });
     expect(boot(store)?.id).toBe(first.id);
-    expect(placeMausBots(store).map((bot) => bot.id)).toEqual([first.id]);
+    expect(placeIntelliAIs(store).map((bot) => bot.id)).toEqual([first.id]);
   });
 
   it("gives each Team Cloud member their own private IntelliAI, and the team no IntelliAI of its own", () => {
@@ -311,11 +311,11 @@ describe("IntelliAI, every person's helper", () => {
       const cloud = new Store(selection);
       cloud.seedIfEmpty();
       boot(cloud);
-      const starter = placeMausBots(cloud)[0]!;
-      const arrivingMaus = cloud.createBot({ name: "IntelliAI" }, { id: "desk-maus-000001", seedMessages: false });
-      expect(await arrive(cloud, arrivingMaus.id, fields({ defaultBot: {}, sidebarHidden: true, welcomed: true }))).toBe(200);
-      expect(placeMausBots(cloud).map((bot) => bot.id)).toEqual([arrivingMaus.id]);
-      expect(cloud.bot(arrivingMaus.id)).toMatchObject({ sidebarHidden: true, welcomed: true });
+      const starter = placeIntelliAIs(cloud)[0]!;
+      const arrivingIntelliAI = cloud.createBot({ name: "IntelliAI" }, { id: "desk-intelliai-000001", seedMessages: false });
+      expect(await arrive(cloud, arrivingIntelliAI.id, fields({ defaultBot: {}, sidebarHidden: true, welcomed: true }))).toBe(200);
+      expect(placeIntelliAIs(cloud).map((bot) => bot.id)).toEqual([arrivingIntelliAI.id]);
+      expect(cloud.bot(arrivingIntelliAI.id)).toMatchObject({ sidebarHidden: true, welcomed: true });
       expect(cloud.bot(starter.id)).toMatchObject({ chiefOfStaff: true });
       expect(cloud.bot(starter.id)?.hidden).toBeFalsy();
       const pixel = cloud.createBot({ name: "Pixel" }, { id: "desk-chief-00001", seedMessages: false });
@@ -323,19 +323,19 @@ describe("IntelliAI, every person's helper", () => {
       expect(cloud.bot(starter.id)).toMatchObject({ hidden: true });
       expect(cloud.bot(starter.id)?.defaultBot).toBeUndefined();
       expect(cloud.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([pixel.id]);
-      expect(placeMausBots(cloud).map((bot) => bot.id)).toEqual([arrivingMaus.id]);
+      expect(placeIntelliAIs(cloud).map((bot) => bot.id)).toEqual([arrivingIntelliAI.id]);
     });
 
     it("still makes one IntelliAI on My Cloud when this computer's arrives renamed and with its own picture", async () => {
       const cloud = new Store(selection);
       cloud.seedIfEmpty();
       boot(cloud);
-      const starter = placeMausBots(cloud)[0]!;
+      const starter = placeIntelliAIs(cloud)[0]!;
       cloud.patchBot(starter.id, { name: "Starter" });
-      const arriving = cloud.createBot({ name: "Jarvis" }, { id: "desk-maus-000003", seedMessages: false });
+      const arriving = cloud.createBot({ name: "Jarvis" }, { id: "desk-intelliai-000003", seedMessages: false });
       cloud.patchBot(arriving.id, { avatarUrl: "/api/attachments/jarvis.png", avatarCrop: "circle" });
       expect(await arrive(cloud, arriving.id, fields({ defaultBot: {}, welcomed: true }))).toBe(200);
-      expect(placeMausBots(cloud).map((bot) => [bot.id, bot.name, bot.avatarUrl])).toEqual([[arriving.id, "Jarvis", "/api/attachments/jarvis.png"]]);
+      expect(placeIntelliAIs(cloud).map((bot) => [bot.id, bot.name, bot.avatarUrl])).toEqual([[arriving.id, "Jarvis", "/api/attachments/jarvis.png"]]);
       expect(cloud.bot(starter.id)?.defaultBot).toBeUndefined();
     });
 
@@ -344,9 +344,9 @@ describe("IntelliAI, every person's helper", () => {
       cloud.seedIfEmpty();
       const theirs = boot(cloud)!;
       cloud.appendMessage(theirs.threadId, { role: "user", kind: "text", text: "Hi" });
-      const arriving = cloud.createBot({ name: "IntelliAI" }, { id: "desk-maus-000002", seedMessages: false });
+      const arriving = cloud.createBot({ name: "IntelliAI" }, { id: "desk-intelliai-000002", seedMessages: false });
       expect(await arrive(cloud, arriving.id, fields({ defaultBot: {}, sidebarHidden: true }), "Amit's MacBook")).toBe(200);
-      expect(placeMausBots(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
+      expect(placeIntelliAIs(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
       expect(cloud.bot(theirs.id)).toMatchObject({ name: "IntelliAI", chiefOfStaff: true });
       expect(cloud.bot(theirs.id)?.hidden).toBeFalsy();
       const moved = cloud.bot(arriving.id)!;
@@ -356,20 +356,20 @@ describe("IntelliAI, every person's helper", () => {
       expect(defaultBotPatchRefusal(cloud.bot(theirs.id), { hidden: true })).toContain("can't be deleted or archived");
       expect(boot(cloud)?.id).toBe(theirs.id);
       // A Mac IntelliAI that was the Chief there doesn't take the crown from the one kept here.
-      const chief = cloud.createBot({ name: "IntelliAI" }, { id: "desk-maus-000006", seedMessages: false });
+      const chief = cloud.createBot({ name: "IntelliAI" }, { id: "desk-intelliai-000006", seedMessages: false });
       expect(await arrive(cloud, chief.id, fields({ defaultBot: {}, chiefOfStaff: true }), "Amit's MacBook")).toBe(200);
       expect(cloud.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([theirs.id]);
       // Nor on a later pass that sends only its Chief fields: the computer it comes from says it is the IntelliAI there.
       expect(await arrive(cloud, chief.id, { chiefOfStaff: true, managedSections: ["General"] }, "Amit's MacBook", { sourceDefault: true })).toBe(200);
       expect(cloud.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([theirs.id]);
-      expect(placeMausBots(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
+      expect(placeIntelliAIs(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
       // Nor from a Chief here that is not the IntelliAI.
       const lee = cloud.createBot({ name: "Lee" }, { id: "cloud-lee-000008", seedMessages: false });
       cloud.setChiefOfStaff(lee.id);
-      const third = cloud.createBot({ name: "IntelliAI" }, { id: "desk-maus-000009", seedMessages: false });
+      const third = cloud.createBot({ name: "IntelliAI" }, { id: "desk-intelliai-000009", seedMessages: false });
       expect(await arrive(cloud, third.id, fields({ defaultBot: {}, chiefOfStaff: true, managedSections: ["General"] }), "Amit's MacBook")).toBe(200);
       expect(cloud.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([lee.id]);
-      // A Chief that is not a IntelliAI takes the crown.
+      // A Chief that is not an IntelliAI takes the crown.
       const ada = cloud.createBot({ name: "Ada" }, { id: "desk-ada-000007", seedMessages: false });
       expect(await arrive(cloud, ada.id, { chiefOfStaff: true }, "Amit's MacBook")).toBe(200);
       expect(cloud.bots.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([ada.id]);
@@ -379,21 +379,21 @@ describe("IntelliAI, every person's helper", () => {
       const cloud = new Store(selection);
       const theirs = boot(cloud)!;
       cloud.patchBot(theirs.id, { soul: "Answer in French." });
-      const jarvis = cloud.createBot({ name: "Jarvis" }, { id: "desk-maus-000004", seedMessages: false });
+      const jarvis = cloud.createBot({ name: "Jarvis" }, { id: "desk-intelliai-000004", seedMessages: false });
       expect(await arrive(cloud, jarvis.id, fields({ defaultBot: {} }), "Amit's MacBook")).toBe(200);
       expect(cloud.bot(jarvis.id)).toMatchObject({ name: "Jarvis" });
       expect(cloud.bot(jarvis.id)?.defaultBot).toBeUndefined();
-      const unnamed = cloud.createBot({ name: "IntelliAI" }, { id: "desk-maus-000005", seedMessages: false });
+      const unnamed = cloud.createBot({ name: "IntelliAI" }, { id: "desk-intelliai-000005", seedMessages: false });
       expect(await arrive(cloud, unnamed.id, fields({ defaultBot: {} }))).toBe(200);
       expect(cloud.bot(unnamed.id)).toMatchObject({ name: "IntelliAI (from another computer)" });
-      expect(placeMausBots(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
+      expect(placeIntelliAIs(cloud).map((bot) => bot.id)).toEqual([theirs.id]);
     });
 
     it("comes home to exactly the one IntelliAI My Cloud had, and makes none", () => {
       const cloud = new Store(selection);
       cloud.seedIfEmpty();
-      const mausOnCloud = boot(cloud)!;
-      cloud.patchBot(mausOnCloud.id, { name: "Jarvis", sidebarHidden: true });
+      const intelliaiOnCloud = boot(cloud)!;
+      cloud.patchBot(intelliaiOnCloud.id, { name: "Jarvis", sidebarHidden: true });
       const backup = readFileSync(join(DATA_DIR, "bots.json"), "utf8");
       for (const file of ["bots.json", "default-bot.json"]) rmSync(join(DATA_DIR, file), { force: true });
       const desk = new Store(selection);
@@ -404,8 +404,8 @@ describe("IntelliAI, every person's helper", () => {
       const home = new Store(selection);
       home.seedIfEmpty();
       boot(home);
-      expect(home.bots.map((bot) => bot.id)).toEqual([mausOnCloud.id]);
-      expect(placeMausBots(home)[0]).toMatchObject({ name: "Jarvis", sidebarHidden: true });
+      expect(home.bots.map((bot) => bot.id)).toEqual([intelliaiOnCloud.id]);
+      expect(placeIntelliAIs(home)[0]).toMatchObject({ name: "Jarvis", sidebarHidden: true });
     });
   });
 });

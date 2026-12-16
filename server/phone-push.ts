@@ -36,7 +36,7 @@ export const PHONE_PUSH_FILE = "push-devices.json";
 export const PHONE_PUSH_ENV = "OMB_PHONE_PUSH";
 /** A push-only installation credential, for a server that holds no other (a Cloud home). */
 export const PHONE_PUSH_CREDENTIAL_ENV = "OMB_PUSH_CREDENTIAL";
-export const PHONE_PUSH_DESKTOP_MESSAGE = "openmausbot:phone-push-access";
+export const PHONE_PUSH_DESKTOP_MESSAGE = "intelliai:phone-push-access";
 
 const INSTALLATION_CREDENTIAL = /^omb_install_[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}$/;
 /** As routes/phones.ts `phoneKey` mints them. */

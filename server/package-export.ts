@@ -213,7 +213,7 @@ export function createBotPackageExport(input: {
     }];
   });
 
-  const id = portableKey(input.name, "openmaus-package", new Set());
+  const id = portableKey(input.name, "intelliai-package", new Set());
   const agents: BotPackageDefinition["agents"] = bots.map((bot) => {
     const appearance: BotPackageDefinition["agents"][number]["appearance"] = { color: bot.color };
     if (bot.mascotExpression) appearance.mascotExpression = bot.mascotExpression;
@@ -651,7 +651,7 @@ export function createTeamPackageExport(input: TeamExportInput): TeamExportResul
       agent,
       ...(goal ? { room: roomKeys.get(routine.groupId!)! } : {}),
       prompt: routine.prompt,
-      runOn: goal ? "maus" as const : routine.runOn,
+      runOn: goal ? "intelliai" as const : routine.runOn,
       schedule: portableSchedule(routine.schedule),
       durationMinutes: routine.durationMinutes,
       ...(routine.timeoutMinutes === undefined ? {} : { timeoutMinutes: routine.timeoutMinutes }),

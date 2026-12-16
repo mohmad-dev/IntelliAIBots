@@ -18,7 +18,7 @@ export function validateBaseUrl(url: string): string {
     throw new Error("IntelliAI URL must use http:// or https://");
   }
   if (parsed.username || parsed.password) {
-    throw new Error("IntelliAI URL must not contain credentials; use OPENMAUSBOT_TOKEN instead");
+    throw new Error("IntelliAI URL must not contain credentials; use INTELLIAI_TOKEN instead");
   }
   if ((parsed.pathname !== "/" && parsed.pathname !== "") || parsed.search || parsed.hash) {
     throw new Error("IntelliAI URL must be an origin without a path, query, or fragment");
@@ -29,7 +29,7 @@ export function validateBaseUrl(url: string): string {
   return parsed.origin;
 }
 
-const configuredUrl = process.env.OPENMAUSBOT_URL ||
+const configuredUrl = process.env.INTELLIAI_URL ||
   (process.env.OMB_PORT ? `http://127.0.0.1:${process.env.OMB_PORT}` : undefined);
 
 export const OMB_BASE_URL = validateBaseUrl(configuredUrl || "http://127.0.0.1:8799");
@@ -39,18 +39,18 @@ const DISCOVERY_URLS = configuredUrl
 let discoveredBaseUrl: string | undefined;
 
 export function log(msg: string) {
-  process.stderr.write(`[openmausbot-mcp] ${msg}\n`);
+  process.stderr.write(`[intelliai-mcp] ${msg}\n`);
 }
 
 export const DEFAULT_REQUEST_TIMEOUT_MS = 30_000;
 
 function requestTimeoutMs(): number {
-  const raw = Number(process.env.OPENMAUSBOT_MCP_TIMEOUT_MS);
+  const raw = Number(process.env.INTELLIAI_MCP_TIMEOUT_MS);
   return Number.isFinite(raw) && raw >= 1_000 && raw <= 120_000 ? Math.floor(raw) : DEFAULT_REQUEST_TIMEOUT_MS;
 }
 
 function requestHeaders(options: RequestInit): NonNullable<RequestInit["headers"]> {
-  const token = process.env.OPENMAUSBOT_TOKEN?.trim();
+  const token = process.env.INTELLIAI_TOKEN?.trim();
   const headers = new Headers(options.headers);
   if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
   if (token && !headers.has("Authorization")) headers.set("Authorization", `Bearer ${token}`);
@@ -58,7 +58,7 @@ function requestHeaders(options: RequestInit): NonNullable<RequestInit["headers"
 }
 
 /** A refusal from the API, with its HTTP status for callers that branch on it. */
-export class OpenMausBotApiError extends Error {
+export class IntelliAIApiError extends Error {
   readonly status: number;
   constructor(status: number, message: string) {
     super(message);
@@ -74,11 +74,11 @@ async function fetchJson(url: string, options: RequestInit = {}): Promise<any> {
   if (!response.ok) {
     const text = await response.text().catch(() => "");
     if (response.status === 403 && !new Headers(headers).has("Authorization")) {
-      throw new OpenMausBotApiError(403, /on this shared server/.test(text) // the server says which kind refused it
-        ? "This is a shared server, so a program on it without a paired session token may only check its health. Set OPENMAUSBOT_TOKEN to a paired session (openmausbot connect), as described in docs/mcp-server.md."
-        : "IntelliAI refused this request because the installed desktop app requires a paired session token. Set OPENMAUSBOT_TOKEN as described in docs/mcp-server.md.");
+      throw new IntelliAIApiError(403, /on this shared server/.test(text) // the server says which kind refused it
+        ? "This is a shared server, so a program on it without a paired session token may only check its health. Set INTELLIAI_TOKEN to a paired session (intelliai connect), as described in docs/mcp-server.md."
+        : "IntelliAI refused this request because the installed desktop app requires a paired session token. Set INTELLIAI_TOKEN as described in docs/mcp-server.md.");
     }
-    throw new OpenMausBotApiError(response.status, `IntelliAI API error (${response.status}): ${text || response.statusText}`);
+    throw new IntelliAIApiError(response.status, `IntelliAI API error (${response.status}): ${text || response.statusText}`);
   }
   try {
     return await response.json();
@@ -95,7 +95,7 @@ export async function probeBaseUrls(candidates: string[]): Promise<string> {
       const health = await fetchJson(`${candidate}/api/health`, {
         signal: AbortSignal.timeout(Math.min(requestTimeoutMs(), 2_000)),
       });
-      if (health?.app !== "openmausbot") {
+      if (health?.app !== "intelliai") {
         failures.push(`${candidate} answered, but it was not IntelliAI`);
         continue;
       }
@@ -109,8 +109,8 @@ export async function probeBaseUrls(candidates: string[]): Promise<string> {
 
 export async function resolveBaseUrl(): Promise<string> {
   if (discoveredBaseUrl) return discoveredBaseUrl;
-  if (process.env.OPENMAUSBOT_TOKEN?.trim() && !configuredUrl) {
-    throw new Error("Set OPENMAUSBOT_URL or OMB_PORT when using OPENMAUSBOT_TOKEN so credentials are never sent during port discovery");
+  if (process.env.INTELLIAI_TOKEN?.trim() && !configuredUrl) {
+    throw new Error("Set INTELLIAI_URL or OMB_PORT when using INTELLIAI_TOKEN so credentials are never sent during port discovery");
   }
   discoveredBaseUrl = await probeBaseUrls(DISCOVERY_URLS);
   return discoveredBaseUrl;
@@ -750,7 +750,7 @@ function sendReceipt(receipt: unknown) {
   };
 }
 
-/** Hooks a caller can give a long tool call (the openmausbot CLI streams progress). */
+/** Hooks a caller can give a long tool call (the intelliai CLI streams progress). */
 export interface ToolCallHooks {
   /** Each new state of the job a wait watches. */
   onProgress?(job: Record<string, any>): void;
@@ -777,8 +777,8 @@ export async function waitForJob(
       ...(wait > 0 ? { wait: String(wait) } : {}), ...(version !== undefined ? { version } : {}) });
     const job: Record<string, any> = await fetcher(`/api/threads/${encodeURIComponent(threadId)}/job?${params.toString()}`,
       options.signal ? { signal: options.signal } : {}).catch((error: unknown) => { // a server without the route; a gone conversation is itself
-      throw error instanceof OpenMausBotApiError && error.status === 404 && !/no such conversation/.test(error.message)
-        ? new OpenMausBotApiError(404, "This IntelliAI server cannot report a conversation's job (GET /api/threads/:id/job); update it, then wait again.") : error;
+      throw error instanceof IntelliAIApiError && error.status === 404 && !/no such conversation/.test(error.message)
+        ? new IntelliAIApiError(404, "This IntelliAI server cannot report a conversation's job (GET /api/threads/:id/job); update it, then wait again.") : error;
     });
     since = Number(job.since);
     if (job.version !== version) options.onProgress?.(job);
@@ -802,11 +802,11 @@ export async function handleToolCall(
   switch (name) {
     case "get_system_health": {
       const res = await fetcher("/api/health");
-      if (res?.app !== "openmausbot") throw new Error("The configured endpoint is not an IntelliAI server");
+      if (res?.app !== "intelliai") throw new Error("The configured endpoint is not an IntelliAI server");
       return {
         status: "connected",
         endpoint: discoveredBaseUrl ?? OMB_BASE_URL,
-        app: "openmausbot",
+        app: "intelliai",
         packaged: Boolean(res.static),
       };
     }
@@ -1277,7 +1277,7 @@ export async function processMcpMessage(
           tools: {},
         },
         serverInfo: {
-          name: "openmausbot-mcp",
+          name: "intelliai-mcp",
           version: "1.1.0",
         },
         instructions: "Use bounded read tools before mutating the IntelliAI team. Approval grants, deletion, and computer lifecycle are intentionally unavailable.",
@@ -1365,7 +1365,7 @@ export async function processMcpMessage(
 }
 
 /** Serve MCP on this process's stdin and stdout until stdin closes (then
- * resolves): what `pnpm mcp`, dist-server/mcp-server.js and `openmausbot mcp` run. */
+ * resolves): what `pnpm mcp`, dist-server/mcp-server.js and `intelliai mcp` run. */
 export function runStdio(): Promise<void> {
   log("IntelliAI MCP server running on stdio");
   const rl = readline.createInterface({

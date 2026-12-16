@@ -30,7 +30,7 @@ paths = [
   '''^server/cloud-home.test.ts$''',
   '''^server/cloud-lending-chrome.e2e.test.ts$''',
   '''^server/cloud-send-verify.test.ts$''',
-  '''^server/cloud-team-mausbot-reach.e2e.test.ts$''',
+  '''^server/cloud-team-intelliai-reach.e2e.test.ts$''',
   '''^server/comms.test.ts$''',
   '''^server/decider/helper-backends.test.ts$''',
   '''^server/decision-log.test.ts$''',

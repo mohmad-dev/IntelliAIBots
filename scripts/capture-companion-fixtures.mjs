@@ -29,7 +29,7 @@ const HARNESS = `http://127.0.0.1:${HARNESS_PORT}`;
 const SIDECAR = `http://127.0.0.1:${COMPANION_PORT}`;
 const CONTROL = `http://127.0.0.1:${CONTROL_PORT}`;
 const CONTROL_TOKEN = randomBytes(32).toString("base64url");
-const controlHeaders = { "x-openmausbot-control-token": CONTROL_TOKEN };
+const controlHeaders = { "x-intelliai-control-token": CONTROL_TOKEN };
 
 const PROFILE = { name: "Ada Lovelace", email: "ada@example.com" };
 
@@ -310,7 +310,7 @@ async function main() {
       prompt: "Check Discord for new bug reports and file them.",
       target: "bot",
       botId: kiwi.id,
-      runOn: "maus",
+      runOn: "intelliai",
       enabled: true,
       schedule: { type: "interval", everyMinutes: 5, anchorAt: Date.now() },
     }),

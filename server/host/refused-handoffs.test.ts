@@ -8,8 +8,8 @@ const B = { people: ["mara@acme.test"] };
 const rooms: RosterMember = { id: "rooms", name: "Rooms", visibility: B };
 const hours: RosterMember = { id: "hours", name: "Staff Hours", visibility: B };
 const books: RosterMember = { id: "books", name: "Bookkeeping", visibility: "admins" };
-const mausbot: RosterMember = { id: "maus", name: "IntelliAI", visibility: { people: ["olive@acme.test"] }, defaultBot: { person: "olive@acme.test" } };
-const bots = [rooms, hours, books, mausbot];
+const intelliai: RosterMember = { id: "intelliai", name: "IntelliAI", visibility: { people: ["olive@acme.test"] }, defaultBot: { person: "olive@acme.test" } };
+const bots = [rooms, hours, books, intelliai];
 
 function fixture(over: { writer?: string; asked?: string | null; run?: boolean; own?: boolean } = {}) {
   const lines: Array<{ to: string; delivery: Delivery }> = [];

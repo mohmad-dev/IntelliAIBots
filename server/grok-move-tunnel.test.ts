@@ -106,7 +106,7 @@ describe("the Grok Bot link", () => {
     expect(second.connectorUrl).not.toBe(first.connectorUrl);
     expect(second).toMatchObject({ available: true, arrived: [] });
     expect(second.stopped).toBeUndefined();
-    await post(second.connectorUrl!, send("Maus"));
+    await post(second.connectorUrl!, send("IntelliAI"));
     expect(move.look(1).arrived.map((arrival) => arrival.seq)).toEqual([2]);
 
     const brief = harness({ ttlMs: 60 });

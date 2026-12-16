@@ -1,10 +1,10 @@
 import type { HelperFollowupField } from "./helper-followup.ts";
-import type { MausColor } from "./wire.ts";
+import type { IntelliAIColor } from "./wire.ts";
 
 /** IntelliAI: every person's built-in helper. A new install's first bot (its Chief of Staff too); an existing place or
  * person without one is given one once. It can be renamed and recoloured, hidden from the sidebar, never deleted. */
 export const DEFAULT_BOT_NAME = "IntelliAI";
-export const DEFAULT_BOT_COLOR: MausColor = "chrome";
+export const DEFAULT_BOT_COLOR: IntelliAIColor = "chrome";
 
 export interface DefaultBotMark {
   /** Team Cloud only: the lowercased email of the member this IntelliAI belongs to. Absent: the place's own. */
@@ -35,7 +35,7 @@ export function viewersDefaultBot<T extends DefaultBotFields>(bots: readonly T[]
     ?? bots.find((bot) => bot.defaultBot && !defaultBotPerson(bot));
 }
 
-/** A IntelliAI hidden from the sidebar comes back when it is renamed or moved to another department, unless the same
+/** An IntelliAI hidden from the sidebar comes back when it is renamed or moved to another department, unless the same
  * change says whether to show it. Returns the patch to save. */
 export function reshowWhenMoved<P extends { name?: string; section?: string; sidebarHidden?: boolean }>(
   bot: DefaultBotFields & { name: string; section?: string },

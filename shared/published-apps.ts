@@ -1,7 +1,7 @@
 /** One thing a bot put online, as the Published apps page shows it (GET /api/published-apps). */
 export interface PublishedApp {
   id: string;
-  /** `page`: a page published from this server to a IntelliAI link. `netlify`: a site on the person's own Netlify account.
+  /** `page`: a page published from this server to an IntelliAI link. `netlify`: a site on the person's own Netlify account.
    * `included`: an app on the hosting the Cloud plan includes. */
   source: "page" | "netlify" | "included";
   title: string;

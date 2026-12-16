@@ -1269,7 +1269,7 @@
       "app_settings"
     ]
   },
-  "default+mausbot": {
+  "default+intelliai": {
     "bytes": 58872,
     "sha256": "08f75e1319fb9d2bd274560fc664cb95c11ebe3e368520fdec20fcee8a10fd0f",
     "tools": [
@@ -1328,7 +1328,7 @@
       "mark_notifications_read"
     ]
   },
-  "skills+shared+voice+mausbot": {
+  "skills+shared+voice+intelliai": {
     "bytes": 64239,
     "sha256": "8074b0fbf1df83c2896c02b276cd89002b4f02c12f2d2b13c81e7b5f574670b4",
     "tools": [

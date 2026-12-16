@@ -66,7 +66,7 @@ export const WIDGET_SAMPLES: Record<string, unknown> = {
   pullRequests: {
     type: "ListView",
     title: "Pull requests",
-    caption: "mausbot-mobile",
+    caption: "intelliai-mobile",
     meta: "3 open",
     children: [
       prRow(750, "iOS: mid-turn steer", "#750 · 4 files · passed 2h ago", "Ready", "success"),
@@ -80,7 +80,7 @@ export const WIDGET_SAMPLES: Record<string, unknown> = {
   buildStatus: {
     type: "Card",
     title: "Build 25 to TestFlight",
-    caption: "OpenMausMobile 1.4.0 (25)",
+    caption: "IntelliAIMobile 1.4.0 (25)",
     status: { text: "Uploading", icon: "upload" },
     children: [
       { type: "Progress", value: 0.62, label: "about 40s left" },

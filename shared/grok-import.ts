@@ -15,7 +15,7 @@ import { normalizeCronSchedule } from "./routine-schedule.ts";
 import { parseSkillMd, scanSkillText, SKILL_FILE_MAX_BYTES, yamlFrontmatterValue } from "./skill-md.ts";
 
 export const GROK_EXPORT_FORMAT = "grok-bot-export";
-const OLD_EXPORT_FORMAT = "openmaus.grok/1";
+const OLD_EXPORT_FORMAT = "intelliai.grok/1";
 /** How the file the Bot writes is named, one per Bot. */
 export const GROK_EXPORT_FILE = /^grok-bot-export[^/\\]*\.(?:json|md|txt)$/i;
 export const GROK_EXPORT_MAX_CHARS = 4 * 1024 * 1024;
@@ -207,7 +207,7 @@ function readApp(app: unknown): GrokApp[] {
   }] : [];
 }
 
-/** The current shape, and the fields the earlier openmaus.grok/1 prompt asked for. */
+/** The current shape, and the fields the earlier intelliai.grok/1 prompt asked for. */
 function readBot(bot: Record<string, unknown>): GrokBot {
   return {
     name: oneLine(first(bot.name)),
@@ -481,7 +481,7 @@ export function grokMovePlan(bot: GrokBot, options: { timeZone?: string; takenSe
       name: jobName,
       agent: agentKey,
       prompt: `${routine.instruction}${usesSkills.length ? `\n\nUse these skills: ${usesSkills.join(", ")}.` : ""}`.slice(0, 20_000),
-      runOn: "maus",
+      runOn: "intelliai",
       schedule,
       durationMinutes: 30,
       enabledAfterInstall: false,

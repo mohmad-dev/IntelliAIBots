@@ -25,7 +25,7 @@ test("requestHost reads every input shape", () => {
 });
 
 test("fetch refuses blocked hosts and passes every other host through", async () => {
-  for (const url of ["https://cloud.openmausbot.com/api/cloud/desktop/session", "https://x.mausbot.page/", "https://openmausbot-composio.milindsoni201.workers.dev/v1", "https://us.i.posthog.com/e/"]) {
+  for (const url of ["https://cloud.openmausbot.com/api/cloud/desktop/session", "https://x.mausbot.page/", "https://intelliai-composio.milindsoni201.workers.dev/v1", "https://us.i.posthog.com/e/"]) {
     await assert.rejects(target.fetch(url), (error) => error.code === UPSTREAM_BLOCKED_CODE);
   }
   await assert.rejects(target.fetch(new Request("https://accounts.openmausbot.com/v1/x")), (error) => error.code === UPSTREAM_BLOCKED_CODE);

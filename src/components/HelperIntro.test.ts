@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// MausBot's first messages. Simple mode: three short bubbles, a follow-up once it has looked around (written once by
+// IntelliAI's first messages. Simple mode: three short bubbles, a follow-up once it has looked around (written once by
 // the server, as a real message) and chips for only what is still missing. Advanced mode: the one bubble with asks it
 // always had.
 import { act, createElement } from "react";
@@ -54,7 +54,7 @@ const { SIMPLE_BOT_BUBBLE } = await import("./chat-bubble");
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const claude = (ready: boolean): InstanceInfo => ({ instanceId: "claude", driverKind: "claudeAgent", displayName: "Claude",
   snapshot: { state: ready ? "available" : "unavailable", authenticated: ready }, models: { default: "m", options: [] } });
-const maus = (extra: Partial<Bot> = {}): Bot => ({ id: "maus", threadId: "t", name: "IntelliAI", title: "", description: "", notifications: true,
+const intelliai = (extra: Partial<Bot> = {}): Bot => ({ id: "intelliai", threadId: "t", name: "IntelliAI", title: "", description: "", notifications: true,
   color: "chrome", unread: false, modelSelection: { instanceId: "claude", model: "m" }, messages: [], defaultBot: {}, chiefOfStaff: true, ...extra });
 const intro: Message = { id: "intro", role: "bot", kind: "options", at: 1, helperIntro: true, text: "Hey! I'm IntelliAI. I'm new here.",
   card: { title: "Hey! I'm IntelliAI. I'm new here.", subtitle: "", options: ["What are my bots up to?"] } };
@@ -65,7 +65,7 @@ const lines = () => [...host.querySelectorAll("[data-helper-line]")].map((node) 
 const chips = () => [...host.querySelectorAll<HTMLElement>("[data-helper-step]")].map((node) => node.dataset.helperStep);
 const settle = async () => { for (let i = 0; i < 6; i++) await act(async () => {}); };
 const show = async (answered = false, followup?: Message) => {
-  await act(async () => { root.render(createElement(HelperIntro, { botId: "maus", threadId: "t", message: intro, answered, followup })); });
+  await act(async () => { root.render(createElement(HelperIntro, { botId: "intelliai", threadId: "t", message: intro, answered, followup })); });
   await settle();
 };
 const tick = async (ms: number) => {
@@ -87,7 +87,7 @@ beforeEach(() => {
   f.saves = true;
   f.bots = 0;
   f.routines = 0;
-  f.state = { bots: [maus()], instances: [claude(true)], config: { profile: { name: "" } } };
+  f.state = { bots: [intelliai()], instances: [claude(true)], config: { profile: { name: "" } } };
   stageIntro(null);
   setWelcomingBot(null);
   host = document.createElement("div");
@@ -112,7 +112,7 @@ describe("what IntelliAI says first", () => {
     expect(introLines({ name: "IntelliAI", chief: true, team: "Acme" })[1]).toBe(`${said[1]} On Acme, I'm here for you and look after your own bots.`);
   });
 
-  it("keeps a helper's lines for a IntelliAI that is not the Chief", () => {
+  it("keeps a helper's lines for an IntelliAI that is not the Chief", () => {
     expect(introLines({ name: "IntelliAI", chief: false })[0]).toBe("Hi! I'm IntelliAI, your helper for everything here.");
     expect(introLines({ name: "IntelliAI", chief: false, person: "Ada" })[0]).toBe("Hi Ada! I'm IntelliAI, your helper for everything here.");
     const member = introLines({ name: "IntelliAI", chief: false, team: "Acme" });
@@ -220,7 +220,7 @@ describe("in the chat (Simple mode)", () => {
   });
 
   it("says nothing while the Chief step still introduces IntelliAI", async () => {
-    setWelcomingBot("maus");
+    setWelcomingBot("intelliai");
     await show();
     expect(host.querySelector("[data-helper-intro]")).toBeNull();
   });
@@ -230,7 +230,7 @@ describe("as a first run lands in the chat", () => {
   it("arrives part by part: three lines, the bot typing, its follow-up (written once by the server), then the chips", async () => {
     vi.useFakeTimers();
     f.bots = 2;
-    stageIntro("maus");
+    stageIntro("intelliai");
     await show();
     expect(lines()).toEqual([]);
     expect(f.followups, "asked for once its look around settles").toEqual([{ threadId: "t", ai: "own", apps: [] }]);
@@ -258,7 +258,7 @@ describe("as a first run lands in the chat", () => {
   it("with no AI shows no typing row, and follows up soon after the last line", async () => {
     vi.useFakeTimers();
     f.state = { ...f.state, instances: [claude(false)] };
-    stageIntro("maus");
+    stageIntro("intelliai");
     await show();
     await tick(INTRO_TIMING.first);
     await tick(INTRO_TIMING.line);
@@ -272,7 +272,7 @@ describe("as a first run lands in the chat", () => {
   it("shows everything at once with reduced motion, and says what it saw itself when the server can't save it", async () => {
     f.reduced = true;
     f.saves = false;
-    stageIntro("maus");
+    stageIntro("intelliai");
     await show();
     expect(f.followups).toHaveLength(1);
     expect(lines()).toHaveLength(4);
@@ -296,7 +296,7 @@ describe("in Advanced mode", () => {
   });
 
   it("offers every ask once the person has a bot of their own", async () => {
-    f.state = { ...f.state, bots: [maus(), { ...maus(), id: "b2", defaultBot: undefined, chiefOfStaff: false }] };
+    f.state = { ...f.state, bots: [intelliai(), { ...intelliai(), id: "b2", defaultBot: undefined, chiefOfStaff: false }] };
     await show();
     expect(asked()).toEqual(["helperIntro.ask.overview", "helperIntro.ask.inbox", "helperIntro.ask.routine", "helperIntro.ask.howto"]);
   });
