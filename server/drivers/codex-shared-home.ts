@@ -73,16 +73,16 @@ function linkEntry(target: string, link: string, name: string): boolean {
   return true;
 }
 
-/** Whose login a IntelliAI home uses: its own (a ChatGPT plan's) or the person's, linked in. */
+/** Whose login an IntelliAI home uses: its own (a ChatGPT plan's) or the person's, linked in. */
 export type CodexHomeLogin = "own" | "person";
 
 /** Makes IntelliAI's Codex home and links the person's own Codex home into it. Linking never fails the turn: an entry
  * that cannot be linked (a file link Windows refuses without Developer Mode) stays as the home had it. True when the
  * home has the login it should: its own, or the person's (none when they have none). */
-export function linkSharedCodexHome(sharedHome: string | null, mausHome: string, login: CodexHomeLogin = "own"): boolean {
-  mkdirSync(mausHome, { recursive: true, mode: 0o700 });
-  if (!isAbsolute(mausHome)) return false;
-  const own = resolve(mausHome);
+export function linkSharedCodexHome(sharedHome: string | null, intelliaiHome: string, login: CodexHomeLogin = "own"): boolean {
+  mkdirSync(intelliaiHome, { recursive: true, mode: 0o700 });
+  if (!isAbsolute(intelliaiHome)) return false;
+  const own = resolve(intelliaiHome);
   const apart = (name: string) => CHATS.has(name) || DATABASE.test(name) || (login === "own" && PRIVATE.has(name));
   // A link from before chats were kept apart goes, even when sharing fails below, so no new chat is written through it;
   // the person's own files behind it stay as they are.

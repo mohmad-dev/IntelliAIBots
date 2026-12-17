@@ -98,9 +98,9 @@ describe("additive portable team backups", () => {
 
   it("backs up and restores a silver bot in silver", () => {
     const { store, routines } = fixture();
-    const maus = store.createBot({ name: "IntelliAI", color: "silver" }, { seedMessages: false });
+    const intelliai = store.createBot({ name: "IntelliAI", color: "silver" }, { seedMessages: false });
     const backup = createTeamBackup(store, routines.listRoutines(), "With IntelliAI");
-    expect(backup.bots.find((bot) => bot.key === maus.id)?.color).toBe("silver");
+    expect(backup.bots.find((bot) => bot.key === intelliai.id)?.color).toBe("silver");
     const restored = importTeamBackup(store, routines, JSON.parse(JSON.stringify(backup)), selection());
     expect(restored.bots.find((bot) => bot.name === "IntelliAI 2")?.color).toBe("silver");
   });

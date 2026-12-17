@@ -33,7 +33,7 @@ async function call(origin: string, path: string, init: RequestInit = {}, signal
   return { status: response.status, body: await response.json().catch(() => ({})) as Rec };
 }
 
-/** `maus.example.com` is https, `localhost:8799` http: the address a person types, as an origin. */
+/** `intelliai.example.com` is https, `localhost:8799` http: the address a person types, as an origin. */
 function typedOrigin(typed: string): string {
   const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(typed) ? typed : `${/^(?:localhost|127\.|\[::1\])/i.test(typed) ? "http" : "https"}://${typed}`;
   return withScheme.replace(/\/+$/, "");
@@ -56,7 +56,7 @@ async function serverToSignInTo(ctx: VerbContext): Promise<string> {
     return await mcp.probeBaseUrls(DISCOVERY_PORTS.map((port) => `http://127.0.0.1:${port}`));
   } catch {
     throw new HeadlessError("IntelliAI is not running on this computer", EXIT.unreachable,
-      "open the IntelliAI app, or name a server: intelliai login https://maus.example.com (an IntelliAI account for --tunnel is intelliai account login)");
+      "open the IntelliAI app, or name a server: intelliai login https://intelliai.example.com (an IntelliAI account for --tunnel is intelliai account login)");
   }
 }
 
@@ -120,7 +120,7 @@ export async function loginVerb(ctx: VerbContext): Promise<VerbOutcome> {
   }
   const environment = described.body;
   const name = flag(ctx.flags, "name")?.trim() || defaultServerName(origin);
-  const label = `openmausbot CLI on ${hostname().slice(0, 50)}`;
+  const label = `intelliai CLI on ${hostname().slice(0, 50)}`;
   const scopes = scope === "admin" ? ["admin", "client"] : ["client"];
   const direct = LOOPBACK.test(origin) && !desktopApp(environment) ? await signInDirectly(origin, label, scopes, ctx.signal) : null;
   const answer = direct ?? await signInWithCard(ctx, origin, label, scope, environment);

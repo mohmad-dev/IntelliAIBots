@@ -38,7 +38,7 @@ export type AnnouncementMark = (typeof ANNOUNCEMENT_MARKS)[number];
 
 export const ANNOUNCEMENT_PLATFORMS = ["mac", "windows", "linux", "ios", "android"] as const;
 export type AnnouncementPlatform = (typeof ANNOUNCEMENT_PLATFORMS)[number];
-/** `desktop`: the desktop app's own page. `cloud`: a IntelliAI Cloud's page, in a browser or in the desktop's window.
+/** `desktop`: the desktop app's own page. `cloud`: an IntelliAI Cloud's page, in a browser or in the desktop's window.
  * `server`: any other server's page, a self-hosted one or the app in a browser. */
 export const ANNOUNCEMENT_SURFACES = ["desktop", "cloud", "server"] as const;
 export type AnnouncementSurface = (typeof ANNOUNCEMENT_SURFACES)[number];

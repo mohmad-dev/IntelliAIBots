@@ -29,7 +29,7 @@ const EXCLUDES = `# IntelliAI checkpoint excludes — never snapshotted
 .git/
 .svn/
 .hg/
-.openmausbot-secrets/
+.intelliai-secrets/
 node_modules/
 bower_components/
 .pnpm-store/
@@ -221,9 +221,9 @@ function gitEnv(shadow: string, cwd: string): NodeJS.ProcessEnv {
   env.GIT_CONFIG_GLOBAL = join(shadow, "gitconfig");
   env.GIT_CONFIG_SYSTEM = join(shadow, "gitconfig_empty");
   env.GIT_AUTHOR_NAME = "IntelliAI Checkpoint";
-  env.GIT_AUTHOR_EMAIL = "checkpoint@openmausbot.local";
+  env.GIT_AUTHOR_EMAIL = "checkpoint@intelliai.local";
   env.GIT_COMMITTER_NAME = "IntelliAI Checkpoint";
-  env.GIT_COMMITTER_EMAIL = "checkpoint@openmausbot.local";
+  env.GIT_COMMITTER_EMAIL = "checkpoint@intelliai.local";
   return env;
 }
 

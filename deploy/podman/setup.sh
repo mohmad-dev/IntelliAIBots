@@ -10,7 +10,7 @@ if [ "$(podman info --format '{{.Host.Security.Rootless}}')" != true ]; then
 fi
 systemctl --user enable --now podman.socket >/dev/null
 if [ ! -f .env ]; then
-    data_root="$HOME/openmausbot/data"
+    data_root="$HOME/intelliai/data"
     mkdir -p "$data_root"
     chmod 700 "$data_root"
     umask 077

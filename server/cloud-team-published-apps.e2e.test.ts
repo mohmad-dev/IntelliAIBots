@@ -28,7 +28,7 @@ type Bot = { id: string; name: string; threadId: string; mainThreadId?: string; 
 let fx: CloudSendFixture, team: CloudTeamFixture;
 let scratch = "", replyFile = "";
 let owner = "", admin = "", ada = "", ben = "";
-let mira: Bot, adaMaus: Bot;
+let mira: Bot, adaIntelliAI: Bot;
 let adaThread = "", benThread = "", mainThread = "";
 let fake: FakeNetlify, shopId = "", teamSiteId = "";
 
@@ -79,8 +79,8 @@ beforeAll(async () => {
   ada = (await team.pair(ADA)).token!;
   ben = (await team.pair(BEN)).token!;
   mira = (await team.as(owner, "POST", "/api/bots", { name: "Mira", visibility: "everyone" })).body.bot;
-  adaMaus = (await botsOf(ada)).find((bot) => bot.defaultBot?.person === ADA.email)!;
-  expect(adaMaus, "Ada has a IntelliAI of her own").toBeTruthy();
+  adaIntelliAI = (await botsOf(ada)).find((bot) => bot.defaultBot?.person === ADA.email)!;
+  expect(adaIntelliAI, "Ada has an IntelliAI of her own").toBeTruthy();
   mainThread = mira.mainThreadId ?? mira.threadId;
   adaThread = (await team.as(ada, "POST", `/api/bots/${mira.id}/tasks`, { title: "Ada's shop" })).body.task.threadId;
   benThread = (await team.as(ben, "POST", `/api/bots/${mira.id}/tasks`, { title: "Ben's plan" })).body.task.threadId;
@@ -89,7 +89,7 @@ beforeAll(async () => {
   await turn(ada, mira, adaThread, "Published: https://adas-notes.netlify.app The link is public.");
   await turn(ben, mira, benThread, "Published: https://bens-plan.netlify.app The link is public.");
   await turn(owner, mira, mainThread, "The team site is live: https://team-site.netlify.app");
-  await turn(ada, adaMaus, adaMaus.threadId, "Your diary is at https://adas-diary.netlify.app");
+  await turn(ada, adaIntelliAI, adaIntelliAI.threadId, "Your diary is at https://adas-diary.netlify.app");
 
   const data = join(team.home, ".intelliai");
   // Ada's shop was published from her conversation's own folder; the bot never wrote its link anywhere.
@@ -100,7 +100,7 @@ beforeAll(async () => {
   record(join(data, "workspaces", mira.id, "plan"), "bens-plan");
   record(join(data, "workspaces", mira.id, "team-site"), "team-site", teamSiteId);
   record(join(data, "workspaces", mira.id, "unsaid"), "never-mentioned");
-  record(join(data, "workspaces", adaMaus.id, "diary"), "adas-diary");
+  record(join(data, "workspaces", adaIntelliAI.id, "diary"), "adas-diary");
   await sleep(2_100);
 }, hostTimeout(300_000));
 
@@ -114,7 +114,7 @@ it("shows each member their own projects and the team's, and none of another mem
   expect(await titles(ada)).toEqual(["adas-diary site", "adas-notes site", "adas-shop site", "team-site site"]);
   expect(await titles(ben)).toEqual(["bens-plan site", "team-site site"]);
   const toldBen = JSON.stringify(await listOf(ben));
-  for (const secret of ["adas-", adaThread, adaMaus.id, adaMaus.threadId]) expect(toldBen, secret).not.toContain(secret);
+  for (const secret of ["adas-", adaThread, adaIntelliAI.id, adaIntelliAI.threadId]) expect(toldBen, secret).not.toContain(secret);
   const toldAda = JSON.stringify(await listOf(ada));
   for (const secret of ["bens-plan", benThread]) expect(toldAda, secret).not.toContain(secret);
   expect((await listOf(ada)).find((app) => app.title === "adas-shop site")).toMatchObject({ source: "netlify", bot: { id: mira.id, name: "Mira" }, threadId: adaThread, canDelete: true });
@@ -135,13 +135,13 @@ it("lists nothing the bot never said in a conversation, for anyone", async () =>
 
 it("answers another member, an Admin and the Owner guessing at a private project as if it did not exist", async () => {
   for (const [who, token] of [["Ben", ben], ["an Admin", admin], ["the Owner", owner]] as const) {
-    for (const id of [`netlify-${mira.id}-${shopId}`, `netlify-${mira.id}-id-adas-notes`, `netlify-${adaMaus.id}-id-adas-diary`]) {
+    for (const id of [`netlify-${mira.id}-${shopId}`, `netlify-${mira.id}-id-adas-notes`, `netlify-${adaIntelliAI.id}-id-adas-diary`]) {
       expect(await team.as(token, "POST", "/api/published-apps/delete", { id }), `${who}: ${id}`).toEqual(GONE);
     }
   }
   const data = join(team.home, ".intelliai");
   expect(existsSync(join(data, "task-workspaces", mira.id, adaThread, "shop", SITE_FILE))).toBe(true);
-  expect(existsSync(join(data, "workspaces", adaMaus.id, "diary", SITE_FILE))).toBe(true);
+  expect(existsSync(join(data, "workspaces", adaIntelliAI.id, "diary", SITE_FILE))).toBe(true);
   expect(await titles(ada)).toEqual(["adas-diary site", "adas-notes site", "adas-shop site", "team-site site"]);
 });
 

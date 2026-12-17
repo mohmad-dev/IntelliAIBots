@@ -3,7 +3,7 @@
 // run in packaged mode on this checkout's Electron, the bundled server (dist-server) and the built pages (dist), a
 // seeded workspace, and one reused profile. Prints one JSON object, so a change can show before/after.
 //   pnpm build && pnpm build:server
-//   node scripts/bench-launch.mjs --root /tmp/openmausbot-bench-launch.XXXXXX [--app CHECKOUT] [--runs 7] [--cold]
+//   node scripts/bench-launch.mjs --root /tmp/intelliai-bench-launch.XXXXXX [--app CHECKOUT] [--runs 7] [--cold]
 //     [--seed 30,60,300] [--label NAME] [--out FILE] [--no-asar] [--dev] [--server-prof DIR [--server-prof-tail MS]] [--quiet-ms 1500]
 // --app: the checkout whose electron/, dist/ and dist-server/ are measured (this one by default), so two checkouts run
 //   under the same bench. --cold: the page cache, its code cache and the server's compile cache are emptied before each
@@ -34,7 +34,7 @@ const { values } = parseArgs({ options: {
   seed: { type: "string", default: "30,60,300" }, label: { type: "string", default: "launch" }, out: { type: "string" }, "no-asar": { type: "boolean", default: false }, dev: { type: "boolean", default: false }, "server-prof": { type: "string" }, "quiet-ms": { type: "string", default: "1500" }, "server-prof-tail": { type: "string", default: "0" },
 } });
 const log = (line) => process.stderr.write(`bench-launch: ${line}\n`);
-if (!values.root || !values.root.includes("openmausbot-bench-")) throw new Error("--root must be a folder made for this bench (its name holds openmausbot-bench-)");
+if (!values.root || !values.root.includes("intelliai-bench-")) throw new Error("--root must be a folder made for this bench (its name holds intelliai-bench-)");
 mkdirSync(values.root, { recursive: true });
 const root = realpathSync(values.root);
 const appRoot = resolve(values.app);
@@ -55,7 +55,7 @@ function stage() {
   mkdirSync(join(appDir, "src", "locales"), { recursive: true });
   for (const file of readdirSync(join(appRoot, "src", "locales"))) if (file.endsWith(".json") && file !== "source-hashes.json") cpSync(join(appRoot, "src", "locales", file), join(appDir, "src", "locales", file));
   const manifest = JSON.parse(readFileSync(join(appRoot, "package.json"), "utf8"));
-  writeFileSync(join(appDir, "package.json"), JSON.stringify({ name: "openmausbot-bench-launch", productName: "IntelliAI Bench", version: manifest.version, type: "module", main: "bench-launch-entry.mjs" }));
+  writeFileSync(join(appDir, "package.json"), JSON.stringify({ name: "intelliai-bench-launch", productName: "IntelliAI Bench", version: manifest.version, type: "module", main: "bench-launch-entry.mjs" }));
   cpSync(join(HERE, "testing", "bench-launch-entry.mjs"), join(appDir, "bench-launch-entry.mjs"));
   // The installed app owns the real ports; a measured launch never knocks on them.
   const portsFile = join(appDir, "electron", "desktop-ports.mjs");
@@ -172,7 +172,7 @@ function phases(run) {
     entry: first("entry"), mainImported: first("main-import:end"), ready: first("ready"),
     splashCreated: first("window-created", (entry) => entry.id === windowIds[0]), splashShown: shows[0]?.t,
     credentialsRead: first("credentials-decrypt:end"), proxyRead: first("resolveProxy:end"),
-    fork: first("fork"), forkSpawned: first("fork-spawned"), serverListening: logAt(/\[out\].*openmausbot server on /),
+    fork: first("fork"), forkSpawned: first("fork-spawned"), serverListening: logAt(/\[out\].*intelliai server on /),
     mainWindowCreated: first("window-created", (entry) => entry.id === windowIds[1]), pageNavStart: mainNav?.t,
     pageResponse: at(page.nav?.responseStart), domContentLoaded: at(page.nav?.dcl), rootFilled: page.seen?.root,
     mainWindowShown: shows.find((entry) => entry.id === windowIds[1])?.t, firstContentfulPaint: at(page.paints?.["first-contentful-paint"]),

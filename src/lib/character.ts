@@ -1,5 +1,5 @@
 import type { CursorState } from "@/components/CursorAvatar";
-import { MAUS_COLORS, type MausColor } from "./mascot";
+import { INTELLIAI_COLORS, type IntelliAIColor } from "./mascot";
 import { steelBodyImage, type SteelImage } from "./steel-body";
 
 // The IntelliAI character: the furry body as finished pictures with an empty visor, src/assets/intelliai-character/
@@ -46,10 +46,10 @@ export interface Colorway {
 
 const BRAND: Colorway = { filter: undefined, glow: "#FF9A2E", core: "#FFF1D6" };
 
-export function colorway(color: MausColor): Colorway {
+export function colorway(color: IntelliAIColor): Colorway {
   if (color === "orange" || color === "chrome") return BRAND;
   if (color === "silver") return { filter: "grayscale(1) brightness(1.04)", glow: "#DCE6F2", core: "#FFFFFF" };
-  const fill = MAUS_COLORS[color];
+  const fill = INTELLIAI_COLORS[color];
   // A colour this build doesn't know (an older or newer bot, a missing field) wears the brand's own, never crashes the page.
   if (!fill) return BRAND;
   const turn = ((hueOf(fill) - FUR_HUE + 540) % 360) - 180;

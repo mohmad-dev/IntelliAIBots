@@ -37,7 +37,7 @@ export function selectBots(bots: readonly Rec[], ctx: Pick<VerbContext, "flags" 
   const ways = [positionals.length > 0, team !== undefined, all].filter(Boolean).length;
   if (ways !== 1) {
     throw usageError(ways ? "pick bots one way: names or ids, --team NAME, or --all" : "name the bots",
-      `openmausbot ${ctx.verb} NAME…, --team NAME or --all`);
+      `intelliai ${ctx.verb} NAME…, --team NAME or --all`);
   }
   if (all) return { kind: "all", bots: [...bots] };
   if (team !== undefined) {
@@ -282,7 +282,7 @@ async function deleteThreads(ctx: VerbContext, client: HeadlessClient, bot: Rec,
 
 export async function threadsVerb(ctx: VerbContext): Promise<VerbOutcome> {
   const [wanted, ...threadIds] = ctx.positionals.map((value) => value.trim());
-  if (!wanted) throw usageError("name a bot", `openmausbot ${ctx.verb} BOT${ctx.verb === "threads delete" ? " THREAD…" : ""}`);
+  if (!wanted) throw usageError("name a bot", `intelliai ${ctx.verb} BOT${ctx.verb === "threads delete" ? " THREAD…" : ""}`);
   const client = await ctx.client();
   const bot = findBot(await readBots(client), wanted);
   const tasks: Rec[] = bot.tasks ?? [];
@@ -338,7 +338,7 @@ export async function computersVerb(ctx: VerbContext): Promise<VerbOutcome> {
     };
   }
   const wanted = ctx.positionals[0]?.trim();
-  if (!wanted) throw usageError("name a bot", `openmausbot ${ctx.verb} BOT`);
+  if (!wanted) throw usageError("name a bot", `intelliai ${ctx.verb} BOT`);
   const bot = findBot(bots, wanted);
   const starting = ctx.verb === "computers start";
   if (ctx.flags["dry-run"] === true) {

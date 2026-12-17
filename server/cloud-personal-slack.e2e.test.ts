@@ -48,7 +48,7 @@ const admin = {
 };
 let adminServer: Server, fx: CloudSendFixture;
 let owner = "", ownerSlack = "";
-let scout: Bot, mausbot: Bot;
+let scout: Bot, intelliai: Bot;
 
 const file = (name: string) => join(fx.root, "cloud", name);
 const dataFile = (name: string) => join(fx.root, "cloud", ".intelliai", name);
@@ -117,8 +117,8 @@ beforeAll(async () => {
   const created = await as(owner, "POST", "/api/bots", { name: "Scout" });
   expect(created.status, JSON.stringify(created.body)).toBe(201);
   scout = created.body.bot as Bot;
-  mausbot = (await bots()).find((bot) => bot.defaultBot)!;
-  expect(mausbot, "a My Cloud has its IntelliAI").toBeTruthy();
+  intelliai = (await bots()).find((bot) => bot.defaultBot)!;
+  expect(intelliai, "a My Cloud has its IntelliAI").toBeTruthy();
 }, hostTimeout(180_000));
 
 afterEach(async () => {
@@ -139,7 +139,7 @@ it("the owner's session lists every bot, each usable in a channel; no session is
   expect(mine.status, JSON.stringify(mine.body)).toBe(200);
   const listed = mine.body.bots as { id: string; name: string; shared: boolean }[];
   expect(listed.find((bot) => bot.id === scout.id)).toEqual({ id: scout.id, name: "Scout", shared: true });
-  expect(listed.find((bot) => bot.id === mausbot.id)).toEqual({ id: mausbot.id, name: mausbot.name, shared: true });
+  expect(listed.find((bot) => bot.id === intelliai.id)).toEqual({ id: intelliai.id, name: intelliai.name, shared: true });
   for (const refused of [await as(null, "GET", "/api/slack/team/bots"), await slack(null, { audience: "team", text: "hello" })]) {
     expect(refused.status).toBe(403);
     expect(refused.body.bots ?? refused.body.accepted).toBeUndefined();
@@ -196,11 +196,11 @@ it("the same id again starts nothing new and answers as the first did", async ()
 it("a direct message is an ordinary conversation too, with the owner's IntelliAI by default; either audience continues a conversation", async () => {
   const sent = await slack(ownerSlack, { audience: "member", bot: { default: true }, text: "Private notes please" });
   expect(sent.status, JSON.stringify(sent.body)).toBe(202);
-  expect(sent.body.bot).toEqual({ id: mausbot.id, name: mausbot.name });
+  expect(sent.body.bot).toEqual({ id: intelliai.id, name: intelliai.name });
   directThread = sent.body.conversationId;
   await finished(sent.id);
   expect(lastReport(sent.id).text).toBe(ANSWERS["Private notes please"]);
-  expect(await taskOf(mausbot.id, directThread)).toMatchObject({ title: "Slack DM: Private notes please" });
+  expect(await taskOf(intelliai.id, directThread)).toMatchObject({ title: "Slack DM: Private notes please" });
   expect((await rows(directThread)).find((row) => row.role === "user")).toMatchObject({ text: "Private notes please" });
 
   const named = await slack(ownerSlack, { audience: "member", bot: { name: "SCOUT" }, conversationId: null, text: "Is the report out?" });

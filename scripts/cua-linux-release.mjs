@@ -429,7 +429,7 @@ async function readVerifiedArchive({
   let bytes;
   try {
     const response = await fetchImpl(LINUX_CUA_RELEASE.url, {
-      headers: { "user-agent": "OpenMausBot-packager" },
+      headers: { "user-agent": "IntelliAI-packager" },
       signal: controller.signal,
     });
     if (!response?.ok) {
@@ -497,7 +497,7 @@ export async function stageLinuxCua({
     rootDirectory,
     "node_modules",
     ".cache",
-    "openmausbot",
+    "intelliai",
     LINUX_CUA_RELEASE.archiveName,
   );
   const archive = await readVerifiedArchive({

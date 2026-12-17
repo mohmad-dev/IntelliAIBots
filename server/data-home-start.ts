@@ -21,7 +21,7 @@ export function cliStartsServerOnDefaultFolder(argv: readonly string[]): boolean
   return first === "start" || first === "setup" || first === "serve";
 }
 
-/** The CLI's start: openmausbot.ts imports cli-data-home.ts, which calls this before cli.ts loads config.ts. */
+/** The CLI's start: intelliai.ts imports cli-data-home.ts, which calls this before cli.ts loads config.ts. */
 export function startCliDataHome(argv: readonly string[], env: NodeJS.ProcessEnv = process.env, home: () => string = dataHome): string | null {
   return cliStartsServerOnDefaultFolder(argv) ? startDataHome(env, home) : null;
 }

@@ -68,7 +68,7 @@ test("Windows: the person's item has a name of its own, apart from lending's hid
  * only for that default entry with exactly the asked `args`, and `launchItems` listing every entry for this executable. */
 function windowsApp(entries = []) {
   const items = new Map(entries.map(({ name, args = [], enabled = true }) => [name, { args, enabled }]));
-  const DEFAULT = "electron.app.OpenMausBot";
+  const DEFAULT = "electron.app.IntelliAI";
   return {
     isPackaged: true, items,
     getLoginItemSettings({ args = [] } = {}) {
@@ -84,18 +84,18 @@ function windowsApp(entries = []) {
 
 test("Windows: Settings shows on while Windows already starts the app, even from lending's hidden entry", async t => {
   const dir = await temp(t);
-  const app = windowsApp([{ name: "electron.app.OpenMausBot", args: ["--omb-hidden"] }]);
+  const app = windowsApp([{ name: "electron.app.IntelliAI", args: ["--omb-hidden"] }]);
   const login = createOpenAtLogin({ app, file: path.join(dir, "win.json"), platform: "win32", home: dir, argv: ["IntelliAI.exe"] });
   const handlers = new Map();
   installOpenAtLogin({ ipcMain: { handle: (channel, handler) => handlers.set(channel, handler) }, guard: (_channel, handler) => handler, loginItem: login, changed: () => {} });
   assert.deepEqual(await handlers.get("open-at-login:state")({}), { available: true, on: true });
-  app.items.get("electron.app.OpenMausBot").enabled = false;
+  app.items.get("electron.app.IntelliAI").enabled = false;
   assert.equal(login.chosen(), false, "an entry turned off in Task Manager starts nothing");
 });
 
 test("Windows: turning it off removes every entry that starts the app, and lending adds none until it is on again", async t => {
   const dir = await temp(t);
-  const app = windowsApp([{ name: "electron.app.OpenMausBot", args: ["--omb-hidden"] }, { name: "IntelliAI at login" }]);
+  const app = windowsApp([{ name: "electron.app.IntelliAI", args: ["--omb-hidden"] }, { name: "IntelliAI at login" }]);
   const login = createOpenAtLogin({ app, file: path.join(dir, "win.json"), platform: "win32", home: dir, argv: ["IntelliAI.exe"] });
   login.choose(false);
   assert.deepEqual([...app.items.keys()], []);
@@ -103,16 +103,16 @@ test("Windows: turning it off removes every entry that starts the app, and lendi
   assert.equal(login.chosen(), false, "lending keeps to the person's choice");
   login.choose(true);
   login.follow(true);
-  assert.deepEqual([...app.items].sort(), [["IntelliAI at login", { args: [], enabled: true }], ["electron.app.OpenMausBot", { args: ["--omb-hidden"], enabled: true }]]);
+  assert.deepEqual([...app.items].sort(), [["IntelliAI at login", { args: [], enabled: true }], ["electron.app.IntelliAI", { args: ["--omb-hidden"], enabled: true }]]);
 });
 
 test("Linux: the person's autostart entry has no hidden flag and no lending mark, and lending never removes it", async t => {
   const dir = await temp(t);
   const config = path.join(dir, "config");
-  const entry = path.join(config, "autostart", "openmausbot.desktop");
-  const login = createOpenAtLogin({ app: fakeApp(), file: path.join(dir, "linux.json"), platform: "linux", home: dir, env: { XDG_CONFIG_HOME: config, APPIMAGE: "/home/me/OpenMausBot.AppImage" } });
+  const entry = path.join(config, "autostart", "intelliai.desktop");
+  const login = createOpenAtLogin({ app: fakeApp(), file: path.join(dir, "linux.json"), platform: "linux", home: dir, env: { XDG_CONFIG_HOME: config, APPIMAGE: "/home/me/IntelliAI.AppImage" } });
   login.choose(true);
-  assert.equal(await readFile(entry, "utf8"), autostartEntry("/home/me/OpenMausBot.AppImage", { lending: false }));
+  assert.equal(await readFile(entry, "utf8"), autostartEntry("/home/me/IntelliAI.AppImage", { lending: false }));
   assert.doesNotMatch(await readFile(entry, "utf8"), /--omb-hidden|X-OpenMausBot-Lending/);
   assert.equal(login.chosen(), true);
   login.follow(false);

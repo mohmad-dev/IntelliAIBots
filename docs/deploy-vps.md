@@ -15,7 +15,7 @@ For paths A and C, an administrator can allow only a trusted, root-owned Chrome
 copy. Find the service user's downloaded executable:
 
 ```sh
-find /home/maus/.agent-browser/browsers -type f -name chrome -executable
+find /home/intelliai/.agent-browser/browsers -type f -name chrome -executable
 ```
 
 Use its actual `chrome-VERSION` directory in every path below; `VERSION` is a
@@ -24,7 +24,7 @@ libraries, to a new location that the service user cannot modify:
 
 ```sh
 sudo install -d -o root -g root -m 0755 /opt/intelliai-browser
-sudo cp -R /home/maus/.agent-browser/browsers/chrome-VERSION /opt/intelliai-browser/
+sudo cp -R /home/intelliai/.agent-browser/browsers/chrome-VERSION /opt/intelliai-browser/
 sudo chown -R root:root /opt/intelliai-browser/chrome-VERSION
 sudo chmod -R go-w /opt/intelliai-browser/chrome-VERSION
 ```
@@ -57,7 +57,7 @@ Environment=AGENT_BROWSER_EXECUTABLE_PATH=/opt/intelliai-browser/chrome-VERSION/
 ```
 
 For a foreground server, export `AGENT_BROWSER_EXECUTABLE_PATH` to that same
-path in the `maus` shell before starting `serve`. After a Chrome update, copy the
+path in the `intelliai` shell before starting `serve`. After a Chrome update, copy the
 new version and update both the AppArmor profile and service environment; the
 root-owned copy is not updated by the browser installer. Keep
 `kernel.apparmor_restrict_unprivileged_userns=1`.

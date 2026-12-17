@@ -30,7 +30,7 @@ paths = [
   '''^server/cloud-home.test.ts$''',
   '''^server/cloud-lending-chrome.e2e.test.ts$''',
   '''^server/cloud-send-verify.test.ts$''',
-  '''^server/cloud-team-mausbot-reach.e2e.test.ts$''',
+  '''^server/cloud-team-intelliai-reach.e2e.test.ts$''',
   '''^server/comms.test.ts$''',
   '''^server/decider/helper-backends.test.ts$''',
   '''^server/decision-log.test.ts$''',
@@ -82,3 +82,8 @@ regexes = ['''^whisper-[a-z0-9.-]+$''']
 description = "aria-keyshortcuts attribute values are keyboard shortcuts, not keys"
 regexTarget = "match"
 regexes = ['''^aria-keyshortcuts="[^"]*"$''']
+
+[[allowlists]]
+description = "Browser storage key names (intelliai.sidebarWidth and the like) are not keys"
+regexTarget = "match"
+regexes = ['''_KEY = "intelliai\.[A-Za-z][A-Za-z0-9.]*"''']

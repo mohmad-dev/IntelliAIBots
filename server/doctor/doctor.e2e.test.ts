@@ -58,7 +58,7 @@ async function boot(home: string) {
 }
 
 function doctor(home: string, ...args: string[]) {
-  const done = spawnSync(process.execPath, ["--experimental-strip-types", join(ROOT, "server/openmausbot.ts"), "doctor", "--data", "--json", ...args], {
+  const done = spawnSync(process.execPath, ["--experimental-strip-types", join(ROOT, "server/intelliai.ts"), "doctor", "--data", "--json", ...args], {
     cwd: ROOT, env: verificationServerEnvironment(process.env, home, 1), encoding: "utf8", timeout: 120_000,
   });
   return { code: done.status, report: JSON.parse(done.stdout) as { ok: boolean; checks: { id: string; status: string; fixable: boolean }[]; backup: string | null } };

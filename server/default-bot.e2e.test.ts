@@ -40,38 +40,38 @@ it("makes IntelliAI a new install's first bot, never deleted, hidden by its swit
   const control = (args: string[]) => runControlOmb([...args, "--url", fixture.info.url]) as Promise<any>;
   const bots = async () => (await api("GET", "/api/bots")).body.bots as any[];
   try {
-    const [maus] = await bots();
+    const [intelliai] = await bots();
     // The fixture renames its starter; it is still the new install's IntelliAI.
-    expect(maus).toMatchObject({ color: "chrome", chiefOfStaff: true, defaultBot: {} });
-    expect(maus.messages.map((message: any) => [message.kind, message.helperIntro])).toEqual([["options", true]]);
+    expect(intelliai).toMatchObject({ color: "chrome", chiefOfStaff: true, defaultBot: {} });
+    expect(intelliai.messages.map((message: any) => [message.kind, message.helperIntro])).toEqual([["options", true]]);
 
-    const refused = await api("DELETE", `/api/bots/${maus.id}`);
+    const refused = await api("DELETE", `/api/bots/${intelliai.id}`);
     expect(refused.status).toBe(409);
-    expect(refused.body.error).toBe(`${maus.name} can't be deleted or archived. To take it off the sidebar, choose Hide in its menu, or turn off "Show ${maus.name} in the sidebar" in Settings → General.`);
-    expect((await api("PATCH", `/api/bots/${maus.id}`, { hidden: true })).status).toBe(400);
-    expect((await api("PATCH", `/api/bots/${maus.id}`, { sidebarHidden: true })).status).toBe(200);
-    expect((await bots()).find((bot) => bot.id === maus.id)?.sidebarHidden).toBe(true);
-    expect((await api("PATCH", `/api/bots/${maus.id}`, { sidebarHidden: false })).status).toBe(200);
-    expect((await bots()).find((bot) => bot.id === maus.id)?.sidebarHidden).toBe(false);
+    expect(refused.body.error).toBe(`${intelliai.name} can't be deleted or archived. To take it off the sidebar, choose Hide in its menu, or turn off "Show ${intelliai.name} in the sidebar" in Settings → General.`);
+    expect((await api("PATCH", `/api/bots/${intelliai.id}`, { hidden: true })).status).toBe(400);
+    expect((await api("PATCH", `/api/bots/${intelliai.id}`, { sidebarHidden: true })).status).toBe(200);
+    expect((await bots()).find((bot) => bot.id === intelliai.id)?.sidebarHidden).toBe(true);
+    expect((await api("PATCH", `/api/bots/${intelliai.id}`, { sidebarHidden: false })).status).toBe(200);
+    expect((await bots()).find((bot) => bot.id === intelliai.id)?.sidebarHidden).toBe(false);
     // A hidden IntelliAI comes back when it is renamed or moved to a department, unless the change itself says hidden.
     const hiddenAfter = async (patch: Record<string, unknown>) => {
-      expect((await api("PATCH", `/api/bots/${maus.id}`, { sidebarHidden: true })).status).toBe(200);
-      expect((await api("PATCH", `/api/bots/${maus.id}`, patch)).status).toBe(200);
-      return (await bots()).find((bot) => bot.id === maus.id)?.sidebarHidden;
+      expect((await api("PATCH", `/api/bots/${intelliai.id}`, { sidebarHidden: true })).status).toBe(200);
+      expect((await api("PATCH", `/api/bots/${intelliai.id}`, patch)).status).toBe(200);
+      return (await bots()).find((bot) => bot.id === intelliai.id)?.sidebarHidden;
     };
     expect(await hiddenAfter({ color: "blue" })).toBe(true);
     expect(await hiddenAfter({ name: "Nova" })).toBe(false);
     expect(await hiddenAfter({ section: "C Suite" })).toBe(false);
     expect(await hiddenAfter({ section: "C Suite" })).toBe(true);
     expect(await hiddenAfter({ name: "Nova Two", sidebarHidden: true })).toBe(true);
-    expect((await api("PATCH", `/api/bots/${maus.id}`, { name: maus.name, section: null, sidebarHidden: false })).status).toBe(200);
+    expect((await api("PATCH", `/api/bots/${intelliai.id}`, { name: intelliai.name, section: null, sidebarHidden: false })).status).toBe(200);
 
     const { bot: clive } = await control(["new-bot", "--name", "Clive"]);
     expect((await api("PATCH", `/api/bots/${clive.id}`, { sidebarHidden: true })).status).toBe(400);
     expect((await api("PATCH", `/api/bots/${clive.id}`, { chiefOfStaff: true })).status).toBe(200);
-    expect((await bots()).find((bot) => bot.id === maus.id)?.chiefOfStaff).toBeFalsy();
+    expect((await bots()).find((bot) => bot.id === intelliai.id)?.chiefOfStaff).toBeFalsy();
 
-    await control(["send", "--bot", maus.id, "--text", "Stay active."]);
+    await control(["send", "--bot", intelliai.id, "--text", "Stay active."]);
     await expect.poll(() => existsSync(fixture.fixtureDumpPath), { timeout: 30_000 }).toBe(true);
     const launched = JSON.parse(readFileSync(fixture.fixtureDumpPath, "utf8")) as { systemPrompt: string; mcpConfig: { mcpServers: Record<string, McpServer> } };
     rmSync(fixture.fixtureDumpPath, { force: true });
@@ -85,8 +85,8 @@ it("makes IntelliAI a new install's first bot, never deleted, hidden by its swit
     const after = await bots();
     expect(after.find((bot) => bot.name === "Scout")?.chiefOfStaff).toBeFalsy();
     expect(after.filter((bot) => bot.chiefOfStaff).map((bot) => bot.id)).toEqual([clive.id]);
-    expect(after.filter((bot) => bot.defaultBot).map((bot) => bot.id)).toEqual([maus.id]);
-    await control(["interrupt", "--bot", maus.id]);
+    expect(after.filter((bot) => bot.defaultBot).map((bot) => bot.id)).toEqual([intelliai.id]);
+    await control(["interrupt", "--bot", intelliai.id]);
   } finally {
     await fixture.close();
   }
@@ -105,9 +105,9 @@ it("lets IntelliAI read the unread notifications and mark finished work read, no
   };
   const text = (answer: Answer) => answer.result?.content?.[0]?.text ?? "";
   try {
-    const [maus] = (await api("/api/bots")).bots as any[];
-    const agents = await launch(maus.id);
-    expect(agents.env.OMB_MAUSBOT).toBe("1");
+    const [intelliai] = (await api("/api/bots")).bots as any[];
+    const agents = await launch(intelliai.id);
+    expect(agents.env.OMB_INTELLIAI).toBe("1");
 
     const unread = await callTool(agents, "list_unread_notifications", {});
     expect(unread.result?.isError, text(unread)).toBeFalsy();
@@ -129,10 +129,10 @@ it("lets IntelliAI read the unread notifications and mark finished work read, no
 
     const { bot: clive } = await control(["new-bot", "--name", "Clive"]);
     const other = await launch(clive.id);
-    expect(other.env.OMB_MAUSBOT).toBe("0");
+    expect(other.env.OMB_INTELLIAI).toBe("0");
     expect((await callTool(other, "list_unread_notifications", {})).result?.isError ?? true).toBe(true);
     expect((await callTool(other, "mark_notifications_read", { ids: ["no-such-notification"] })).result?.isError ?? true).toBe(true);
-    await control(["interrupt", "--bot", maus.id]);
+    await control(["interrupt", "--bot", intelliai.id]);
     await control(["interrupt", "--bot", clive.id]);
   } finally {
     await fixture.close();

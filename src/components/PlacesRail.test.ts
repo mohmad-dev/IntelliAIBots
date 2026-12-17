@@ -294,12 +294,12 @@ it("an address typed key by key stays in its box; a pasted one moves on to the c
   const form = document.querySelector('[data-place-add="own-server"]')!;
   const address = form.querySelector("[data-own-server-link]") as HTMLInputElement;
   const afterTimers = () => act(async () => { await new Promise((done) => setTimeout(done, 0)); });
-  for (const key of "maus.local") {
+  for (const key of "intelliai.local") {
     const focused = document.activeElement as HTMLInputElement;
     await type(focused, focused.value + key);
     await afterTimers();
   }
-  expect([address.value, (form.querySelector("[data-own-server-code]") as HTMLInputElement).value]).toEqual(["maus.local", ""]);
+  expect([address.value, (form.querySelector("[data-own-server-code]") as HTMLInputElement).value]).toEqual(["intelliai.local", ""]);
   expect(document.activeElement).toBe(address);
   await type(address, "");
   await act(async () => {

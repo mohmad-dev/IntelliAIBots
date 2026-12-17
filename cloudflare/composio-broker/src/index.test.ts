@@ -95,7 +95,7 @@ describe("connected-apps broker boundaries", () => {
   });
 
   it("hashes installation tokens before storage", async () => {
-    await expect(sha256("openmausbot")).resolves.toBe("63c74f70a9d4681c334e84001935955a75245ea5b16b9c37c808e85c69963705");
+    await expect(sha256("intelliai")).resolves.toBe("e7b35c85c64bcb1b14cf038fd39dcaca7b8280cb8d532cac2f167005fb001600");
   });
 
   it("creates Sessions with explicit multi-account selection", async () => {

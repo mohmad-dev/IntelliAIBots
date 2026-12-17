@@ -36,7 +36,7 @@ function movedFromWindows(dataDir: string): void {
   ], runs: [] });
   mkdirSync(join(dataDir, "workspaces", "bot", "memory"), { recursive: true });
   writeFileSync(join(dataDir, "workspaces", "bot", "MEMORY.md"),
-    "- The register: c:\\users\\ada\\.intelliai\\files\\register.xlsx\n- C:\\Users\\Ada\\.openmausbot-old\\notes.md is an old copy\n");
+    "- The register: c:\\users\\ada\\.intelliai\\files\\register.xlsx\n- C:\\Users\\Ada\\.intelliai-old\\notes.md is an old copy\n");
   writeFileSync(join(dataDir, "workspaces", "bot", "memory", "people.md"), "Ada prefers short replies.\n");
   mkdirSync(join(dataDir, "bots", "bot"), { recursive: true });
   writeFileSync(join(dataDir, "bots", "bot", "SOUL.md"), `Read ${WINDOWS}\\files\\brief.md before you start.`);
@@ -64,7 +64,7 @@ describe("repairing paths a move to My Cloud left behind", () => {
       { id: "off", botId: "bot", enabled: false, prompt: `Save the summary to ${dataDir}/files/out.` },
     ]);
     expect(text(join(dataDir, "workspaces", "bot", "MEMORY.md")))
-      .toBe(`- The register: ${dataDir}/files/register.xlsx\n- C:\\Users\\Ada\\.openmausbot-old\\notes.md is an old copy\n`);
+      .toBe(`- The register: ${dataDir}/files/register.xlsx\n- C:\\Users\\Ada\\.intelliai-old\\notes.md is an old copy\n`);
     expect(text(join(dataDir, "workspaces", "bot", "memory", "people.md"))).toBe("Ada prefers short replies.\n");
     expect(text(join(dataDir, "bots", "bot", "SOUL.md"))).toBe(bot.soul);
   });

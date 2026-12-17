@@ -13,12 +13,12 @@ export interface ServiceSpec {
   home: string;
   bindsLowPorts: boolean;
   label?: string;
-  /** How the person runs the CLI by hand, when it isn't `openmausbot` (a copy installed for the service). */
+  /** How the person runs the CLI by hand, when it isn't `intelliai` (a copy installed for the service). */
   cliPrefix?: string;
 }
 
-export const SYSTEMD_UNIT_NAME = "openmausbot.service";
-export const LAUNCHD_LABEL = "com.openmausbot.serve";
+export const SYSTEMD_UNIT_NAME = "intelliai.service";
+export const LAUNCHD_LABEL = "com.intelliai.serve";
 
 function quoteSystemd(value: string): string {
   // systemd's ExecStart splits on whitespace and understands double quotes.
@@ -35,7 +35,7 @@ export function serviceCommand(spec: Pick<ServiceSpec, "node" | "script" | "serv
 
 export function systemdUnit(spec: ServiceSpec): string {
   const lines = [
-    "# Written by `openmausbot service install`. Re-run it to change the options.",
+    "# Written by `intelliai service install`. Re-run it to change the options.",
     "[Unit]",
     `Description=IntelliAI${spec.label ? ` (${spec.label})` : ""}`,
     "After=network-online.target",
@@ -137,8 +137,8 @@ export function servicePlan(platform: NodeJS.Platform, dataDir: string, home = h
   return null;
 }
 
-export const SENTINEL_LAUNCHD_LABEL = "com.openmausbot.sentinel";
-export const SENTINEL_SYSTEMD_NAME = "openmausbot-sentinel";
+export const SENTINEL_LAUNCHD_LABEL = "com.intelliai.sentinel";
+export const SENTINEL_SYSTEMD_NAME = "intelliai-sentinel";
 export const SENTINEL_INTERVAL_SECONDS = 120;
 
 export type SentinelServiceSpec = Pick<ServiceSpec, "node" | "script" | "dataDir" | "home"> & {
@@ -153,9 +153,9 @@ export function shippedSentinelCli(
 ): { node: string; script: string } | null {
   const candidates = platform === "darwin"
     ? ["/Applications/IntelliAI.app", join(home, "Applications", "IntelliAI.app")].map((app) => ({
-      node: join(app, "Contents", "MacOS", "IntelliAI"), script: join(app, "Contents", "Resources", "server", "openmausbot.js"),
+      node: join(app, "Contents", "MacOS", "IntelliAI"), script: join(app, "Contents", "Resources", "server", "intelliai.js"),
     }))
-    : platform === "linux" ? [{ node: "/opt/OpenMausBot/openmausbot", script: "/opt/OpenMausBot/resources/server/openmausbot.js" }] : [];
+    : platform === "linux" ? [{ node: "/opt/IntelliAI/intelliai", script: "/opt/IntelliAI/resources/server/intelliai.js" }] : [];
   return candidates.find((cli) => exists(cli.node) && exists(cli.script) && hasSentinel(cli.script)) ?? null;
 }
 
@@ -220,7 +220,7 @@ function systemdQuoted(value: string, command = false): string {
 export function sentinelSystemdService(spec: SentinelServiceSpec): string {
   for (const [label, value] of [["home", spec.home], ["node", spec.node], ["script", spec.script], ["data dir", spec.dataDir], ["output", spec.out]] as const) assertUnitValue(label, value);
   return [
-    "# Written by `openmausbot service install --sentinel`. Started by its timer.",
+    "# Written by `intelliai service install --sentinel`. Started by its timer.",
     "[Unit]",
     "Description=IntelliAI Sentinel health scan",
     "",
@@ -237,7 +237,7 @@ export function sentinelSystemdService(spec: SentinelServiceSpec): string {
 
 export function sentinelSystemdTimer(): string {
   return [
-    "# Written by `openmausbot service install --sentinel`.",
+    "# Written by `intelliai service install --sentinel`.",
     "[Unit]",
     "Description=Run the IntelliAI Sentinel health scan every two minutes",
     "",
@@ -317,6 +317,6 @@ export function currentUser(): string {
   try {
     return userInfo().username;
   } catch {
-    return process.env.USER || process.env.USERNAME || "openmausbot";
+    return process.env.USER || process.env.USERNAME || "intelliai";
   }
 }

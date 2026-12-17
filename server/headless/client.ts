@@ -1,5 +1,5 @@
-// Server: --url, --port, OPENMAUSBOT_URL or OMB_PORT, else the desktop ports. A credential never travels while a server
-// is being looked for; it comes from OPENMAUSBOT_TOKEN or --token-file only (a command line leaks).
+// Server: --url, --port, INTELLIAI_URL or OMB_PORT, else the desktop ports. A credential never travels while a server
+// is being looked for; it comes from INTELLIAI_TOKEN or --token-file only (a command line leaks).
 import { readFileSync } from "node:fs";
 
 import { EXIT, flag, HeadlessError, usageError, type Flags } from "./args.ts";
@@ -31,7 +31,7 @@ export async function loadMcp(): Promise<McpModule> {
     return await mcpModule;
   } catch (error) {
     mcpModule = undefined;
-    throw usageError(`OPENMAUSBOT_URL is not usable: ${error instanceof Error ? error.message : String(error)}`);
+    throw usageError(`INTELLIAI_URL is not usable: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
@@ -61,7 +61,7 @@ export function readToken(flags: Flags, env: NodeJS.ProcessEnv): string | undefi
     if (!token) throw usageError(`--token-file ${file} is empty`);
     return token;
   }
-  return env.OPENMAUSBOT_TOKEN?.trim() || undefined;
+  return env.INTELLIAI_TOKEN?.trim() || undefined;
 }
 
 export function namedServer(flags: Flags, env: NodeJS.ProcessEnv): { url: string } | { port: string } | undefined {
@@ -69,7 +69,7 @@ export function namedServer(flags: Flags, env: NodeJS.ProcessEnv): { url: string
   if (url) return { url };
   const port = flag(flags, "port")?.trim();
   if (port) return { port };
-  if (env.OPENMAUSBOT_URL?.trim()) return { url: env.OPENMAUSBOT_URL.trim() };
+  if (env.INTELLIAI_URL?.trim()) return { url: env.INTELLIAI_URL.trim() };
   return env.OMB_PORT?.trim() ? { port: env.OMB_PORT.trim() } : undefined;
 }
 
@@ -98,13 +98,13 @@ export async function openClient(flags: Flags, deps: ClientDeps, mutating: boole
     }
     if (token) {
       throw usageError("a token needs a named server, so it is never sent while looking for one",
-        "pass --url (or --port), or set OPENMAUSBOT_URL or OMB_PORT");
+        "pass --url (or --port), or set INTELLIAI_URL or OMB_PORT");
     }
     try {
       baseUrl = await mcp.probeBaseUrls(DISCOVERY_PORTS.map((port) => `http://127.0.0.1:${port}`));
     } catch {
       throw new HeadlessError(`no IntelliAI server answered on 127.0.0.1 ports ${DISCOVERY_PORTS.join(", ")}`, EXIT.unreachable,
-        "start one with `intelliai serve`, or name one with --url or OPENMAUSBOT_URL");
+        "start one with `intelliai serve`, or name one with --url or INTELLIAI_URL");
     }
   }
   // A saved sign-in goes only to the exact address it was made at: the current server, or a named one that is the same.
@@ -145,7 +145,7 @@ export async function openClient(flags: Flags, deps: ClientDeps, mutating: boole
 }
 
 export function serverWords(message: string): string {
-  const body = /^(?:IntelliAI|IntelliAI) API error \(\d+\): ([\s\S]*)$/.exec(message)?.[1];
+  const body = /^(?:IntelliAI|OpenMausBot|MausBot) API error \(\d+\): ([\s\S]*)$/.exec(message)?.[1];
   if (body === undefined) return message;
   try {
     const said = (JSON.parse(body) as { error?: unknown }).error;
@@ -163,7 +163,7 @@ export interface RefusalContext {
 
 function signInHint(context: RefusalContext): string {
   if (context.botShell) return BOT_SHELL_HINT;
-  if (context.identity?.kind === "token") return "the token given was not accepted, or lacks the scope: make a new one with openmausbot token create";
+  if (context.identity?.kind === "token") return "the token given was not accepted, or lacks the scope: make a new one with intelliai token create";
   if (context.identity?.kind === "saved" && !context.identity.scopes.includes("admin")) {
     return "this sign-in is chat only: run intelliai login again without --scope chat";
   }

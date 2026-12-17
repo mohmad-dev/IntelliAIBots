@@ -261,9 +261,9 @@ describe("Show in folder for a file outside the workspace", () => {
   it("accepts a Windows drive path like the one in the report", async () => {
     const { shown, reveal } = shell();
     const fsp = { stat: async () => ({ isFile: () => true, isDirectory: () => false }) };
-    const rawPath = "C:\\Users\\Maus\\_draft\\..\\_draft\\ollama-gen.js";
+    const rawPath = "C:\\Users\\IntelliAI\\_draft\\..\\_draft\\ollama-gen.js";
     assert.equal(await revealInFolder(rawPath, { reveal, fsp, pathApi: path.win32 }), "shown");
-    assert.deepEqual(shown, ["C:\\Users\\Maus\\_draft\\ollama-gen.js"]);
+    assert.deepEqual(shown, ["C:\\Users\\IntelliAI\\_draft\\ollama-gen.js"]);
   });
 });
 
@@ -326,8 +326,8 @@ describe("openFolder for a folder a chat links to", () => {
         return { isFile: () => false, isDirectory: () => true };
       },
     };
-    assert.equal(await openFolder("C:\\Users\\Maus\\Reports\\..\\Reports", { open, fsp, pathApi: path.win32 }), "opened");
-    assert.deepEqual(opened, ["C:\\Users\\Maus\\Reports"]);
+    assert.equal(await openFolder("C:\\Users\\IntelliAI\\Reports\\..\\Reports", { open, fsp, pathApi: path.win32 }), "opened");
+    assert.deepEqual(opened, ["C:\\Users\\IntelliAI\\Reports"]);
   });
 
   it("gives up on a check that never answers (dead mount) and opens nothing when it answers late", async () => {
@@ -367,7 +367,7 @@ describe("openFolder for a folder a chat links to", () => {
       realpath: async () => "\\\\server\\share\\Reports",
       stat: () => assert.fail("a network share must not be looked up"),
     };
-    assert.equal(await openFolder("C:\\Users\\Maus\\Reports", { open, fsp, pathApi: path.win32 }), "not-folder");
+    assert.equal(await openFolder("C:\\Users\\IntelliAI\\Reports", { open, fsp, pathApi: path.win32 }), "not-folder");
     assert.deepEqual(opened, []);
   });
 
@@ -380,7 +380,7 @@ describe("openFolder for a folder a chat links to", () => {
         return { isFile: () => false, isDirectory: () => true };
       },
     };
-    assert.equal(await openFolder("/Users/maus/Locked", { open, fsp }), "not-folder");
+    assert.equal(await openFolder("/Users/intelliai/Locked", { open, fsp }), "not-folder");
     assert.deepEqual(opened, []);
   });
 
@@ -392,7 +392,7 @@ describe("openFolder for a folder a chat links to", () => {
         return { isFile: () => false, isDirectory: () => true };
       },
     };
-    assert.equal(await openFolder("/home/maus/Reports", { open: () => new Promise(() => {}), fsp, openMs: 20 }), "opened");
+    assert.equal(await openFolder("/home/intelliai/Reports", { open: () => new Promise(() => {}), fsp, openMs: 20 }), "opened");
   });
 });
 

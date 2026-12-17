@@ -328,10 +328,10 @@ function interComponent() {
     ],
     properties: [
       {
-        name: "openmausbot:font:name-table-version",
+        name: "intelliai:font:name-table-version",
         value: "Version 4.001;git-66647c0bb",
       },
-      { name: "openmausbot:font:embedded-sha256", value: INTER_FONT_SHA256 },
+      { name: "intelliai:font:embedded-sha256", value: INTER_FONT_SHA256 },
     ],
   };
 }
@@ -629,24 +629,24 @@ const bom = {
         },
       ],
       properties: [
-        { name: "openmausbot:archive:sha256", value: ARCHIVE_SHA256 },
+        { name: "intelliai:archive:sha256", value: ARCHIVE_SHA256 },
         { name: "intelliai:cargo-lock:sha256", value: CARGO_LOCK_SHA256 },
-        { name: "openmausbot:target", value: "x86_64-unknown-linux-gnu" },
-        { name: "openmausbot:feature", value: "cua-driver/portal-input" },
+        { name: "intelliai:target", value: "x86_64-unknown-linux-gnu" },
+        { name: "intelliai:feature", value: "cua-driver/portal-input" },
         {
-          name: "openmausbot:registry-component-count",
+          name: "intelliai:registry-component-count",
           value: String(EXPECTED_REGISTRY_UNION_COUNT),
         },
         {
-          name: "openmausbot:trycua-component-count",
+          name: "intelliai:trycua-component-count",
           value: String(TRYCUA_COMPONENTS.length),
         },
         {
-          name: "openmausbot:file:cua-driver:sha256",
+          name: "intelliai:file:cua-driver:sha256",
           value: DRIVER_SHA256,
         },
         {
-          name: "openmausbot:file:cua-cursor-theme:sha256",
+          name: "intelliai:file:cua-cursor-theme:sha256",
           value: CURSOR_THEME_SHA256,
         },
       ],

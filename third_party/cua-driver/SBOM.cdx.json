@@ -28,7 +28,7 @@
       ],
       "properties": [
         {
-          "name": "openmausbot:archive:sha256",
+          "name": "intelliai:archive:sha256",
           "value": "a00a7bc4a648adbcbc93bfbf5a058daf71ce8838ee172e33b197aaf649ecee14"
         },
         {
@@ -36,27 +36,27 @@
           "value": "02ee8ebd8415e097036870a7fd39ba379c5e0d212a116715ca0660e83116f447"
         },
         {
-          "name": "openmausbot:target",
+          "name": "intelliai:target",
           "value": "x86_64-unknown-linux-gnu"
         },
         {
-          "name": "openmausbot:feature",
+          "name": "intelliai:feature",
           "value": "cua-driver/portal-input"
         },
         {
-          "name": "openmausbot:registry-component-count",
+          "name": "intelliai:registry-component-count",
           "value": "381"
         },
         {
-          "name": "openmausbot:trycua-component-count",
+          "name": "intelliai:trycua-component-count",
           "value": "10"
         },
         {
-          "name": "openmausbot:file:cua-driver:sha256",
+          "name": "intelliai:file:cua-driver:sha256",
           "value": "83030028e7c9e3f4d753b3b27025135d44eb8d52f562cce0aaaf95777bc1b41f"
         },
         {
-          "name": "openmausbot:file:cua-cursor-theme:sha256",
+          "name": "intelliai:file:cua-cursor-theme:sha256",
           "value": "d39efb960d207e7328d7a9dd48e3b6565f74be073f9c2ca8dcba86a4d0f28312"
         }
       ]
@@ -6384,11 +6384,11 @@
       ],
       "properties": [
         {
-          "name": "openmausbot:font:name-table-version",
+          "name": "intelliai:font:name-table-version",
           "value": "Version 4.001;git-66647c0bb"
         },
         {
-          "name": "openmausbot:font:embedded-sha256",
+          "name": "intelliai:font:embedded-sha256",
           "value": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
         }
       ]

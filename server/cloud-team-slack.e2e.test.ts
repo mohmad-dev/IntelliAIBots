@@ -138,7 +138,7 @@ beforeAll(async () => {
   expect((await team.as(ada, "PUT", `/api/bots/${payroll.id}/access`, { everyone: "view", people: {} })).status).toBe(200);
   notes = await create(priya, { name: "Notes" });
   priyaOwn = (await bots(priya)).find((bot) => bot.defaultBot?.person === PRIYA.email)!;
-  expect(priyaOwn, "every member has a IntelliAI of their own").toBeTruthy();
+  expect(priyaOwn, "every member has an IntelliAI of their own").toBeTruthy();
 }, hostTimeout(180_000));
 
 afterEach(async () => {

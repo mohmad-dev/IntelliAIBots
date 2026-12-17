@@ -32,7 +32,7 @@ export interface SavedServersOptions {
   security?: SecurityRunner;
 }
 
-const KEYCHAIN_SERVICE = "openmausbot-cli";
+const KEYCHAIN_SERVICE = "intelliai-cli";
 const NAME = /^[\w.-]{1,80}$/;
 
 const runSecurity: SecurityRunner = (args, stdin) => {
@@ -41,10 +41,10 @@ const runSecurity: SecurityRunner = (args, stdin) => {
 };
 
 export function cliConfigDir(env: NodeJS.ProcessEnv, platform: NodeJS.Platform = process.platform): string | null {
-  if (env.XDG_CONFIG_HOME?.trim()) return join(env.XDG_CONFIG_HOME.trim(), "openmausbot");
-  if (platform === "win32" && env.APPDATA?.trim()) return join(env.APPDATA.trim(), "openmausbot");
+  if (env.XDG_CONFIG_HOME?.trim()) return join(env.XDG_CONFIG_HOME.trim(), "intelliai");
+  if (platform === "win32" && env.APPDATA?.trim()) return join(env.APPDATA.trim(), "intelliai");
   const home = env.HOME?.trim() || env.USERPROFILE?.trim();
-  return home ? join(home, ".config", "openmausbot") : null;
+  return home ? join(home, ".config", "intelliai") : null;
 }
 
 /** `security -i` reads its command from stdin, so the session never appears in a process list. */

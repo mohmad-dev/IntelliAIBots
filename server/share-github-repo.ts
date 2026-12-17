@@ -108,7 +108,7 @@ export function githubSession(connection: Extract<GithubConnection, { ok: true }
   const open = async (signal: AbortSignal) => {
     const init = await connection.relay({
       jsonrpc: "2.0", id: "omb-share-init", method: "initialize",
-      params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "openmausbot-templates", version: "1" } },
+      params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "intelliai-templates", version: "1" } },
     }, undefined, signal);
     if (init.status !== 200) throw new GithubTemplateError(`GitHub couldn't be reached through Apps (HTTP ${init.status}). Try again in a few minutes.`, 502);
     await connection.relay({ jsonrpc: "2.0", method: "notifications/initialized" }, init.transportSessionId, signal).catch(() => undefined);
@@ -237,7 +237,7 @@ export async function publishToRepo(connection: Extract<GithubConnection, { ok: 
     if (moved === session.missing) throw new GithubTemplateError(`${base} couldn't be updated. Try a pull request instead.`, 409);
     return { kind: "commit", url: link(base), link: link(base), branch: base };
   }
-  const branch = `mausbot-${input.slug}-${randomBytes(3).toString("hex")}`;
+  const branch = `intelliai-${input.slug}-${randomBytes(3).toString("hex")}`;
   const made = await session.call(GITHUB_TOOLS.createRef, { owner, repo, ref: `refs/heads/${branch}`, sha: commit });
   if (made === session.missing) throw new GithubTemplateError("The new branch couldn't be made.", 502);
   const pull = await session.call(GITHUB_TOOLS.pullRequest, {

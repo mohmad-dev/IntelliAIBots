@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadBundledSkills, selectBundledSkills } from "./skill-library.ts";
 
-describe("openmausbot-docs skill guide", () => {
+describe("intelliai-docs skill guide", () => {
   const skills = loadBundledSkills(join(process.cwd(), "skills"));
-  const guide = skills.find((skill) => skill.manifest.id === "openmausbot-docs")?.instructions ?? "";
+  const guide = skills.find((skill) => skill.manifest.id === "intelliai-docs")?.instructions ?? "";
   const ids = (text: string) => selectBundledSkills(text, [], skills).map((skill) => skill.manifest.id);
 
   it("mounts when the person asks about the app's own settings, and stays out of ordinary work", () => {
@@ -17,7 +17,7 @@ describe("openmausbot-docs skill guide", () => {
       "explain OMB settings for connected apps",
       "IntelliAI 设置里记忆开关是什么意思",
     ]) {
-      expect(ids(text), text).toContain("openmausbot-docs");
+      expect(ids(text), text).toContain("intelliai-docs");
     }
     for (const text of [
       "write a paragraph about my bot",
@@ -32,7 +32,7 @@ describe("openmausbot-docs skill guide", () => {
       "copy the report to my second computer",
       "run this script on more than one computer",
     ]) {
-      expect(ids(text), text).not.toContain("openmausbot-docs");
+      expect(ids(text), text).not.toContain("intelliai-docs");
     }
   });
 
@@ -57,7 +57,7 @@ describe("openmausbot-docs skill guide", () => {
       "How can I use my bots on my phone?",
       "Can I use my bots on my other computer too?",
     ]) {
-      expect(ids(text), text).toContain("openmausbot-docs");
+      expect(ids(text), text).toContain("intelliai-docs");
     }
     expect(guide).toContain("`multi-device.md`");
     expect(existsSync(join(process.cwd(), "docs", "multi-device.md"))).toBe(true);

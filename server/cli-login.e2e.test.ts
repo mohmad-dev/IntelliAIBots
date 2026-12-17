@@ -16,7 +16,7 @@ describe("a terminal signs in with one click in the desktop app", () => {
   const ask = async (scope?: "client") => {
     const verifier = randomBytes(32).toString("base64url");
     const verifierHash = createHash("sha256").update(verifier).digest("base64url");
-    const started = await call("POST", "/api/auth/cli-login", { label: "openmausbot CLI on test", verifierHash, ...(scope ? { scope } : {}) });
+    const started = await call("POST", "/api/auth/cli-login", { label: "intelliai CLI on test", verifierHash, ...(scope ? { scope } : {}) });
     return { ...started, verifier, poll: (secret = verifier) => call("POST", `/api/auth/cli-login/${started.body.id}`, { verifier: secret }) };
   };
 
@@ -46,7 +46,7 @@ describe("a terminal signs in with one click in the desktop app", () => {
     expect(request.body).not.toHaveProperty("token");
 
     const listed = await asApp("GET", "/api/auth/cli-login");
-    expect(listed.body.requests).toEqual([expect.objectContaining({ id: request.body.id, code: request.body.code, local: true, scopes: ["admin", "client"], label: "openmausbot CLI on test" })]);
+    expect(listed.body.requests).toEqual([expect.objectContaining({ id: request.body.id, code: request.body.code, local: true, scopes: ["admin", "client"], label: "intelliai CLI on test" })]);
     expect(JSON.stringify(listed.body)).not.toContain(request.verifier);
 
     expect((await request.poll()).status).toBe(202);

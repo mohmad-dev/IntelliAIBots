@@ -8,6 +8,7 @@ import { newId } from "./contracts.ts";
 import { UNDO_STALE } from "./direct-apply.ts";
 import { redactSecretsInText } from "./redact.ts";
 import type { WebhookManager, WebhookTrigger } from "./webhooks.ts";
+import { runOnSchema } from "../shared/run-on.ts";
 
 export interface WebhookRequestCard {
   title: string;
@@ -45,7 +46,7 @@ const INSTRUCTIONS_MAX = 20_000;
 const definitionSchema = z.object({
   name: z.string().trim().min(1, "A webhook trigger needs a name").max(NAME_MAX),
   instructions: z.string().trim().max(INSTRUCTIONS_MAX).default(""),
-  runOn: z.enum(["maus", "cloud"]).default("maus"),
+  runOn: runOnSchema.default("maus"),
   eventTypes: z.array(z.string().trim().min(1).max(200)).max(20).optional(),
   payloadFilter: z.record(z.string().trim().min(1).max(200), z.string().trim().max(200)).optional(),
   sameConversation: z.boolean().optional(),

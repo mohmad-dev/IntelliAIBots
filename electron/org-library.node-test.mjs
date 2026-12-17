@@ -119,7 +119,7 @@ test("an entry with a control character, a non-string disguised as one or a bad 
 });
 
 test("a malformed envelope or another organization's catalog is refused whole", () => {
-  for (const value of [null, "{", Buffer.from([0xff, 0xfe]), [], catalogOf([], { format: "openmaus.library" }), catalogOf([], { version: 2 }), catalogOf([], { libraryVersion: -1 }),
+  for (const value of [null, "{", Buffer.from([0xff, 0xfe]), [], catalogOf([], { format: "intelliai.library" }), catalogOf([], { version: 2 }), catalogOf([], { libraryVersion: -1 }),
     catalogOf([], { organization: { id: ORG, name: "" } }), catalogOf([], { organization: { id: "not-a-uuid", name: "Beta" } }), catalogOf({}),
     catalogOf(Array.from({ length: 101 }, () => entry(TEAM)))]) assert.equal(parseOrgLibraryCatalog(value), null);
   assert.equal(parseOrgLibraryCatalog(standard(), { organizationId: PUBLISHER }), null, "a foreign organization's catalog");
@@ -461,7 +461,7 @@ function desktop(t, { capability = 1, pointer = true, catalog = standard(), sess
     if (route === "/api/desktop/library") return new Response(f.catalogBytes, { headers: { "content-type": "application/json" } });
     if (route === "/api/desktop/library/report") { f.reports = [...(f.reports ?? []), JSON.parse(options.body)]; return Response.json({ accepted: 1, ignored: 0 }); }
     const sha = /^\/api\/desktop\/library\/blobs\/([a-f0-9]{64})$/.exec(route)?.[1];
-    if (sha && f.blobs.has(sha)) return new Response(f.blobs.get(sha), { headers: { "x-openmaus-sha256": sha } });
+    if (sha && f.blobs.has(sha)) return new Response(f.blobs.get(sha), { headers: { "x-intelliai-sha256": sha } });
     if (sha) return Response.json({ error: "Not found." }, { status: 404 });
     throw new Error(`Unexpected fixture route ${route}`);
   };
