@@ -21,8 +21,7 @@ Each agent has its own role and its own chat. Give it a task in plain words, and
 
 **Languages:** English · العربية · Français · تونسي / Tounsi (Derja is in beta, so tell us what sounds wrong).
 
-**Made by Wael Boussaa.**
-<!-- TODO(launch): add "Follow what I build next: LinkedIn · TikTok · Instagram · YouTube" with Wael's links. -->
+**Made by Wael Boussaa.** Follow what I build next on [LinkedIn](https://www.linkedin.com/in/waelboussaa/).
 
 If IntelliAI helps you, a ⭐ on GitHub helps others find it.
 
@@ -34,19 +33,21 @@ If IntelliAI helps you, a ⭐ on GitHub helps others find it.
 
 ## Download
 
-**[Download the latest version for Windows](https://github.com/waelboussaa/IntelliAI/releases/latest)**: get `IntelliAI-<version>-setup.exe` from the release page.
+**Windows, two ways:**
+- **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL)**: signed by Microsoft, installs without warnings, and updates itself.
+- **[Download the installer](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`, the latest version). Every version is on the [releases page](https://github.com/waelboussaa/IntelliAI/releases).
 
 ### "Windows protected your PC"
-The installer is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC" and "Unknown publisher". This warning appears for apps without a paid signing certificate; it does not mean a virus was found.
+The installer from GitHub is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC" and "Unknown publisher". This warning appears for apps without a paid signing certificate; it does not mean a virus was found.
 To continue: click **More info**, then **Run anyway**.
 
-**Smart App Control (Windows 11):** if it's turned on, it blocks unsigned apps completely, with no "Run anyway" option. In that case, wait for the signed version, which is coming soon, and watch the [releases page](https://github.com/waelboussaa/IntelliAI/releases). Please don't turn security features off to install IntelliAI.
+**Smart App Control (Windows 11):** if it's turned on, it blocks unsigned apps completely, with no "Run anyway" option. In that case, install IntelliAI from the [Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL) instead. Please don't turn security features off to install IntelliAI.
 
 ### Check your download (recommended)
 Each release page has a `SHA256SUMS.txt` file. To check that your file is the one we published, open PowerShell in your Downloads folder and run:
 
 ```powershell
-Get-FileHash IntelliAI-<version>-setup.exe -Algorithm SHA256
+Get-FileHash IntelliAI-setup.exe -Algorithm SHA256
 ```
 
 Compare the long code it prints with the line for the same file in `SHA256SUMS.txt`. If they match, the file is intact. If they don't, delete the file and don't run it.
@@ -63,7 +64,7 @@ A Linux build (64-bit) is in beta: on the [releases page](https://github.com/wae
 ## Quick start
 
 1. **Install your AI tool:** install and sign in to [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex). IntelliAI uses the one already on your computer.
-2. **Install IntelliAI:** run the installer (see the SmartScreen note above).
+2. **Install IntelliAI:** from the Microsoft Store, or run the installer (see the SmartScreen note above).
 3. **Pick your language:** English, العربية, تونسي, Tounsi or Français.
 4. **Connect:** IntelliAI detects your AI tool. If it doesn't, it asks you to connect it.
 5. **Create your first bot:** give it a name and a role, then send it a message.
@@ -87,9 +88,15 @@ A Linux build (64-bit) is in beta: on the [releases page](https://github.com/wae
 
 Arabic and Derja use a right-to-left layout. **Translations are welcome:** if a word sounds wrong in your language, open an issue or a pull request.
 
-## Contributing
+## Community
 
-Bug reports, translations and code are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request. Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+IntelliAI is built in the open, and we'd like to build it with you.
+
+- **Questions, ideas, or something you made with it:** start a thread in [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
+- **Something broken:** [open an issue](https://github.com/waelboussaa/IntelliAI/issues/new/choose).
+- **Want to help?** Bug reports, translations and code are all welcome. New here? Start with a [good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22), and read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Disclaimer
 

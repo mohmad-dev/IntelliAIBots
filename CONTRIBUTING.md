@@ -1,8 +1,13 @@
 # Contributing to IntelliAI
 
-Thanks for wanting to help — community PRs have already shipped in this repo, and more are welcome.
+Thanks for wanting to help. IntelliAI is built in the open, and your first PR is welcome.
 This file tells you how to get a working dev setup, what the codebase expects from a change, and what
-makes a PR easy to merge. Read it once before opening anything; it's short on purpose.
+makes a PR easy to merge. Read it once before opening anything.
+
+New here? Pick an issue labelled
+[good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22),
+and comment on it so nobody else starts the same work. Questions about the code or an idea you want to
+try first go to [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
 
 ## Ground rules
 
@@ -19,8 +24,8 @@ makes a PR easy to merge. Read it once before opening anything; it's short on pu
 
 Requirements: **Node 24+**, **pnpm**, and for actually chatting with a bot, at least one agent CLI
 ([`claude`](https://claude.com/claude-code) or [`codex`](https://github.com/openai/codex)) installed
-and logged in. macOS is the primary release platform and Ubuntu 24.04 x64 is the Linux desktop beta;
-the harness server itself is portable Node and the test suite runs on macOS, Linux, and Windows.
+and logged in. Windows is the primary release platform and Ubuntu 24.04 x64 is the Linux desktop beta;
+the harness server itself is portable Node and the test suite runs on Windows, Linux, and macOS.
 
 ```sh
 git clone https://github.com/waelboussaa/IntelliAI && cd IntelliAI
@@ -51,10 +56,11 @@ launching Electron, run `node scripts/prepare-cloudflared.mjs --current`.
 
 For Ubuntu installation and real desktop checks, see [`docs/linux-desktop.md`](docs/linux-desktop.md).
 
-## Ubuntu release checklist
+## Releases
 
-IntelliAI v1 ships for Windows only. Releases are built by the manual **Release** workflow from one exact
-commit; see [docs/releasing.md](docs/releasing.md). Never combine packages built from different commits under one version.
+IntelliAI ships for Windows (installer and Microsoft Store), with a Linux beta (`.deb` and AppImage). Releases
+are built by the manual **Release** workflow from one exact commit; see [docs/releasing.md](docs/releasing.md).
+Never combine packages built from different commits under one version.
 
 ## Repo map
 
