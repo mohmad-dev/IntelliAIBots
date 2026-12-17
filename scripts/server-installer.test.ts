@@ -99,7 +99,7 @@ case "$*" in
   "info --format {{.DockerRootDir}}") echo /nonexistent/docker ;;
   "compose version") exit "$FAKE_COMPOSE" ;;
   "ps -q --filter label=com.docker.compose.project=intelliai --filter publish="*) printf '%s' "\${FAKE_OURS:-}" ;;
-  "ps -aq --filter name=intelliai-connector") printf '%s' "\${FAKE_CONNECTOR:-}" ;;
+  "ps -aq --filter name=mausbot-connector") printf '%s' "\${FAKE_CONNECTOR:-}" ;;
   "run --rm --network none --entrypoint id "*" -u") /usr/bin/id -u ;;
   "run --rm --network none --entrypoint id "*" -g") /usr/bin/id -g ;;
   compose*" ps -q omb") echo c1 ;;
@@ -367,7 +367,7 @@ describe.skipIf(!posix)("deploy/install.sh", () => {
   it("keeps the registry's token and the one-time code out of its output, and the token off every command line", () => {
     const connector = mkdtempSync(join(tmpdir(), "omb-server-install-connector-"));
     dirs.push(connector);
-    writeFileSync(join(connector, "install.sh"), `# stands in for intelliai-connector's installer\necho "$INTELLIAI_ADMIN_URL $INTELLIAI_INSTALL_DIR $# $2" > "${connector}/ran"\nprintf '%s' "$1" > "${connector}/code"\n`);
+    writeFileSync(join(connector, "install.sh"), `# stands in for mausbot-connector's installer\necho "$INTELLIAI_ADMIN_URL $INTELLIAI_INSTALL_DIR $# $2" > "${connector}/ran"\nprintf '%s' "$1" > "${connector}/code"\n`);
     const result = run(["--domain", "intelliai.example.com", CODE], { env: { INTELLIAI_CONNECTOR_INSTALLER: join(connector, "install.sh") } });
     expect(result.status).toBe(0);
     expect(result.all).not.toContain(TOKEN);
@@ -463,7 +463,7 @@ describe.skipIf(!posix)("deploy/install.sh", () => {
     expect(result.status).toBe(0);
     expect(result.docker).toEqual([
       "docker compose down --remove-orphans",
-      "docker ps -aq --filter name=intelliai-connector",
+      "docker ps -aq --filter name=mausbot-connector",
     ]);
     expect(result.stdout).toContain(`Your data is kept in ${result.install}/data, your settings in ${result.install}/.env and the HTTPS certificates in ${result.install}/caddy.`);
     expect(result.stdout).toContain("This command never deletes your data.");
@@ -641,7 +641,7 @@ describe.skipIf(!posix)("deploy/install.sh", () => {
     expect(settings(written)).toEqual(settings(manual));
     // The sign-in lists and mail server are passed only when .env sets them: an empty one would still be set.
     for (const name of ["OMB_SIGNIN_EMAILS", "OMB_SIGNIN_MEMBER_EMAILS", "OMB_SIGNIN_SMTP_URL", "OMB_SIGNIN_SMTP_FROM", "OMB_PHONE_RELAY"]) expect(settings(written)).toContain(`${name}:`);
-    for (const line of ['test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q intelliai"]', "init: true", "shm_size: 512m", '- "80:80"', '- "443:443"',
+    for (const line of ['test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]', "init: true", "shm_size: 512m", '- "80:80"', '- "443:443"',
       "- edge:/run/intelliai", "type: tmpfs"]) {
       expect(written).toContain(line);
       expect(manual).toContain(line);

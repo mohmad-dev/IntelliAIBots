@@ -55,7 +55,7 @@ services:
       # container in once first: docker compose exec omb intelliai login --relay
       OMB_PHONE_RELAY:
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q intelliai"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
       interval: 30s
       timeout: 5s
       retries: 3

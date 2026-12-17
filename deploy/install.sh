@@ -664,7 +664,7 @@ services:
       # "1": phones pair by QR through IntelliAI Relay. Sign in once: docker compose exec omb intelliai login --relay
       OMB_PHONE_RELAY:
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q intelliai"]
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -952,7 +952,7 @@ wait_healthy() {
 }
 
 https_answers() {
-  curl -fsS --max-time 10 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/health" 2>/dev/null | grep -q intelliai
+  curl -fsS --max-time 10 --resolve "$DOMAIN:443:127.0.0.1" "https://$DOMAIN/api/health" 2>/dev/null | grep -q openmausbot
 }
 
 wait_https() {
@@ -1019,7 +1019,7 @@ connect_server() {
       fail "IntelliAI is installed and running here, but the connector's installer could not be downloaded from $ADMIN_URL. Nothing needs reinstalling: run this again with your code once that address answers."
     fi
   fi
-  if ! grep -q 'intelliai-connector' "$connector_script" 2>/dev/null; then
+  if ! grep -q 'mausbot-connector' "$connector_script" 2>/dev/null; then
     [ -z "$fetched" ] || rm -f "$fetched"
     fail "IntelliAI is installed and running here, but what $ADMIN_URL sent is not the connector's installer. Nothing needs reinstalling: copy the install command from IntelliAI again."
   fi
@@ -1114,7 +1114,7 @@ run_uninstall() {
   if [ -f "$SYSROOT/etc/intelliai/$SECCOMP" ]; then
     say "The sandbox's two profiles stay on this server: /etc/intelliai/$SECCOMP and /etc/apparmor.d/$APPARMOR_PROFILE."
   fi
-  if [ -n "$(docker ps -aq --filter name=intelliai-connector 2>/dev/null || true)" ]; then
+  if [ -n "$(docker ps -aq --filter name=mausbot-connector 2>/dev/null || true)" ]; then
     say "This server is still connected to IntelliAI. To disconnect it, run the uninstall command IntelliAI shows for the connector."
   fi
 }

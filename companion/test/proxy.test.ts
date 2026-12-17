@@ -86,7 +86,7 @@ const device = async (
 
 /** fetch will not set a Host header */
 const CONTROL_TOKEN = "fixture-control-token";
-const controlHeaders = { "x-intelliai-control-token": CONTROL_TOKEN };
+const controlHeaders = { "x-openmausbot-control-token": CONTROL_TOKEN };
 
 const withHost = (port: number, host: string, path = "/api/health", headers: Record<string, string> = {}) =>
   new Promise<number>((resolve, reject) => {
@@ -400,7 +400,7 @@ describe("the sidecar in front of an unmodified harness", () => {
     const { body } = await device("GET", "/api/bots");
     const bot = body.bots[0];
     const refused = await device("PATCH", `/api/bots/${bot.id}`, {
-      headers: { "x-intelliai-companion": "0" },
+      headers: { "x-openmausbot-companion": "0" },
       body: { color: "coral", autoApprove: true },
     });
     expect(refused.status).toBe(403);

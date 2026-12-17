@@ -43,7 +43,7 @@ function world(t, platform) {
     autostart: () => (existsSync(autostart) ? readFileSync(autostart, "utf8") : null),
   };
 }
-const marked = text => text !== null && text.includes("X-IntelliAI-Lending=true") && text.includes(HIDDEN_ARG);
+const marked = text => text !== null && text.includes("X-OpenMausBot-Lending=true") && text.includes(HIDDEN_ARG);
 
 test("Windows: off removes only the switch's own entry, so lending can add its hidden one afterwards", t => {
   const w = world(t, "win32");

@@ -132,6 +132,14 @@ export default function Page() { const theme = useTheme(); return <div><p id="th
     expect(fakeEcharts.made[0]).toMatchObject({ theme: "dark", options: [{ backgroundColor: "transparent", series: [{ type: "bar", data: [1, 2] }] }] });
   });
 
+  it("still gives pages published before the rename the same module under its old name, mausbot", async () => {
+    const source = `import { Chart } from "mausbot";
+export default function Page() { return <Chart label="Old" option={{ series: [] }} />; }`;
+    const { problems, rendered } = await start(source);
+    expect(problems).toEqual([]);
+    expect(rendered.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Old");
+  });
+
   it("runs a published page's transpiled code without loading the compiler", async () => {
     const compiled = transform(PRICING, { ...JSX_TRANSFORM_OPTIONS, transforms: [...JSX_TRANSFORM_OPTIONS.transforms] }).code;
     const page = new Function("require", "module", "exports", compiled);
@@ -150,7 +158,7 @@ describe("the shell's HTML", () => {
       expect(url, url).toMatch(/\/npm\/(@[\w-]+\/)?[\w.-]+@\d+\.\d+\.\d+\//);
     }
     expect(JSX_PAGE_LIBRARIES.sucrase).toBe(packageJson.dependencies.sucrase);
-    expect(JSX_PAGE_MODULES).toEqual(["react", "react/jsx-runtime", "react-dom", "react-dom/client", "lucide-react", "echarts", "intelliai"]);
+    expect(JSX_PAGE_MODULES).toEqual(["react", "react/jsx-runtime", "react-dom", "react-dom/client", "lucide-react", "echarts", "intelliai", "mausbot"]);
   });
 
   it("carries the file as JSON no script element can be closed by, with the import map and Tailwind ahead of it", () => {

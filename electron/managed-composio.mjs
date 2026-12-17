@@ -3,7 +3,7 @@ import { isBlockedUpstreamUrl, LOCAL_ONLY } from "./edition.mjs";
 const TOKEN = /^[0-9a-f]{64}$/;
 
 /** IntelliAI's connected-apps service (cloudflare/composio-broker): the packaged desktop app and a Cloud home use it. */
-export const DEFAULT_MANAGED_COMPOSIO_BROKER_URL = "https://intelliai-composio.milindsoni201.workers.dev";
+export const DEFAULT_MANAGED_COMPOSIO_BROKER_URL = "https://openmausbot-composio.milindsoni201.workers.dev";
 
 /** OMB_COMPOSIO_BROKER=off: nothing reaches the managed service, whatever else is set. */
 export function managedComposioBrokerOff(environment = process.env) {

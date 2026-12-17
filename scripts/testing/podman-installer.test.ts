@@ -113,7 +113,7 @@ describe.skipIf(!posix)("deploy/podman/install.sh", () => {
     const unit = box.unit()!;
     expect(unit).toContain(`Image=${DIGEST}\n`);
     // systemd turns $$ into $, so the container's shell reads OMB_PORT from server.env at each check.
-    expect(unit).toContain("HealthCmd=curl -sf --max-time 4 http://127.0.0.1:$${OMB_PORT:-8799}/api/health | grep -q intelliai\n");
+    expect(unit).toContain("HealthCmd=curl -sf --max-time 4 http://127.0.0.1:$${OMB_PORT:-8799}/api/health | grep -q openmausbot\n");
     expect(unit).not.toContain("8811");
     expect(box.read(join(box.dir, "server.env"))).toContain("OMB_PORT=8811\n");
     expect(unit).toContain(`EnvironmentFile=${box.dir}/server.env\n`);

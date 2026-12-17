@@ -75,7 +75,7 @@ jobs:
             find "$res/ui/assets" -maxdepth 1 -regextype egrep -iregex '.*/(en|fr|ar|aeb|aeb-latn)[-.].*' -printf '%f\n' | head -20
             grep -l '"aeb-Latn"\|aeb-latn' "$res"/ui/assets/*.js | head -3
             echo; echo "## upstream names in user-visible metadata (deb control, .desktop, file names)"
-            { dpkg-deb -f "$deb"; cat "$work"/deb/usr/share/applications/*.desktop; ls release; dpkg-deb -c "$deb" | awk '{print $6}'; } | grep -inE "intelliai|mausbot|milind" | sort -u | head -40 || echo "(none)"
+            { dpkg-deb -f "$deb"; cat "$work"/deb/usr/share/applications/*.desktop; ls release; dpkg-deb -c "$deb" | awk '{print $6}'; } | grep -inE "openmausbot|mausbot|milind" | sort -u | head -40 || echo "(none)"
             echo; echo "## AppImage .desktop"
             (cd "$work" && "$GITHUB_WORKSPACE/$img" --appimage-extract '*.desktop' >/dev/null 2>&1; cat squashfs-root/*.desktop 2>/dev/null || echo "(could not extract)")
           } > "$out" 2>&1

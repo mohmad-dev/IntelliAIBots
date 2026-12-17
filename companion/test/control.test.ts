@@ -13,7 +13,7 @@ let revokedDeviceIds: string[] = [];
 const routeBodies: unknown[] = [];
 const CONTROL_TOKEN = "c".repeat(43);
 let controlToken: string | null = CONTROL_TOKEN;
-const withToken = { "x-intelliai-control-token": CONTROL_TOKEN };
+const withToken = { "x-openmausbot-control-token": CONTROL_TOKEN };
 
 const ask = async (
   method: string,
@@ -73,15 +73,15 @@ describe("the per-launch control token", () => {
       expect(tokenless.status, `${method} ${path}`).toBe(403);
       expect(JSON.stringify(tokenless.body)).not.toMatch(/omb_pair_|"code"/);
     }
-    expect((await ask("POST", "/pairing", {}, undefined, { "x-intelliai-control-token": "d".repeat(43) })).status).toBe(403);
-    expect((await ask("POST", "/pairing", {}, undefined, { "x-intelliai-control-token": CONTROL_TOKEN.slice(1) })).status).toBe(403);
+    expect((await ask("POST", "/pairing", {}, undefined, { "x-openmausbot-control-token": "d".repeat(43) })).status).toBe(403);
+    expect((await ask("POST", "/pairing", {}, undefined, { "x-openmausbot-control-token": CONTROL_TOKEN.slice(1) })).status).toBe(403);
     expect(devices.pairing()).toBeNull();
   });
 
   it("serves the page itself, which holds no state, without one", async () => {
     const page = await ask("GET", "/", {}, undefined, {});
     expect(page.status).toBe(200);
-    expect(page.body).toContain("x-intelliai-control-token");
+    expect(page.body).toContain("x-openmausbot-control-token");
     expect(page.body).not.toContain(CONTROL_TOKEN);
   });
 

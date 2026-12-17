@@ -110,12 +110,12 @@ await import(${JSON.stringify(pathToFileURL(join(SERVER_DIR, "testing", "fake-cl
   const desktopBase = `http://127.0.0.1:${desktopPort}`;
   const startDesktop = async () => {
     const child = await start("desktop", { OMB_DESKTOP_PARENT: "1", OMB_ENVIRONMENT_LABEL: "Work laptop" }, desktopPort, ["--import", parentPort], true);
-    child.send({ type: "intelliai:desktop-mutation-token", token: capability });
+    child.send({ type: "openmausbot:desktop-mutation-token", token: capability });
     return child;
   };
   let desktop = await startDesktop();
   const local: Side = async (method, path, body) => {
-    const response = await fetch(`${desktopBase}${path}`, { method, headers: { "x-intelliai-desktop-owner": capability, ...(body === undefined ? {} : { "content-type": "application/json" }) },
+    const response = await fetch(`${desktopBase}${path}`, { method, headers: { "x-openmausbot-desktop-owner": capability, ...(body === undefined ? {} : { "content-type": "application/json" }) },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
     return { status: response.status, body: parse(await response.text()) };
   };
@@ -161,7 +161,7 @@ await import(${JSON.stringify(pathToFileURL(join(SERVER_DIR, "testing", "fake-cl
   const asks = createLoginHandoffClient();
   const port = { postMessage: (message: unknown) => { desktop.send(message as object); } };
   const wire = () => installOwnHome({
-    localRequest: (route, init = {}) => fetch(`${desktopBase}${route}`, { ...init, headers: { ...init.headers as Record<string, string>, "x-intelliai-desktop-owner": capability } }),
+    localRequest: (route, init = {}) => fetch(`${desktopBase}${route}`, { ...init, headers: { ...init.headers as Record<string, string>, "x-openmausbot-desktop-owner": capability } }),
     fetch: windowFetch,
     environments: () => servers.map((server) => server.place),
     handoff: (what) => asks.request(port, what as never),

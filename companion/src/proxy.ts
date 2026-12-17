@@ -296,13 +296,13 @@ const endpointSnapshot = (options: ProxyOptions): CompanionEndpointSnapshot => {
 export function companionIdentityHeaders(authenticatedDeviceId?: string, mutationToken?: string): Record<string, string> {
   const out: Record<string, string> = {
     // Carries no authority; it only narrows behavior at the harness.
-    "x-intelliai-companion": "1",
+    "x-openmausbot-companion": "1",
   };
   // Never a caller-supplied header: this id comes only from the registry entry
   // that authenticated the bearer.
   if (authenticatedDeviceId && /^[\w-]{1,128}$/.test(authenticatedDeviceId)) {
-    out["x-intelliai-companion-device"] = authenticatedDeviceId;
-    if (mutationToken) out["x-intelliai-companion-auth"] = mutationToken;
+    out["x-openmausbot-companion-device"] = authenticatedDeviceId;
+    if (mutationToken) out["x-openmausbot-companion-auth"] = mutationToken;
   }
   return out;
 }
@@ -348,10 +348,10 @@ function harnessControlCheck(options: ProxyOptions) {
       accept: "application/json",
       "content-type": "application/json",
       "content-length": String(Buffer.byteLength(body)),
-      "x-intelliai-companion": "1",
-      "x-intelliai-companion-device": deviceId,
+      "x-openmausbot-companion": "1",
+      "x-openmausbot-companion-device": deviceId,
     };
-    if (mutationToken) headers["x-intelliai-companion-auth"] = mutationToken;
+    if (mutationToken) headers["x-openmausbot-companion-auth"] = mutationToken;
     const request = httpRequest({
       hostname: "127.0.0.1",
       port: options.harnessPort,

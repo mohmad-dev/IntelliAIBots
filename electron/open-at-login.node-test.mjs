@@ -113,7 +113,7 @@ test("Linux: the person's autostart entry has no hidden flag and no lending mark
   const login = createOpenAtLogin({ app: fakeApp(), file: path.join(dir, "linux.json"), platform: "linux", home: dir, env: { XDG_CONFIG_HOME: config, APPIMAGE: "/home/me/IntelliAI.AppImage" } });
   login.choose(true);
   assert.equal(await readFile(entry, "utf8"), autostartEntry("/home/me/IntelliAI.AppImage", { lending: false }));
-  assert.doesNotMatch(await readFile(entry, "utf8"), /--omb-hidden|X-IntelliAI-Lending/);
+  assert.doesNotMatch(await readFile(entry, "utf8"), /--omb-hidden|X-OpenMausBot-Lending/);
   assert.equal(login.chosen(), true);
   login.follow(false);
   assert.equal(existsSync(entry), true, "lending stopping leaves it");

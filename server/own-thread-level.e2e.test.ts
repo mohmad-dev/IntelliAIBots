@@ -18,7 +18,7 @@ async function api(method: string, path: string, body?: unknown, token?: string)
 }
 async function mint(botId: string, threadId: string) {
   const response = await fetch(fixture.info.url + "/api/testing/internal-capability", {
-    method: "POST", headers: { "content-type": "application/json", "x-intelliai-test-capability": key },
+    method: "POST", headers: { "content-type": "application/json", "x-openmausbot-test-capability": key },
     body: JSON.stringify({ botId, threadId, kind: "agents" }),
   });
   expect(response.status).toBe(201);

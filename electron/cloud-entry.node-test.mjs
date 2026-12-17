@@ -27,7 +27,7 @@ test("the Cloud protocol is a fixed action without URL routing or credentials", 
   for (const value of [null, undefined, {}, ["intelliai://cloud"], "", "intelliai://cloud/", "intelliai://cloud?", "intelliai://cloud#",
     "intelliai://cloud?code=ABCDE-FGHJK", "intelliai://cloud#code=ABCD-EFGH-JKLM", "intelliai://cloud?url=https://home.example",
     "intelliai://cloud/pair", "intelliai://user@cloud", "intelliai://cloud:443", "intelliai://cloud.evil", "intelliai://CLOUD",
-    "INTELLIAI://cloud", "intelliai:cloud", "intelliai:///cloud", "https://cloud", " intelliai://cloud", "intelliai://cloud ",
+    "INTELLIAI://cloud", "openmausbot:cloud", "intelliai:///cloud", "https://cloud", " intelliai://cloud", "intelliai://cloud ",
     "intelliai://%63loud", "intelliai://organization", "intelliai://install?url=https://github.com/x/y"]) {
     assert.equal(isCloudDeepLink(value), false, String(value));
   }

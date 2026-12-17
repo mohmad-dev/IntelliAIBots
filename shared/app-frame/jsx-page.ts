@@ -26,7 +26,7 @@ export const JSX_PAGE_IMPORTS: Readonly<Record<string, string>> = {
   "lucide-react": `${NPM}/lucide-react@${JSX_PAGE_LIBRARIES["lucide-react"]}/+esm`,
   echarts: `${NPM}/echarts@${JSX_PAGE_LIBRARIES.echarts}/dist/echarts.esm.min.js`,
 };
-export const JSX_PAGE_MODULES: readonly string[] = [...Object.keys(JSX_PAGE_IMPORTS), "intelliai"];
+export const JSX_PAGE_MODULES: readonly string[] = [...Object.keys(JSX_PAGE_IMPORTS), "intelliai", "mausbot"];
 
 const CODEC = `${NPM}/@jridgewell/sourcemap-codec`;
 /** Fixes for jsDelivr's on-demand ESM builds, by address. react-dom/client and lucide-react import React by its peer
@@ -190,7 +190,7 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
       }
       var needed = ["react", "react-dom/client"];
       names.forEach(function (name) {
-        var real = name === "intelliai" ? "echarts" : name;
+        var real = name === "intelliai" || name === "mausbot" ? "echarts" : name;
         if (needed.indexOf(real) === -1) needed.push(real);
       });
       var loaded = {};
@@ -201,7 +201,7 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
       var React = ready.loaded.react;
       var modules = {};
       Object.keys(ready.loaded).forEach(function (name) { modules[name] = wrap(ready.loaded[name]); });
-      modules.intelliai = shellModule(React, ready.loaded.echarts);
+      modules.intelliai = modules.mausbot = shellModule(React, ready.loaded.echarts);
       var require = function (name) {
         if (!Object.prototype.hasOwnProperty.call(modules, name)) throw fail("import", "It imports " + name + ", which isn't loaded.");
         return modules[name];

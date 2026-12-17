@@ -72,7 +72,7 @@ globalThis.fetch = async (input, init) => {
   const api = async (method: string, path: string, body?: unknown) => {
     const response = await fetch(`http://127.0.0.1:${port}${path}`, {
       method,
-      headers: { "x-intelliai-desktop-owner": OWNER, ...(body === undefined ? {} : { "content-type": "application/json" }) },
+      headers: { "x-openmausbot-desktop-owner": OWNER, ...(body === undefined ? {} : { "content-type": "application/json" }) },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
     const reply = await response.json() as any;
