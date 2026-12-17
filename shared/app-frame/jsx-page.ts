@@ -26,7 +26,8 @@ export const JSX_PAGE_IMPORTS: Readonly<Record<string, string>> = {
   "lucide-react": `${NPM}/lucide-react@${JSX_PAGE_LIBRARIES["lucide-react"]}/+esm`,
   echarts: `${NPM}/echarts@${JSX_PAGE_LIBRARIES.echarts}/dist/echarts.esm.min.js`,
 };
-export const JSX_PAGE_MODULES: readonly string[] = [...Object.keys(JSX_PAGE_IMPORTS), "intelliai", "mausbot"];
+export const JSX_PAGE_MODULES: readonly string[] = [...Object.keys(JSX_PAGE_IMPORTS), "intelliai"];
+const SHELL_MODULE_NAMES: readonly string[] = ["intelliai", "mausbot"];
 
 const CODEC = `${NPM}/@jridgewell/sourcemap-codec`;
 /** Fixes for jsDelivr's on-demand ESM builds, by address. react-dom/client and lucide-react import React by its peer
@@ -60,6 +61,7 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
   "use strict";
   var doc = env.doc, win = env.win;
   var MODULES = ${scriptJson(JSX_PAGE_MODULES)};
+  var SHELL_NAMES = ${scriptJson(SHELL_MODULE_NAMES)};
   var OPTIONS = ${scriptJson(JSX_TRANSFORM_OPTIONS)};
   var html = doc.documentElement;
   var mount = doc.getElementById("mausbot-root");
@@ -184,13 +186,13 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
   var run = function () {
     return compile().then(function (code) {
       var names = wanted(code);
-      var refused = names.filter(function (name) { return MODULES.indexOf(name) === -1; });
+      var refused = names.filter(function (name) { return MODULES.indexOf(name) === -1 && SHELL_NAMES.indexOf(name) === -1; });
       if (refused.length) {
         throw fail("import", "It imports " + refused.join(", ") + ". A page can import only " + MODULES.join(", ") + ".");
       }
       var needed = ["react", "react-dom/client"];
       names.forEach(function (name) {
-        var real = name === "intelliai" || name === "mausbot" ? "echarts" : name;
+        var real = SHELL_NAMES.indexOf(name) === -1 ? name : "echarts";
         if (needed.indexOf(real) === -1) needed.push(real);
       });
       var loaded = {};
@@ -201,7 +203,8 @@ export const JSX_RUNTIME_SOURCE = `(function (env) {
       var React = ready.loaded.react;
       var modules = {};
       Object.keys(ready.loaded).forEach(function (name) { modules[name] = wrap(ready.loaded[name]); });
-      modules.intelliai = modules.mausbot = shellModule(React, ready.loaded.echarts);
+      var shell = shellModule(React, ready.loaded.echarts);
+      SHELL_NAMES.forEach(function (name) { modules[name] = shell; });
       var require = function (name) {
         if (!Object.prototype.hasOwnProperty.call(modules, name)) throw fail("import", "It imports " + name + ", which isn't loaded.");
         return modules[name];

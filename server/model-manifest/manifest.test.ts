@@ -313,7 +313,7 @@ describe("IntelliAI's own source only", () => {
     expect(asked[0]).toBe("https://github.com/waelboussaa/IntelliAI/releases/latest/download/model-manifest.json");
     for (const url of asked) {
       expect(MANIFEST_HOSTS).toContain(new URL(url).hostname);
-      expect(url).not.toMatch(/milind-soni|openmausbot|intelliai|raw\.githubusercontent\.com/i);
+      expect(url).not.toMatch(/milind-soni|openmausbot|mausbot|raw\.githubusercontent\.com/i);
     }
     const cached = JSON.parse(readFileSync(modelManifestCachePath(subject.dir), "utf8"));
     expect(cached.source).toBe(MODEL_MANIFEST_URL);
