@@ -1,9 +1,19 @@
 # Releasing
 
-IntelliAI v1 ships a Windows x64 NSIS installer from this repository's GitHub Releases.
-electron-builder publishes the update feed for `waelboussaa/IntelliAI` (`electron-builder.yml`), so
-installed apps update from the same releases. Auto-update works only once the repository is public,
-or the updater is given a token.
+Each IntelliAI release ships three ways, under one version number:
+
+- a Windows x64 NSIS installer on this repository's GitHub Releases. electron-builder publishes the
+  update feed for `waelboussaa/IntelliAI` (`electron-builder.yml`), so installed apps update from
+  the same releases;
+- Linux x64 packages (`.deb` and AppImage, beta) attached to the same GitHub release;
+- a Microsoft Store package, submitted by hand in Partner Center.
+
+## Pick the version
+
+One version number names the GitHub release and the Store package. Partner Center refuses a package
+version it has seen before, even one that was never published, so a number used by any Store upload
+is spent. When **patch** would land on a spent number, pick **custom** and skip past it. The Store
+package's version is `X.Y.Z.0`: the fourth part must be 0.
 
 ## Steps
 
@@ -17,8 +27,15 @@ or the updater is given a token.
    (`windows-defender-check.yml`) on that commit.
 3. Run **Release** (`release.yml`) from the Actions tab on `main`. Leave **publish** unticked to get
    a draft.
-4. Review the draft on GitHub: notes, assets and the checksum list. Then publish it there, or run
-   Release again with **publish** ticked. A run never touches a version that is already published.
+4. Run **Package Linux (beta)** (`package-linux.yml`) on the same commit and download its
+   `linux-packages` artifact. Attach `IntelliAI-X.Y.Z-amd64.deb`, `IntelliAI-X.Y.Z-x86_64.AppImage`
+   and `latest-linux.yml` to the draft, and add their SHA-256 lines to `SHA256SUMS.txt` and to the
+   list between the `<!-- sha256sums -->` markers in the notes. Release does not build Linux.
+5. Review the draft on GitHub: notes, assets and the checksum list, then publish it there. Do not
+   run Release again with **publish** ticked once the Linux files are attached: a run rewrites
+   `SHA256SUMS.txt` and the checksum list from its own assets, which leaves Linux out. A run never
+   touches a version that is already published.
+6. Build and submit the Store package from the same commit ([Microsoft Store](#microsoft-store)).
 
 ## What a release run does
 
@@ -50,12 +67,15 @@ or the updater is given a token.
 
 ## Code signing
 
-Signing is **off by default**. With the repository variable `WIN_SIGNING` unset, the installer is
-unsigned exactly as before and no secret is needed. Windows SmartScreen then shows "Windows protected
-your PC / unknown publisher" on first run, and users choose **More info → Run anyway**. On a PC with
-**Smart App Control** on (Windows 11, set on some new installs), an unsigned app is blocked with no
-"Run anyway"; those users wait for a signed release. Never ask users to turn Smart App Control off
-(it cannot be turned back on without reinstalling Windows); the README says the same.
+IntelliAI does not buy a code-signing certificate. The Microsoft Store is the signed Windows
+channel: Microsoft signs the package it accepts. The GitHub installer stays unsigned, with the
+repository variable `WIN_SIGNING` unset and no secret needed.
+
+Windows SmartScreen shows "Windows protected your PC / unknown publisher" on the installer's first
+run, and users choose **More info → Run anyway**. On a PC with **Smart App Control** on (Windows 11,
+set on some new installs), an unsigned app is blocked with no "Run anyway"; those users install from
+the Microsoft Store. Never ask users to turn Smart App Control off (it cannot be turned back on
+without reinstalling Windows); the README says the same.
 
 Users can check a download against the release's `SHA256SUMS.txt` in PowerShell, signed or not:
 
@@ -65,13 +85,17 @@ Get-FileHash .\IntelliAI-setup.exe -Algorithm SHA256
 
 ### How to switch signing on
 
+The workflows can sign, should that change. Read
+[Updates for installed apps](#updates-for-installed-apps-read-before-switching-on) first: once on,
+signing can never be switched off without stranding every signed install.
+
 Settings → Secrets and variables → Actions. Add the secrets and variables of **one** path, then set
 the variable `WIN_SIGNING`. A path with anything missing stops the build; it never falls back to
 unsigned by accident. `release.yml` and `package-win.yml` both sign; the Defender check does not.
 
 | Path | `WIN_SIGNING` | Secrets | Variables |
 |---|---|---|---|
-| **SSL.com eSigner** (planned: IV certificate, cloud key) | `esigner` | `ES_USERNAME`, `ES_PASSWORD`, `ES_CREDENTIAL_ID`, `ES_TOTP_SECRET` | `WIN_PUBLISHER_NAME` |
+| SSL.com eSigner (cloud key) | `esigner` | `ES_USERNAME`, `ES_PASSWORD`, `ES_CREDENTIAL_ID`, `ES_TOTP_SECRET` | `WIN_PUBLISHER_NAME` |
 | Azure Trusted Signing (optional) | `azure` | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` | `AZURE_TRUSTED_SIGNING_ENDPOINT`, `AZURE_TRUSTED_SIGNING_ACCOUNT`, `AZURE_TRUSTED_SIGNING_PROFILE`, `WIN_PUBLISHER_NAME` |
 | Any other signer (another CA's cloud HSM or KMS tool) | `hook` | `WIN_SIGN_CREDENTIALS` (optional, read by your command) | `WIN_SIGN_COMMAND` (must contain `{file}` and timestamp), `WIN_PUBLISHER_NAME` |
 
@@ -130,6 +154,21 @@ The Store is the free way past Smart App Control: Microsoft signs the package it
 install is never blocked, and nothing needs a certificate of ours. The GitHub installer above stays
 as it is; the Store package is a second, separate download.
 
+### Each release
+
+1. Wait until the previous submission is published. Partner Center holds one submission in progress
+   at a time.
+2. On Windows, on the release commit, with the three `STORE_*` variables below set, run
+   `pnpm package:store`. Check that `release/IntelliAI-X.Y.Z-store.appx` names version `X.Y.Z.0`.
+3. In Partner Center, open the product, start an update, and replace the package. The `.appx` is
+   about 400 MB; if a browser upload stalls, retry in another browser rather than waiting.
+4. Fill in **What's new in this version** for every listing language (English, French, Arabic),
+   then submit for certification.
+5. Certification takes from a few hours to three business days. Publishing is manual: once it passes,
+   click **Publish now**.
+
+### First-time setup
+
 1. Open a free individual developer account at <https://storedeveloper.microsoft.com>.
 2. In Partner Center, **reserve the name** IntelliAI (Apps and games → New product → MSIX or PWA app).
 3. Open the product's **Product identity** page and copy three values:
@@ -154,8 +193,8 @@ The listing's privacy policy is `site/public/privacy/index.html`, live at
 A Store install never updates itself from GitHub (`process.windowsStore` turns the updater off);
 each new version is a new Store submission with a higher version number.
 
-Not tested yet: a certified Store submission. Open at login likely does not work in the Store
-build, because Windows keeps a packaged app's registry writes to itself.
+Not tested yet: open at login likely does not work in the Store build, because Windows keeps a
+packaged app's registry writes to itself.
 
 ## Secrets
 
