@@ -16,7 +16,7 @@ The desktop app validates the key before saving it. The key is encrypted using E
 
 ## IntelliAI Cloud
 
-A IntelliAI Cloud plan includes connected apps: there is no key to add. At every start a Cloud home's server makes sure it has its own installation on IntelliAI's managed connection service, the same one the packaged desktop app registers with (`server/cloud-connected-apps.ts`, sharing `electron/managed-composio.mjs` with the app):
+An IntelliAI Cloud plan includes connected apps: there is no key to add. At every start a Cloud home's server makes sure it has its own installation on IntelliAI's managed connection service, the same one the packaged desktop app registers with (`server/cloud-connected-apps.ts`, sharing `electron/managed-composio.mjs` with the app):
 
 - The first start registers the installation (`POST /v1/installations`) and keeps its token in `connected-apps-installation.json` in the data folder (`/data/.intelliai`), owner-only (0600). The token is never written to `config.json`, sent to a client or logged.
 - Every later start serves that token at once and checks it with `GET /v1/me`. Only a refusal (401) registers a new installation; an outage or a rate limit keeps the token, so the Cloud's connected accounts are never stranded.
@@ -117,7 +117,7 @@ To grant the permission:
 
 IntelliAI uses your project's own auth config for an app automatically, in place of the Composio-managed one. If there are several enabled ones for the same app, it uses the most recently created, and it skips disabled ones. Google may require your OAuth app to list the added permissions on its consent screen, and to be verified before people outside your organization can grant them.
 
-On a IntelliAI Cloud plan, connected apps run through IntelliAI's managed connection service rather than your own Composio project, so you cannot add permissions yourself; ask IntelliAI support instead.
+On an IntelliAI Cloud plan, connected apps run through IntelliAI's managed connection service rather than your own Composio project, so you cannot add permissions yourself; ask IntelliAI support instead.
 
 ## Files a tool takes
 

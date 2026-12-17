@@ -40,7 +40,7 @@ afterEach(() => {
   for (const root of roots.splice(0)) root.unmount();
   document.body.innerHTML = "";
   document.documentElement.removeAttribute("data-theme");
-  delete (window as { mausbot?: unknown }).mausbot;
+  delete (window as { intelliai?: unknown }).intelliai;
   fakeEcharts.made = [];
 });
 
@@ -85,7 +85,7 @@ describe("a jsx page in the shell", () => {
 
   it("shows a syntax error as a readable overlay with the line, and tells the bot through the page's context", async () => {
     const setContext = vi.fn(async () => {});
-    (window as { mausbot?: unknown }).mausbot = { send: vi.fn(), open: vi.fn(), setContext };
+    (window as { intelliai?: unknown }).intelliai = { send: vi.fn(), open: vi.fn(), setContext };
     const { problems, overlay } = await start("export default function Page() {\n  const total = ;\n  return <p>{total}</p>;\n}");
     expect(problems).toHaveLength(1);
     expect(problems[0]).toMatchObject({ kind: "syntax", message: "Unexpected token", line: 2 });
@@ -120,9 +120,9 @@ describe("a jsx page in the shell", () => {
     expect(overlay?.getAttribute("data-page-problem")).toBe("offline");
   });
 
-  it("gives the page mausbot's Chart and useTheme, drawing ECharts in the chat's theme", async () => {
+  it("gives the page intelliai's Chart and useTheme, drawing ECharts in the chat's theme", async () => {
     document.documentElement.setAttribute("data-theme", "dark");
-    const source = `import { Chart, useTheme } from "mausbot";
+    const source = `import { Chart, useTheme } from "intelliai";
 export default function Page() { const theme = useTheme(); return <div><p id="theme">{theme}</p><Chart label="Sales" option={{ series: [{ type: "bar", data: [1, 2] }] }} /></div>; }`;
     const { problems, loads, rendered } = await start(source);
     expect(problems).toEqual([]);
@@ -130,6 +130,14 @@ export default function Page() { const theme = useTheme(); return <div><p id="th
     expect(rendered.querySelector("#theme")?.textContent).toBe("dark");
     expect(rendered.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Sales");
     expect(fakeEcharts.made[0]).toMatchObject({ theme: "dark", options: [{ backgroundColor: "transparent", series: [{ type: "bar", data: [1, 2] }] }] });
+  });
+
+  it("still gives pages published before the rename the same module under its old name, mausbot", async () => {
+    const source = `import { Chart } from "mausbot";
+export default function Page() { return <Chart label="Old" option={{ series: [] }} />; }`;
+    const { problems, rendered } = await start(source);
+    expect(problems).toEqual([]);
+    expect(rendered.querySelector("[role=img]")?.getAttribute("aria-label")).toBe("Old");
   });
 
   it("runs a published page's transpiled code without loading the compiler", async () => {
@@ -150,7 +158,7 @@ describe("the shell's HTML", () => {
       expect(url, url).toMatch(/\/npm\/(@[\w-]+\/)?[\w.-]+@\d+\.\d+\.\d+\//);
     }
     expect(JSX_PAGE_LIBRARIES.sucrase).toBe(packageJson.dependencies.sucrase);
-    expect(JSX_PAGE_MODULES).toEqual(["react", "react/jsx-runtime", "react-dom", "react-dom/client", "lucide-react", "echarts", "mausbot"]);
+    expect(JSX_PAGE_MODULES).toEqual(["react", "react/jsx-runtime", "react-dom", "react-dom/client", "lucide-react", "echarts", "intelliai"]);
   });
 
   it("carries the file as JSON no script element can be closed by, with the import map and Tailwind ahead of it", () => {
@@ -171,7 +179,7 @@ describe("the shell's HTML", () => {
     const compiled = "\"use strict\";exports.default = function () { return \"</script>\"; };";
     const html = jsxPublishedHtml({ title: "Pricing", compiled });
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
-    expect(html).toContain("window.__mausbotPage=function(require,module,exports){\"use strict\";exports.default = function () { return \"<\\/script>\"; };");
+    expect(html).toContain("window.__intelliaiPage=function(require,module,exports){\"use strict\";exports.default = function () { return \"<\\/script>\"; };");
     expect(html).toContain("--color-text-primary:light-dark(");
     expect(html).not.toContain("source:");
     expect(html.match(/<\/script>/g)).toHaveLength(4);

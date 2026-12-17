@@ -100,12 +100,12 @@ describe("message-linked files", () => {
     ))
       .toBe(false);
     expect(messageReferencesFile(
-      "[Open it](C:\\Users\\Maus\\report.md)",
-      "C:\\Users\\Maus\\report.md",
+      "[Open it](C:\\Users\\IntelliAI\\report.md)",
+      "C:\\Users\\IntelliAI\\report.md",
     )).toBe(true);
     expect(messageReferencesFile(
-      "[Open it](file:///C:/Users/Maus/release%20notes.md)",
-      "C:\\Users\\Maus\\release notes.md",
+      "[Open it](file:///C:/Users/IntelliAI/release%20notes.md)",
+      "C:\\Users\\IntelliAI\\release notes.md",
     )).toBe(true);
     expect(messageReferencesFile(
       "[Open it](file://server/share/phone%20report.md)",
@@ -123,19 +123,19 @@ describe("message-linked files", () => {
       .toBe(true);
 
     expect(messageReferencesFile(
-      "[Open it](C:/Users/Maus/drafts/../report.md)",
-      "C:\\Users\\Maus\\report.md",
+      "[Open it](C:/Users/IntelliAI/drafts/../report.md)",
+      "C:\\Users\\IntelliAI\\report.md",
     )).toBe(true);
-    expect(messageReferencesFile("[Open it](/C:/Users/Maus/report.md)", "C:/Users/Maus/report.md"))
+    expect(messageReferencesFile("[Open it](/C:/Users/IntelliAI/report.md)", "C:/Users/IntelliAI/report.md"))
       .toBe(false);
-    expect(messageReferencesFile("[Open it](C:/Users/Maus/report.md)", "c:/users/maus/report.md"))
+    expect(messageReferencesFile("[Open it](C:/Users/IntelliAI/report.md)", "c:/users/intelliai/report.md"))
       .toBe(false);
   });
 
   it("normalizes encoded Windows and UNC targets before authorization", () => {
     expect(messageReferencesFile(
-      "[Open it](C:/Users/Maus/release%20notes.md?download=1#latest)",
-      "C:\\Users\\Maus\\release notes.md",
+      "[Open it](C:/Users/IntelliAI/release%20notes.md?download=1#latest)",
+      "C:\\Users\\IntelliAI\\release notes.md",
     )).toBe(true);
     expect(messageReferencesFile(
       "[Web link](//server/share/team%20notes.md?download=1#latest)",
@@ -147,21 +147,21 @@ describe("message-linked files", () => {
     )).toBe(true);
 
     expect(messageReferencesFile(
-      "[Open it](C:/Users/Maus/release%2520notes.md?download=1)",
-      "C:\\Users\\Maus\\release notes.md",
+      "[Open it](C:/Users/IntelliAI/release%2520notes.md?download=1)",
+      "C:\\Users\\IntelliAI\\release notes.md",
     )).toBe(false);
   });
 
   it("keeps a Windows path's backslash before punctuation, as in \\.intelliai", () => {
-    const report = "C:\\Users\\Maus\\.intelliai\\workspaces\\bot\\_drafts\\report.md";
-    const chart = "C:\\Users\\Maus\\.intelliai\\workspaces\\bot\\chart.png";
-    const notes = "C:\\Users\\Maus\\.intelliai\\release notes.md";
+    const report = "C:\\Users\\IntelliAI\\.intelliai\\workspaces\\bot\\_drafts\\report.md";
+    const chart = "C:\\Users\\IntelliAI\\.intelliai\\workspaces\\bot\\chart.png";
+    const notes = "C:\\Users\\IntelliAI\\.intelliai\\release notes.md";
     const markdown = `[Report](${report})\n\n![Chart](${chart})\n\n[Notes][notes]\n\n[notes]: <${notes}>`;
 
     expect(messageReferencesFile(markdown, report)).toBe(true);
     expect(messageReferencesFile(markdown, notes)).toBe(true);
     expect(messageImageTargetAt(markdown, markdown.indexOf("![Chart]"))).toBe(chart);
-    expect(messageReferencesFile(markdown, "C:\\Users\\Maus.openmausbot\\workspaces\\bot_drafts\\report.md")).toBe(false);
+    expect(messageReferencesFile(markdown, "C:\\Users\\IntelliAI.intelliai\\workspaces\\bot_drafts\\report.md")).toBe(false);
   });
 
   it("resolves only definitions used by rendered reference links", () => {
@@ -290,10 +290,10 @@ describe("message-linked files", () => {
   it("normalizes an encoded Windows path before opening it", async () => {
     const path = process.platform === "win32"
       ? join(workspace, "release notes.md")
-      : join(workspace, "C:\\Users\\Maus\\release notes.md");
+      : join(workspace, "C:\\Users\\IntelliAI\\release notes.md");
     const href = process.platform === "win32"
       ? `${path.replace("release notes.md", "release%20notes.md")}?download=1#latest`
-      : "C:\\Users\\Maus\\release%20notes.md?download=1#latest";
+      : "C:\\Users\\IntelliAI\\release%20notes.md?download=1#latest";
     writeFileSync(path, "windows path bytes");
 
     const opened = await openMessageFile(href, [workspace]);

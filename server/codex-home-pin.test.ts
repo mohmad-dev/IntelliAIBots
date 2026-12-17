@@ -24,7 +24,7 @@ describe("pinCodexHome", () => {
 
   it("is in place before anything else in each server entry point", async () => {
     const { readFileSync } = await import("node:fs");
-    for (const entry of ["index.ts", "openmausbot.ts"]) {
+    for (const entry of ["index.ts", "intelliai.ts"]) {
       const source = readFileSync(join(import.meta.dirname, entry), "utf8");
       expect(source.indexOf('import "./codex-home-pin.ts";')).toBeGreaterThan(-1);
       expect(source.indexOf('import "./codex-home-pin.ts";')).toBeLessThan(source.indexOf('from "./cli.ts"') === -1 ? Infinity : source.indexOf('from "./cli.ts"'));

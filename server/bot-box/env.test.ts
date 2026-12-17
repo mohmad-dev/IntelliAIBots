@@ -102,14 +102,14 @@ describe("the box's environment allow-list", () => {
   });
 
   // The CLI's session token and server address (server/headless/client.ts, scripts/mcp-server.ts): an operator may put
-  // them in the server's environment, and nothing that runs in a box reads them. The engines' own OPENMAUSBOT_ keys
-  // (OPENMAUSBOT_CODEX_API_KEY, OPENMAUSBOT_CHATGPT_TOKEN) still pass, and a spawn's allowEnv never lifts these two.
-  it("keeps the CLI's session token and server address on the server, and the engines' OPENMAUSBOT_ keys in the box", () => {
+  // them in the server's environment, and nothing that runs in a box reads them. The engines' own INTELLIAI_ keys
+  // (INTELLIAI_CODEX_API_KEY, INTELLIAI_CHATGPT_TOKEN) still pass, and a spawn's allowEnv never lifts these two.
+  it("keeps the CLI's session token and server address on the server, and the engines' INTELLIAI_ keys in the box", () => {
     const kept = boxEnvironment(
-      { OPENMAUSBOT_TOKEN: "omb_sess_x", OPENMAUSBOT_URL: "http://127.0.0.1:8799", OPENMAUSBOT_CODEX_API_KEY: "k", OPENMAUSBOT_CHATGPT_TOKEN: "t" },
-      new Set(), new Set(["OPENMAUSBOT_TOKEN", "OPENMAUSBOT_URL"]),
+      { INTELLIAI_TOKEN: "omb_sess_x", INTELLIAI_URL: "http://127.0.0.1:8799", INTELLIAI_CODEX_API_KEY: "k", INTELLIAI_CHATGPT_TOKEN: "t" },
+      new Set(), new Set(["INTELLIAI_TOKEN", "INTELLIAI_URL"]),
     );
-    expect(Object.keys(kept).sort()).toEqual(["OPENMAUSBOT_CHATGPT_TOKEN", "OPENMAUSBOT_CODEX_API_KEY"]);
+    expect(Object.keys(kept).sort()).toEqual(["INTELLIAI_CHATGPT_TOKEN", "INTELLIAI_CODEX_API_KEY"]);
   });
 
   it("keeps what Antigravity's runtime is started with: its harness, its file storage switch and the browser hook", () => {

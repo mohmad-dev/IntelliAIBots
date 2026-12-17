@@ -114,7 +114,7 @@ posixOnly("mid-turn steering e2e", () => {
           acp: { driver: "grokAgent", environment: { FAKE_ACP_MODE: "hang" }, config: { cli: FAKE_ACP, fullAuto: true } },
           hermes: {
             driver: "hermesAgent",
-            environment: { FAKE_ACP_MODE: "hermes-steer", FAKE_ACP_GATE_FILE: hermesGate, OPENMAUSBOT_PROBE_LOCAL_INJECT: "0" },
+            environment: { FAKE_ACP_MODE: "hermes-steer", FAKE_ACP_GATE_FILE: hermesGate, INTELLIAI_PROBE_LOCAL_INJECT: "0" },
             config: { cli: FAKE_ACP, fullAuto: true },
           },
           // codex parks its turn on an unanswered question; turn/steer folds new input into that live turn without ending it.

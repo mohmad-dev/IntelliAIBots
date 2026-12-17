@@ -11,7 +11,7 @@ import { detectBox } from "./detect.ts";
 
 const ENV = { PATH: process.env.PATH ?? "/usr/local/bin:/usr/bin:/bin", OMB_BOT_BOX: "1" };
 const detection = detectBox({ env: ENV });
-const CANARY = "OPENMAUSBOT-COMMAND-LINE-CANARY";
+const CANARY = "INTELLIAI-COMMAND-LINE-CANARY";
 
 describe.skipIf(detection.box !== "bwrap")(`paths on a boxed command line (${detection.box === "bwrap" ? "bubblewrap works here" : `skipped: ${detection.reason}`})`, () => {
   const root = mkdtempSync(join(tmpdir(), "omb-argv-real-"));

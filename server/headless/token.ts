@@ -19,7 +19,7 @@ async function tokens(ctx: VerbContext): Promise<Rec[]> {
 
 async function create(ctx: VerbContext): Promise<VerbOutcome> {
   const name = ctx.positionals[0]?.trim();
-  if (!name) throw usageError("name the token", "openmausbot token create NAME --out FILE [--scope client|admin] [--expires 90d]");
+  if (!name) throw usageError("name the token", "intelliai token create NAME --out FILE [--scope client|admin] [--expires 90d]");
   const out = flag(ctx.flags, "out")?.trim();
   if (!out) throw usageError("--out FILE is required: where to keep the token");
   if (existsSync(out) && ctx.flags.force !== true) throw usageError(`${out} already exists`, "pass --force to replace it");
@@ -43,8 +43,8 @@ async function create(ctx: VerbContext): Promise<VerbOutcome> {
     exitCode: EXIT.done,
     human: [
       `Token "${session.label}" (${scope === "admin" ? "full access" : "chat and approvals only"}) until ${day(session.expiresAt)}, id ${session.id}.`,
-      `Saved to ${out}. Use it with: openmausbot ${scope === "admin" ? "doctor" : "bots"} --url ${client.baseUrl} --token-file ${out}`,
-      `Revoke it with: openmausbot token revoke ${session.id}`,
+      `Saved to ${out}. Use it with: intelliai ${scope === "admin" ? "doctor" : "bots"} --url ${client.baseUrl} --token-file ${out}`,
+      `Revoke it with: intelliai token revoke ${session.id}`,
     ],
   };
 }
@@ -56,13 +56,13 @@ async function list(ctx: VerbContext): Promise<VerbOutcome> {
     result: { tokens: found }, exitCode: EXIT.done,
     human: found.length
       ? found.map((token) => `${token.name} · ${token.scope} · until ${day(token.expiresAt)} · last used ${day(token.lastSeenAt)} · id ${token.id}`)
-      : ["No access tokens. Make one with: openmausbot token create NAME --out FILE"],
+      : ["No access tokens. Make one with: intelliai token create NAME --out FILE"],
   };
 }
 
 async function revoke(ctx: VerbContext): Promise<VerbOutcome> {
   const id = ctx.positionals[0]?.trim();
-  if (!id) throw usageError("give the token's id", "openmausbot token list shows them");
+  if (!id) throw usageError("give the token's id", "intelliai token list shows them");
   const token = (await tokens(ctx)).find((session) => session.id === id);
   if (!token) throw new HeadlessError(`no access token with id ${id}`, EXIT.failed, "intelliai token list shows them; a device's session is revoked with intelliai sessions revoke ID");
   await (await ctx.client()).json(`/api/auth/sessions/${encodeURIComponent(id)}`, { method: "DELETE" });

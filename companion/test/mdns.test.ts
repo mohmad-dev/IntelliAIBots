@@ -27,15 +27,15 @@ import {
 
 const service: ServiceInfo = {
   name: "Milind's computer",
-  type: "_openmausbot._tcp",
+  type: "_intelliai._tcp",
   port: 8800,
-  host: "openmausbot-1a2b3c4d.local",
+  host: "intelliai-1a2b3c4d.local",
   addresses: ["192.168.1.42"],
   txt: ["v=1", "name=Milind's computer"],
 };
 
-const INSTANCE = "Milind's computer._openmausbot._tcp.local";
-const SERVICE_NAME = "_openmausbot._tcp.local";
+const INSTANCE = "Milind's computer._intelliai._tcp.local";
+const SERVICE_NAME = "_intelliai._tcp.local";
 
 function query(name: string, type: number, opts: { id?: number; unicast?: boolean } = {}): Buffer {
   const header = Buffer.alloc(12);
@@ -245,7 +245,7 @@ describe("naming", () => {
 
   it("claims a host name the system responder will not fight us for", () => {
     const name = defaultHostName("Milinds-MacBook-Pro");
-    expect(name).toMatch(/^openmausbot-[0-9a-f]{8}\.local$/);
+    expect(name).toMatch(/^intelliai-[0-9a-f]{8}\.local$/);
     expect(defaultHostName("Milinds-MacBook-Pro")).toBe(name);
     expect(defaultHostName("another-machine")).not.toBe(name);
     expect(name).not.toContain("Milinds-MacBook-Pro");
@@ -781,5 +781,23 @@ describe("stop while an advertisement is still binding", () => {
     await drained();
     expect(second.packets).toHaveLength(0);
     expect(responder.advertising).toBe(false);
+  });
+});
+
+describe("a service with an older type too", () => {
+  const both: ServiceInfo = { ...service, alsoTypes: ["_openmausbot._tcp"] };
+  const LEGACY_SERVICE_NAME = "_openmausbot._tcp.local";
+
+  it("answers a browse for the older type, as phones from before the rename send it", () => {
+    const { answers, additionals } = answersFor(decodeMessage(query(LEGACY_SERVICE_NAME, TYPE.PTR))!, both);
+    expect(answers).toEqual([expect.objectContaining({ type: TYPE.PTR, data: "Milind's computer._openmausbot._tcp.local" })]);
+    expect(additionals).toContainEqual(expect.objectContaining({ type: TYPE.SRV, data: { port: 8800, target: service.host } }));
+  });
+
+  it("still answers the current type, and announces both with one set of addresses", () => {
+    expect(answersFor(decodeMessage(query(SERVICE_NAME, TYPE.PTR))!, both).answers[0]).toMatchObject({ data: INSTANCE });
+    const records = announcement(both);
+    expect(records.filter((record) => record.type === TYPE.PTR).map((record) => record.name).sort()).toEqual([LEGACY_SERVICE_NAME, SERVICE_NAME].sort());
+    expect(records.filter((record) => record.type === TYPE.A)).toHaveLength(1);
   });
 });

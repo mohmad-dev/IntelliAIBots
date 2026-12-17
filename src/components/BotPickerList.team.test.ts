@@ -20,7 +20,7 @@ it("names each teammate's IntelliAI for its person in a picker, and the viewer's
   expect(html.match(/role="checkbox" aria-label="[^"]*"/g)?.map((match) => match.slice(match.indexOf("aria-label")))).toEqual(['aria-label="IntelliAI"', 'aria-label="IntelliAI · Ada"', 'aria-label="IntelliAI · Ben"']);
 });
 
-it("names a IntelliAI whose person is not in the list by their address", () => {
+it("names an IntelliAI whose person is not in the list by their address", () => {
   expect(teamBotName(helper("x", "dan.smith@acme.test"), team)).toBe("IntelliAI · Dan Smith");
   expect(teamBotName({ name: "Scout" }, team)).toBe("Scout");
 });

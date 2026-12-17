@@ -58,7 +58,7 @@ describe("publishing a page", () => {
     const f = setup();
     writeSite(join(f.work, "site"));
     const outcome = await f.publish({ path: "site" });
-    expect(outcome).toEqual({ status: 403, text: "Publishing a page needs a IntelliAI account. Sign in to IntelliAI in the app's Settings, then ask again." });
+    expect(outcome).toEqual({ status: 403, text: "Publishing a page needs an IntelliAI account. Sign in to IntelliAI in the app's Settings, then ask again." });
     expect(f.service.minted).toEqual([]);
     expect(f.cards).toEqual([]);
   });
@@ -81,7 +81,7 @@ describe("publishing a page", () => {
     expect(f.service.minted).toEqual([]);
     expect(f.cards).toEqual([]);
     applyIncludedPagesMessage({ type: "openmausbot:included-pages", access: null });
-    expect((await f.publish({ path: "site" })).text).toMatch(/^Publishing a page needs a IntelliAI account/u);
+    expect((await f.publish({ path: "site" })).text).toMatch(/^Publishing a page needs an IntelliAI account/u);
   });
 
   it("publishes a folder to a new link with a card showing the link and the usage, and remembers it", async () => {
@@ -636,7 +636,7 @@ describe("pages access", () => {
   });
 
   it("signs a home's request exactly as the Admin checks it", () => {
-    // The same vector is pinned in openmaus-cloud tests/cloud-pages.test.ts.
+    // The same vector is pinned in intelliai-cloud tests/cloud-pages.test.ts.
     expect(pagesHomeSignature("s".repeat(43), "cm-test-home", "1792670400", "nonce-nonce-nonce-1", '{"action":"create"}')).toBe("smys7kDYS99REKsdwsd9OaXv6pH_hP1Wajaq3KrTiVo");
   });
 });

@@ -1,5 +1,5 @@
 ---
-name: openmausbot-docs
+name: intelliai-docs
 description: "Answer how IntelliAI itself works and how to change it: settings, the data folder, approval levels, routines, engines, skills, teams, memory and self-hosting. Use when the question is about the app, not about the person's own project."
 ---
 

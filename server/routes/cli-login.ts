@@ -52,7 +52,7 @@ const pollBody = z.object({ verifier: z.string().min(32).max(128) }).strict();
 
 const digest = (value: string) => createHash("sha256").update(value).digest();
 const cleanLabel = (value: string | undefined) =>
-  (value ?? "").replace(/[\p{Cc}؜‎‏‪-‮⁦-⁩]/gu, "").trim().slice(0, 80) || "openmausbot CLI";
+  (value ?? "").replace(/[\p{Cc}؜‎‏‪-‮⁦-⁩]/gu, "").trim().slice(0, 80) || "intelliai CLI";
 
 /** Eight symbols from the pairing alphabet, `ABCD-EFGH`: shown in the terminal and on the card, never typed. */
 function matchingCode(): string {
@@ -88,7 +88,7 @@ export function createCliLogin(deps: CliLoginDeps) {
 
   async function start(req: IncomingMessage, res: ServerResponse): Promise<void> {
     if (!/^application\/json\b/i.test(String(req.headers["content-type"] ?? ""))) return void json(res, 415, { error: "send the sign-in request as JSON (content-type: application/json)" });
-    if (fromBrowser(req)) return void json(res, 403, { error: "a terminal sign-in starts from the openmausbot command, not a web page" });
+    if (fromBrowser(req)) return void json(res, 403, { error: "a terminal sign-in starts from the intelliai command, not a web page" });
     const refusal = deps.refusal();
     if (refusal) return void json(res, 403, { error: refusal });
     const local = !isProxied(req) && isLoopbackHost(req.headers.host);

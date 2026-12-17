@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { createMausBotOwnChat } from "./mausbot-own-chat.ts";
+import { createIntelliAIOwnChat } from "./intelliai-own-chat.ts";
 
 const key = (email: string) => `key:${email}`;
 function world(starters: Record<string, string> = {}) {
   const moved: string[] = [];
   const bots = [
-    { id: "maus-mira", threadId: "t-mira", defaultBot: { person: "Mira@Acme.test" } },
-    { id: "maus-place", threadId: "t-place", defaultBot: {} },
+    { id: "intelliai-mira", threadId: "t-mira", defaultBot: { person: "Mira@Acme.test" } },
+    { id: "intelliai-place", threadId: "t-place", defaultBot: {} },
     { id: "sales", threadId: "t-sales" },
   ];
-  const own = createMausBotOwnChat({
+  const own = createIntelliAIOwnChat({
     bots: () => bots,
     starters: { get: (threadId) => starters[threadId], set: (threadId, person) => { starters[threadId] = person; } },
     personKey: key,
@@ -24,7 +24,7 @@ describe("a member's own IntelliAI's main chat", () => {
     const w = world();
     expect(await w.own.claimAll()).toBe(1);
     expect(w.starters).toEqual({ "t-mira": "key:mira@acme.test" });
-    expect(w.moved).toEqual(["maus-mira -> maus-mira--member-key:mira@acme.test (key:mira@acme.test)"]);
+    expect(w.moved).toEqual(["intelliai-mira -> intelliai-mira--member-key:mira@acme.test (key:mira@acme.test)"]);
   });
 
   it("is marked theirs before anything waits on the notes", () => {

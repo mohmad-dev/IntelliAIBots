@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 import { CLOUD_PLAN_URL, withSource } from "@/lib/app-links";
 
 export type WhatsNewSlide = "pro" | "team";
-/** Who the account is to MausBot Cloud: no plan, a plan of its own, in a team, or something else (being bought, needing
+/** Who the account is to IntelliAI Cloud: no plan, a plan of its own, in a team, or something else (being bought, needing
  * attention, not checked). Null until the sign-in is restored and checked. */
 export type WhatsNewAudience = "none" | "own" | "team" | "other";
 

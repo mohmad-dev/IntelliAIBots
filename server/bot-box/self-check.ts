@@ -48,7 +48,7 @@ export interface SelfCheckResult extends BoxChecks {
   error?: string;
 }
 
-const MARKER_PREFIX = "OPENMAUSBOT-BOX-CANARY-";
+const MARKER_PREFIX = "INTELLIAI-BOX-CANARY-";
 
 /** The host's own path out through the gate socket: whether the public internet answers at all. */
 function hostConnect(socketPath: string, target: string): Promise<string> {
@@ -142,7 +142,7 @@ export async function runBoxSelfCheck(options: SelfCheckOptions): Promise<SelfCh
       PATH: [engineBin, process.env.PATH].filter(Boolean).join(delimiter), HOME: home, LANG: process.env.LANG, TMPDIR: "/tmp",
       // What must not get in: a control-plane secret, a workspace credential, an operator's own setting, the CLI's
       // session token and an unlisted name, each holding the marker.
-      OMB_CLOUD_BOOTSTRAP_SECRET: marker, COMPOSIO_API_KEY: marker, OMB_SIGNIN_SMTP_URL: `smtp://user:${marker}@mail.invalid`, OPENMAUSBOT_TOKEN: marker, SOME_OTHER_SECRET: marker,
+      OMB_CLOUD_BOOTSTRAP_SECRET: marker, COMPOSIO_API_KEY: marker, OMB_SIGNIN_SMTP_URL: `smtp://user:${marker}@mail.invalid`, INTELLIAI_TOKEN: marker, SOME_OTHER_SECRET: marker,
       // The real-looking key the broker takes over; its upstream is the fixture server, which answers 200 only to the real key.
       ...(credentials ? { ANTHROPIC_API_KEY: brokerKey, ANTHROPIC_BASE_URL: `http://127.0.0.1:${serverPort}/v1` } : {}),
     },

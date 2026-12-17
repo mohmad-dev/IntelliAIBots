@@ -149,8 +149,8 @@ describe("phones through IntelliAI Relay on a server", () => {
     const base = { dataDir: dir, sessions, handle: () => {}, serverName: () => "VPS", publicOrigin: () => null, version: "0.1.152", log: (line: string) => logs.push(line) };
     expect(startPhoneRelay({ ...base, env: {}, refusal: null })).toBeNull();
     expect(startPhoneRelay({ ...base, env: { OMB_PHONE_RELAY: "true" }, refusal: null })).toBeNull();
-    expect(startPhoneRelay({ ...base, env: { OMB_PHONE_RELAY: "1" }, refusal: "a IntelliAI Cloud home" })).toBeNull();
-    expect(logs).toEqual(["phone relay: off on a IntelliAI Cloud home"]);
+    expect(startPhoneRelay({ ...base, env: { OMB_PHONE_RELAY: "1" }, refusal: "an IntelliAI Cloud home" })).toBeNull();
+    expect(logs).toEqual(["phone relay: off on an IntelliAI Cloud home"]);
     expect(() => statSync(join(dir, PHONE_RELAY_KEY_FILE))).toThrow();
   });
 
@@ -287,9 +287,9 @@ describe("phones through IntelliAI Relay on a server", () => {
   it("names the server's public HTTPS address for a phone without the encrypted connection", async () => {
     const server = await startServer();
     await connected(server);
-    const link = new URL(server.phoneRelay.invite(server.sessions.openPairing().credential, "VPS", "https://maus.example.com")!);
-    expect(link.searchParams.get("address")).toBe("maus.example.com:443");
-    expect(JSON.parse(fromB64u(link.searchParams.get("endpoints")!)!.toString("utf8"))).toEqual([{ url: "https://maus.example.com", kind: "hosted", priority: 0 }]);
+    const link = new URL(server.phoneRelay.invite(server.sessions.openPairing().credential, "VPS", "https://intelliai.example.com")!);
+    expect(link.searchParams.get("address")).toBe("intelliai.example.com:443");
+    expect(JSON.parse(fromB64u(link.searchParams.get("endpoints")!)!.toString("utf8"))).toEqual([{ url: "https://intelliai.example.com", kind: "hosted", priority: 0 }]);
     expect(new URL(server.phoneRelay.invite(server.sessions.openPairing().credential, "VPS", "http://localhost:8080")!).searchParams.get("address")).toBe("relay-only.invalid:443");
   });
 
@@ -302,7 +302,7 @@ describe("phones through IntelliAI Relay on a server", () => {
     expect(tunnelHolder({}, dir)).toBeNull();
     expect(tunnelHolder({ OMB_SERVES_TUNNEL: "1", OMB_TUNNEL_SOCKET: join(dir, "t.sock") }, dir)).toBe("this server runs with --tunnel");
     // Docker's Caddy reaches the server over a socket too: that is no tunnel.
-    expect(tunnelHolder({ OMB_TUNNEL_SOCKET: "/run/openmausbot/http.sock" }, dir)).toBeNull();
+    expect(tunnelHolder({ OMB_TUNNEL_SOCKET: "/run/intelliai/http.sock" }, dir)).toBeNull();
     expect(tunnelHolder({ OMB_INSTALLATION_CREDENTIAL: "omb_install_y" }, dir)).toMatch(/^OMB_INSTALLATION_CREDENTIAL is set/);
     writeFileSync(account, JSON.stringify({ companionInstallationCredential: "omb_install_x", managedCompanionEndpointUrl: "https://c-0123456789abcdef0123456789abcdef.openmausbot.com" }));
     expect(tunnelHolder({}, dir)).toMatch(/holds a tunnel address/);

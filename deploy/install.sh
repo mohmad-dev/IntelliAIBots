@@ -2,10 +2,10 @@
 # IntelliAI on a server of your own: checks the server, then installs the IntelliAI server with HTTPS on your domain.
 # Running it again repairs or updates the install and never touches your data.
 #
-#   curl -fsSL https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
-#   ... | sudo sh -s -- --check --domain maus.example.com    only checks the server; changes nothing
+#   curl -fsSL https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/deploy/install.sh | sudo sh -s -- --domain intelliai.example.com
+#   ... | sudo sh -s -- --check --domain intelliai.example.com    only checks the server; changes nothing
 #   ... | sudo sh -s -- --uninstall                          stops the server; keeps your data
-#   ... | sudo sh -s -- --domain maus.example.com <code>     also connects the server to IntelliAI with a one-time code
+#   ... | sudo sh -s -- --domain intelliai.example.com <code>     also connects the server to IntelliAI with a one-time code
 #
 # Nothing runs until the last line calls main, so a download that is cut off part-way runs nothing. It sends no
 # telemetry. The addresses it contacts are the ones the checks name: the image registries, Let's Encrypt, GitHub's
@@ -14,10 +14,10 @@ set -eu
 
 settings() {
   SYSROOT="${OMB_INSTALL_SYSROOT:-}"
-  INSTALL_DIR="${OMB_INSTALL_DIR:-/opt/openmausbot}"
+  INSTALL_DIR="${OMB_INSTALL_DIR:-/opt/intelliai}"
   IMAGE_REPO=waelboussaa/intelliai
   RELEASES_URL=https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest
-  ADMIN_URL="${MAUSBOT_ADMIN_URL:-}"
+  ADMIN_URL="${INTELLIAI_ADMIN_URL:-}"
   SCRIPT_URL=https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/deploy/install.sh
   # Where the files this installer places come from: this repository at the tag of the version it installs, and at
   # main when that tag does not have them. OMB_INSTALL_SOURCE names one copy to use instead (https://… or file:///…).
@@ -31,7 +31,7 @@ settings() {
   SANDBOX_WARN_ONLY="keyring-denied hostname-private cpu-list-readable fly-api-hidden egress-public-allowed"
   SECCOMP=seccomp-omb-home.json
   APPARMOR_PROFILE=omb-home-narrow
-  PROJECT=openmausbot
+  PROJECT=intelliai
   MIN_DOCKER=24
   MIN_CPUS=2
   MIN_MEMORY_MB=3500
@@ -72,14 +72,14 @@ command_line() { # what to run again, as the person ran it
 }
 
 usage() {
-  say "Usage: $(command_line '--domain maus.example.com')"
-  say "       $(command_line '--check --domain maus.example.com')   only checks this server; changes nothing"
+  say "Usage: $(command_line '--domain intelliai.example.com')"
+  say "       $(command_line '--check --domain intelliai.example.com')   only checks this server; changes nothing"
   say "       $(command_line '--uninstall')                        stops the server; keeps your data"
   say ""
   say "  --domain NAME      the name people will open, already pointing at this server"
   say "  --email ADDRESS    the first admin's email, so they can sign in with an emailed code"
   say "  --install-docker   install Docker with Docker's official script when it is missing, without asking"
-  say "  --dir PATH         where the install lives (default /opt/openmausbot)"
+  say "  --dir PATH         where the install lives (default /opt/intelliai)"
   say "  --no-sandbox       do not prepare this server for the bots' sandbox (only for a server you alone sign in to)"
   say "  <code>             the one-time code IntelliAI shows, to also connect this server to IntelliAI"
 }
@@ -115,9 +115,9 @@ parse() {
   DOMAIN=$(printf '%s' "$DOMAIN" | tr '[:upper:]' '[:lower:]')
   case "$DOMAIN" in
     "") ;;
-    *[!a-z0-9.-]* | .* | *. | -* | *..*) fail "$DOMAIN is not a domain name. Give the name alone, like maus.example.com, without https:// or a path." ;;
+    *[!a-z0-9.-]* | .* | *. | -* | *..*) fail "$DOMAIN is not a domain name. Give the name alone, like intelliai.example.com, without https:// or a path." ;;
     *.*) ;;
-    *) fail "$DOMAIN is not a full domain name. Give a name like maus.example.com." ;;
+    *) fail "$DOMAIN is not a full domain name. Give a name like intelliai.example.com." ;;
   esac
   case "$EMAIL" in
     "") ;;
@@ -130,7 +130,7 @@ parse() {
   esac
   case "$INSTALL_DIR" in
     /?*) ;;
-    *) fail "--dir needs a full path, like /opt/openmausbot." ;;
+    *) fail "--dir needs a full path, like /opt/intelliai." ;;
   esac
   case "$INSTALL_DIR" in
     *[!A-Za-z0-9/._-]*) fail "--dir may hold only letters, digits, / . _ and -." ;;
@@ -401,7 +401,7 @@ check_userns() {
   max=$(cat "$SYSROOT/proc/sys/user/max_user_namespaces" 2>/dev/null || echo 1)
   clone=$(cat "$SYSROOT/proc/sys/kernel/unprivileged_userns_clone" 2>/dev/null || echo 1)
   if [ "$max" = 0 ] || [ "$clone" != 1 ]; then
-    fix "This server switches off user namespaces, which the bots' sandbox needs. Run: printf 'user.max_user_namespaces=63000\\nkernel.unprivileged_userns_clone=1\\n' | sudo tee /etc/sysctl.d/90-mausbot.conf && sudo sysctl --system  and then run this again."
+    fix "This server switches off user namespaces, which the bots' sandbox needs. Run: printf 'user.max_user_namespaces=63000\\nkernel.unprivileged_userns_clone=1\\n' | sudo tee /etc/sysctl.d/90-intelliai.conf && sudo sysctl --system  and then run this again."
   else
     ok "user namespaces: on"
   fi
@@ -634,7 +634,7 @@ write_compose() {
 # two Unix sockets in the `edge` volume, which Caddy, in its own container, reaches it through. A request on a socket is
 # always a remote one to the server. Caddy does not share the server's network: a server that restarted on its own came
 # back in a new one, and left Caddy refusing HTTPS in the old one.
-name: openmausbot
+name: intelliai
 services:
   omb:
     image: ${OMB_IMAGE:?run the installer again}
@@ -643,16 +643,16 @@ services:
     shm_size: 512m
     volumes:
       - ./data:/data
-      - edge:/run/openmausbot
+      - edge:/run/intelliai
       # The Update server button (update-runner.sh, root's folder): the server leaves a request in the first, reads the
       # outcome in the second.
-      - /var/lib/openmausbot-update/request:/run/omb-update/request
-      - /var/lib/openmausbot-update/status:/run/omb-update/status:ro
+      - /var/lib/intelliai-update/request:/run/omb-update/request
+      - /var/lib/intelliai-update/status:/run/omb-update/status:ro
     environment:
       OMB_PORT: "8799"
       OMB_WEBHOOK_PORT: "8800"
-      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
-      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_TUNNEL_SOCKET: /run/intelliai/http.sock
+      OMB_WEBHOOK_SOCKET: /run/intelliai/hooks.sock
       OMB_WEBHOOK_PUBLIC_URL: https://${DOMAIN}
       OMB_PUBLIC_URL: https://${DOMAIN}
       OMB_SERVER_NAME: ${OMB_SERVER_NAME:-${DOMAIN}}
@@ -661,7 +661,7 @@ services:
       OMB_SIGNIN_MEMBER_EMAILS:
       OMB_SIGNIN_SMTP_URL:
       OMB_SIGNIN_SMTP_FROM:
-      # "1": phones pair by QR through IntelliAI Relay. Sign in once: docker compose exec omb openmausbot login --relay
+      # "1": phones pair by QR through IntelliAI Relay. Sign in once: docker compose exec omb intelliai login --relay
       OMB_PHONE_RELAY:
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
@@ -684,7 +684,7 @@ services:
       DOMAIN: ${DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - edge:/run/openmausbot
+      - edge:/run/intelliai
       - ./caddy/data:/data
       - ./caddy/config:/config
 
@@ -708,7 +708,7 @@ write_caddyfile() {
 	# own per-hook secrets), so it sits outside any login. The path is passed
 	# through unchanged: the receiver routes on /hooks/<id>.
 	handle /hooks/* {
-		reverse_proxy unix//run/openmausbot/hooks.sock
+		reverse_proxy unix//run/intelliai/hooks.sock
 	}
 
 	handle {
@@ -718,7 +718,7 @@ write_caddyfile() {
 		#   }
 		# and set both variables in .env (hash with `caddy hash-password`,
 		# every `$` doubled for Compose).
-		reverse_proxy unix//run/openmausbot/http.sock {
+		reverse_proxy unix//run/intelliai/http.sock {
 			# SSE: stream events as they arrive
 			flush_interval -1
 			# Compression is `encode`'s job above; the server would gzip its
@@ -870,7 +870,7 @@ prepare_sandbox() {
   fi
   say "Preparing this server for the bots' sandbox..."
   note "The sandbox's files are $SOURCE_NAME."
-  MAUSBOT_PROFILES_DIR="$INSTALL_DIR/box/profiles" sh "$INSTALL_DIR/box/prepare-host.sh" >/dev/null ||
+  INTELLIAI_PROFILES_DIR="$INSTALL_DIR/box/profiles" sh "$INSTALL_DIR/box/prepare-host.sh" >/dev/null ||
     fail "This server could not be prepared for the bots' sandbox (the reason is above). Fix that and run this again; or add --no-sandbox to install without the sandbox, on a server you alone sign in to."
   set_env COMPOSE_FILE compose.yaml:compose.box.yaml
   SANDBOX=on
@@ -1009,7 +1009,7 @@ install_server() {
 connect_server() {
   say ""
   say "Connecting this server to IntelliAI..."
-  connector_script="${MAUSBOT_CONNECTOR_INSTALLER:-}"
+  connector_script="${INTELLIAI_CONNECTOR_INSTALLER:-}"
   fetched=""
   if [ -z "$connector_script" ]; then
     fetched=$(mktemp)
@@ -1028,18 +1028,18 @@ connect_server() {
   # nothing is connected.
   status=0
   if [ "$INSTALL_DOCKER" = 1 ]; then
-    MAUSBOT_ADMIN_URL="$ADMIN_URL" MAUSBOT_INSTALL_DIR="$INSTALL_DIR" sh "$connector_script" "$CODE" --customer-run --install-docker || status=$?
+    INTELLIAI_ADMIN_URL="$ADMIN_URL" INTELLIAI_INSTALL_DIR="$INSTALL_DIR" sh "$connector_script" "$CODE" --customer-run --install-docker || status=$?
   else
-    MAUSBOT_ADMIN_URL="$ADMIN_URL" MAUSBOT_INSTALL_DIR="$INSTALL_DIR" sh "$connector_script" "$CODE" --customer-run || status=$?
+    INTELLIAI_ADMIN_URL="$ADMIN_URL" INTELLIAI_INSTALL_DIR="$INSTALL_DIR" sh "$connector_script" "$CODE" --customer-run || status=$?
   fi
   [ -z "$fetched" ] || rm -f "$fetched"
   [ "$status" = 0 ] || fail "IntelliAI is installed and running here, but connecting it did not finish (the reason is above). Nothing needs reinstalling: fix that and run this again with a new code."
 }
 
-# The first admin's one-time sign-in link, as `openmausbot pair` prints it: its code line (until when it works) and the
+# The first admin's one-time sign-in link, as `intelliai pair` prints it: its code line (until when it works) and the
 # link. Nothing when the server would not make one.
 first_admin_link() {
-  made=$(compose exec -T omb openmausbot pair --label "First admin" 2>/dev/null) || return 1
+  made=$(compose exec -T omb intelliai pair --label "First admin" 2>/dev/null) || return 1
   lines=$(printf '%s\n' "$made" | grep -E '^(Pairing code|Link) ' || true)
   case "$lines" in *"Link "*"https://$DOMAIN/pair#code="*) printf '%s\n' "$lines" | sed 's/^/  /' ;; *) return 1 ;; esac
 }
@@ -1048,7 +1048,7 @@ finish() {
   say ""
   say "IntelliAI is running at https://$DOMAIN"
   say ""
-  pair_command="cd $INSTALL_DIR && sudo docker compose exec omb openmausbot pair --label \"First admin\""
+  pair_command="cd $INSTALL_DIR && sudo docker compose exec omb intelliai pair --label \"First admin\""
   # Only to a terminal: in a log, the link would let whoever reads it sign in as the admin until it is used or expires.
   if [ -t 1 ] && link=$(first_admin_link); then
     say "To sign in as the first admin, open this one-time link in your browser. Anyone who has it can use it, once:"
@@ -1074,9 +1074,9 @@ finish() {
 }
 
 run_install() {
-  need_root "--domain ${DOMAIN:-maus.example.com}"
+  need_root "--domain ${DOMAIN:-intelliai.example.com}"
   if [ -z "$DOMAIN" ]; then DOMAIN=$(env_value DOMAIN); fi
-  [ -n "$DOMAIN" ] || fail "Say which name people will open, like this: $(command_line '--domain maus.example.com')"
+  [ -n "$DOMAIN" ] || fail "Say which name people will open, like this: $(command_line '--domain intelliai.example.com')"
   preflight
   if [ "$FAILED" != 0 ]; then
     report_docker_missing
@@ -1111,8 +1111,8 @@ run_uninstall() {
   say "Your data is kept in $INSTALL_DIR/data, your settings in $INSTALL_DIR/.env and the HTTPS certificates in $INSTALL_DIR/caddy."
   say "To start it again: $(command_line "--domain $(env_value DOMAIN)")"
   say "This command never deletes your data. To delete it yourself: sudo rm -rf $INSTALL_DIR"
-  if [ -f "$SYSROOT/etc/mausbot/$SECCOMP" ]; then
-    say "The sandbox's two profiles stay on this server: /etc/mausbot/$SECCOMP and /etc/apparmor.d/$APPARMOR_PROFILE."
+  if [ -f "$SYSROOT/etc/intelliai/$SECCOMP" ]; then
+    say "The sandbox's two profiles stay on this server: /etc/intelliai/$SECCOMP and /etc/apparmor.d/$APPARMOR_PROFILE."
   fi
   if [ -n "$(docker ps -aq --filter name=mausbot-connector 2>/dev/null || true)" ]; then
     say "This server is still connected to IntelliAI. To disconnect it, run the uninstall command IntelliAI shows for the connector."

@@ -3,7 +3,7 @@
 A template is a folder (`bot.md` or `team.md`, `skills/<name>/SKILL.md`, `avatars/<key>.<ext>`) that holds no chats,
 memory, keys or connection addresses. A bot makes one of itself when asked in chat (the header Share sends the ask); a
 department's "…" → Share makes one at once. Publish sends it to the community repository through the IntelliAI Admin;
-without a IntelliAI sign-in the card offers Save folder… and GitHub's upload page instead. Import (+ → Import…) adds one
+without an IntelliAI sign-in the card offers Save folder… and GitHub's upload page instead. Import (+ → Import…) adds one
 from a GitHub link or a folder.
 
 ## Automated checks

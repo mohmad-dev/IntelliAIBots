@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { mascotFaceInk, type MascotFaceColor } from "../../shared/bot-avatar";
 import { characterImage, colorway, CHARACTER_FACES, DOING_STATES, FACE_FOR_STATE, nextIdleBeat, type CharacterFace, type CharacterJob } from "@/lib/character";
-import type { MausColor, MausState } from "@/lib/mascot";
+import type { IntelliAIColor, IntelliAIState } from "@/lib/mascot";
 import type { CursorAvatarHandle } from "./CursorAvatar";
 
 /** The visor's outline in the pictures, on the 100-unit square the face is drawn in. */
@@ -124,8 +124,8 @@ function extras(face: CharacterFace, ink: string): ReactNode {
 }
 
 export interface CharacterAvatarProps {
-  color: MausColor;
-  state?: MausState;
+  color: IntelliAIColor;
+  state?: IntelliAIState;
   expression?: number;
   size?: number;
   faceColor?: MascotFaceColor | null;

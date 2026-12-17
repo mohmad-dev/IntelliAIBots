@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { normalizeCronSchedule } from "../shared/routine-schedule.ts";
 import type { JsonValue } from "./schema.ts";
+import { runOnSchema } from "../shared/run-on.ts";
 
 export const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 export const ROUTINE_ID = /^[A-Za-z0-9_-]{1,128}$/;
@@ -44,7 +45,7 @@ export const routineToolDefinitionSchema = z.object({
   name: z.string().max(80),
   instructions: z.string().max(20_000),
   schedule: routineToolScheduleSchema,
-  runOn: z.enum(["maus", "cloud"]).optional(),
+  runOn: runOnSchema.optional(),
   durationMinutes: z.number().optional(),
   timeoutMinutes: z.number().nullable().optional(),
   continuity: z.boolean().optional(),
@@ -174,7 +175,7 @@ export const storedDefinitionSchema = z.object({
   name: z.string().trim().min(1).max(80),
   instructions: z.string().trim().min(1).max(20_000),
   schedule: storedScheduleSchema,
-  runOn: z.enum(["maus", "cloud"]),
+  runOn: runOnSchema,
   durationMinutes: z.number().int().min(5).max(240),
   timeoutMinutes: z.number().int().min(5).max(1_440).optional(),
   continuity: z.boolean().optional(),

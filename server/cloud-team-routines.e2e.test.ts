@@ -27,7 +27,7 @@ let fx: CloudSendFixture, team: CloudTeamFixture;
 let owner = "", admin = "", bob = "", ben = "";
 let scout: Bot, ledger: Bot;
 let bobThread = "", benThread = "", fileName = "";
-let kumquat = "", quince = "", standup = "", tally = "", digest = "", justMe = "", mausbotRoutine = "";
+let kumquat = "", quince = "", standup = "", tally = "", digest = "", justMe = "", intelliaiRoutine = "";
 
 const dataDir = (...rest: string[]) => join(team.home, ".intelliai", ...rest);
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -224,12 +224,12 @@ it("a member's routine for the shared chat lands where everyone reads it, run by
     expect((await team.as(token, "GET", `/api/threads/${ran.threadId}/messages`)).status).toBe(404);
   }
   // A teammate's own IntelliAI takes no routine from anyone else, and one Bob sets up for his is his alone.
-  const bobsMausBot = (await botsOf(bob)).find((bot) => bot.name === "IntelliAI")!;
-  expect((await team.as(owner, "POST", "/api/routines", { name: "Peek", prompt: "x", botId: bobsMausBot.id, schedule: LATER })).status).toBe(404);
-  const own = await team.as(bob, "POST", "/api/routines", { name: "Bee check", prompt: "Check the bees", botId: bobsMausBot.id, schedule: LATER });
+  const bobsIntelliAI = (await botsOf(bob)).find((bot) => bot.name === "IntelliAI")!;
+  expect((await team.as(owner, "POST", "/api/routines", { name: "Peek", prompt: "x", botId: bobsIntelliAI.id, schedule: LATER })).status).toBe(404);
+  const own = await team.as(bob, "POST", "/api/routines", { name: "Bee check", prompt: "Check the bees", botId: bobsIntelliAI.id, schedule: LATER });
   expect(own.status, JSON.stringify(own.body)).toBe(201);
-  mausbotRoutine = own.body.routine.id;
-  for (const token of [admin, owner]) expect((await routinesOf(token)).routines.map((routine) => routine.id)).not.toContain(mausbotRoutine);
+  intelliaiRoutine = own.body.routine.id;
+  for (const token of [admin, owner]) expect((await routinesOf(token)).routines.map((routine) => routine.id)).not.toContain(intelliaiRoutine);
 }, hostTimeout(180_000));
 
 it("when Bob leaves, his private routines go and the shared ones he wrote are handed over and keep running", async () => {

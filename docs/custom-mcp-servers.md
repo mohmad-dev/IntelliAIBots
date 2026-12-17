@@ -422,7 +422,7 @@ computer. Each tool call it gets names the bot and conversation that made it,
 in the call's `_meta`:
 
 ```json
-{ "_meta": { "openmausbot/caller": { "botId": "…", "threadId": "…", "verified": false } } }
+{ "_meta": { "intelliai/caller": { "botId": "…", "threadId": "…", "verified": false } } }
 ```
 
 It is a hint for the server's own logs or per-bot settings, never proof of

@@ -5,22 +5,22 @@ import { describe, expect, it } from "vitest";
 import {
   BotAvatar,
   InitialsAvatar,
-  MausAvatar,
+  IntelliAIAvatar,
   resolveBotAvatarOutcome,
   type BotAvatarProps,
-  type MausAvatarProps,
+  type IntelliAIAvatarProps,
 } from "./Avatar";
 import { MASCOT_BODIES } from "../../shared/mascot-bodies";
 
-const render = (props: Partial<MausAvatarProps>) =>
-  renderToStaticMarkup(createElement(MausAvatar, { color: "green", animated: false, ...props }));
+const render = (props: Partial<IntelliAIAvatarProps>) =>
+  renderToStaticMarkup(createElement(IntelliAIAvatar, { color: "green", animated: false, ...props }));
 
 const renderBot = (bot: Partial<BotAvatarProps["bot"]>) =>
   renderToStaticMarkup(
     createElement(BotAvatar, { bot: { color: "green", ...bot }, animated: false }),
   );
 
-describe("MausAvatar body", () => {
+describe("IntelliAIAvatar body", () => {
   it("wears the IntelliAI character when no body is given", () => {
     expect(render({})).toContain('data-character="happy"');
     expect(render({})).toContain("intelliai-character/character-");
@@ -34,7 +34,7 @@ describe("MausAvatar body", () => {
   it("falls back to the cursor for an unknown body", () => {
     // SAFETY: "hexagram" is deliberately not a MascotBodyId, to exercise the runtime fallback for persisted or streamed
     // data.
-    expect(render({ bodyId: "hexagram" as MausAvatarProps["bodyId"] })).toContain("data-character=");
+    expect(render({ bodyId: "hexagram" as IntelliAIAvatarProps["bodyId"] })).toContain("data-character=");
   });
 
   it("paints the body with the per-bot gradient, never a flat black fill", () => {

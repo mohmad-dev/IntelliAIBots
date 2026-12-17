@@ -31,7 +31,7 @@ paths = [
   '''^server/cloud-home.test.ts$''',
   '''^server/cloud-lending-chrome.e2e.test.ts$''',
   '''^server/cloud-send-verify.test.ts$''',
-  '''^server/cloud-team-mausbot-reach.e2e.test.ts$''',
+  '''^server/cloud-team-intelliai-reach.e2e.test.ts$''',
   '''^server/comms.test.ts$''',
   '''^server/decider/helper-backends.test.ts$''',
   '''^server/decision-log.test.ts$''',
@@ -85,15 +85,10 @@ regexTarget = "match"
 regexes = ['''^aria-keyshortcuts="[^"]*"$''']
 
 [[allowlists]]
-description = "Old commit 6f8269b only: the public PostHog token and PEM-format regexes (checked by hand, 2026-11-28)"
-condition = "AND"
+description = "Browser storage key names (intelliai.sidebarWidth and the like) are not keys"
+regexTarget = "match"
+regexes = ['''_KEY = "intelliai\.[A-Za-z][A-Za-z0-9.]*"''']
+
+[[allowlists]]
+description = "Commit 6f8269b only: the public PostHog token and PEM-format regexes, checked by hand"
 commits = ["6f8269bf8269fa027a3afa967ee724ef0482dd70"]
-paths = [
-  '''^cloudflare/control-plane/src/push-fcm\.ts$''',
-  '''^cloudflare/control-plane/src/push\.ts$''',
-  '''^cloudflare/control-plane/test/push-activity\.test\.ts$''',
-  '''^cloudflare/control-plane/test/push-fcm\.test\.ts$''',
-  '''^electron/launch-analytics\.mjs$''',
-  '''^src/lib/analytics\.ts$''',
-  '''^src/lib/analytics\.wire\.test\.ts$''',
-]

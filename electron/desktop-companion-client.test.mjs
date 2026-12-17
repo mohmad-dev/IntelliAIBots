@@ -50,7 +50,7 @@ describe("desktop companion endpoint", () => {
     ]);
     expect(desktopCompanionRendererArguments("http://127.0.0.1:8798", access)).toEqual([
       "--omb-local-origin=http://127.0.0.1:8798",
-      "--openmausbot-remote-client",
+      "--intelliai-remote-client",
     ]);
   });
 
@@ -71,7 +71,7 @@ describe("desktop companion endpoint", () => {
     expect(normalizeDesktopCompanionEndpoint(`https://${LABEL}.mausbot.si`)).toBe(
       `https://${LABEL}.mausbot.si`,
     );
-    expect(normalizeDesktopCompanionEndpoint(` ${LABEL.toUpperCase()}.Mausbot.SI/ `)).toBe(
+    expect(normalizeDesktopCompanionEndpoint(` ${LABEL.toUpperCase()}.IntelliAI.SI/ `)).toBe(
       `https://${LABEL}.mausbot.si`,
     );
     for (const endpoint of [
@@ -90,8 +90,8 @@ describe("desktop companion endpoint", () => {
       `https://${LABEL}.mausbot.si.evil.test`,
       "https://mausbot.si",
       "mausbot.si",
-      "https://evilmausbot.si",
-      `https://${LABEL}.evilmausbot.si`,
+      "https://evilintelliai.si",
+      `https://${LABEL}.evilintelliai.si`,
       "https://www.mausbot.si",
       "https://app.mausbot.si",
       "https://accounts.openmausbot.com",

@@ -39,9 +39,9 @@ function setup(team = true) {
   people?.seen(ADA, "member");
   people?.seen(BEN, "admin");
   const audiences: Record<string, Audience> = { shared: "team", "ada-private": "member:p_ada", "ada-own": "team", room: "room:g1", "room-own": "room:g2", hidden: "team" };
-  const bots: Record<string, { defaultBot?: { person?: string } }> = { scout: {}, mausbot: { defaultBot: { person: ADA } } };
-  const threadBots: Record<string, string> = { shared: "scout", "ada-private": "scout", "ada-own": "mausbot", hidden: "scout" };
-  const groups: Record<string, { memberIds: string[] }> = { room: { memberIds: ["scout"] }, "room-own": { memberIds: ["scout", "mausbot"] } };
+  const bots: Record<string, { defaultBot?: { person?: string } }> = { scout: {}, intelliai: { defaultBot: { person: ADA } } };
+  const threadBots: Record<string, string> = { shared: "scout", "ada-private": "scout", "ada-own": "intelliai", hidden: "scout" };
+  const groups: Record<string, { memberIds: string[] }> = { room: { memberIds: ["scout"] }, "room-own": { memberIds: ["scout", "intelliai"] } };
   const sent: Array<{ to: string; frame: Record<string, unknown> }> = [];
   /** An open event stream whose writes land in `sent`. */
   const stream = (name: string, person?: SessionRecord): PresenceStream & { name: string } => ({ name, person, backpressured: false, close: () => {},

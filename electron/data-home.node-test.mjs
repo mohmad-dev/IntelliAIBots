@@ -220,7 +220,7 @@ test("every start chooses through ensureDataHome, and nothing in the app or serv
   assert.match(read("./main.mjs"), /process\.env\.OMB_DATA_DIR \|\| ensureDataHome\(app\.getPath\("home"\)\)/);
   const index = read("../server/index.ts");
   assert.ok(index.indexOf('import "./server-data-home.ts";') < index.indexOf("./config.ts"), "the server's start runs before config.ts");
-  const cli = read("../server/openmausbot.ts");
+  const cli = read("../server/intelliai.ts");
   assert.ok(cli.indexOf('import "./cli-data-home.ts";') < cli.indexOf('from "./cli.ts"'), "the CLI's start runs before cli.ts loads config.ts");
   assert.match(read("../server/data-home-start.ts"), /ensureDataHome\(home\(\)\)/);
   assert.match(read("../server/server-launcher.ts"), /process\.env\.OMB_DATA_DIR \|\| ensureDataHome\(homedir\(\)\)/);
@@ -241,7 +241,7 @@ test("Electron's profile: the pre-rename userData folder is kept where it exists
   const fresh = path.join(appData, "intelliai");
   assert.equal(LEGACY_USER_DATA_NAME, "openmausbot");
   assert.equal(legacyUserDataDir({ appData, current: fresh }), null, "no old profile: nothing to keep");
-  const old = path.join(appData, "openmausbot");
+  const old = path.join(appData, LEGACY_USER_DATA_NAME);
   mkdirSync(old);
   for (const [name, body] of [["credentials.bin", "sealed"], ["Local State", '{"os_crypt":{"encrypted_key":"k"}}'], ["window-state.json", "{}"]]) writeFileSync(path.join(old, name), body);
   mkdirSync(path.join(old, "Local Storage", "leveldb"), { recursive: true });
@@ -273,17 +273,17 @@ function fakeStart(appData) {
 test("a pre-rename profile that is a link is used through it", () => {
   const appData = tempHome(), drive = tempHome();
   writeFileSync(path.join(drive, "credentials.bin"), "sealed");
-  symlinkSync(drive, path.join(appData, "openmausbot"), "junction");
+  symlinkSync(drive, path.join(appData, LEGACY_USER_DATA_NAME), "junction");
   const { start, did } = fakeStart(appData);
   start();
-  assert.deepEqual(did, { set: [path.join(appData, "openmausbot")], boxes: [], exits: [], logged: [] });
+  assert.deepEqual(did, { set: [path.join(appData, LEGACY_USER_DATA_NAME)], boxes: [], exits: [], logged: [] });
   assert.equal(readFileSync(path.join(did.set[0], "credentials.bin"), "utf8"), "sealed");
-  assert.deepEqual(readdirSync(appData), ["openmausbot"], "no second profile");
+  assert.deepEqual(readdirSync(appData), [LEGACY_USER_DATA_NAME], "no second profile");
 });
 
 test("a profile link whose drive is missing stops the start, with a message, and makes no profile", () => {
   const appData = tempHome(), drive = tempHome();
-  const link = path.join(appData, "openmausbot");
+  const link = path.join(appData, LEGACY_USER_DATA_NAME);
   symlinkSync(path.join(drive, "profile"), link, "junction");
   const shown = fakeStart(appData);
   shown.start();
@@ -298,11 +298,11 @@ test("a profile link whose drive is missing stops the start, with a message, and
   assert.ok(hidden.did.logged[0].includes(link));
   assert.deepEqual(hidden.did.set, []);
   assert.ok(lstatSync(link).isSymbolicLink());
-  assert.deepEqual([readdirSync(appData), readdirSync(drive)], [["openmausbot"], []]);
+  assert.deepEqual([readdirSync(appData), readdirSync(drive)], [[LEGACY_USER_DATA_NAME], []]);
 
   // A link that fails another way than "not found": one that leads to itself.
   const looped = tempHome();
-  symlinkSync(path.join(looped, "openmausbot"), path.join(looped, "openmausbot"), "junction");
+  symlinkSync(path.join(looped, LEGACY_USER_DATA_NAME), path.join(looped, LEGACY_USER_DATA_NAME), "junction");
   const loop = fakeStart(looped);
   loop.start(["IntelliAI.exe", "--omb-hidden"]);
   assert.deepEqual([loop.did.exits, loop.did.boxes, loop.did.set], [[1], [], []]);
@@ -310,10 +310,10 @@ test("a profile link whose drive is missing stops the start, with a message, and
 
 test("a plain profile folder, or none, starts as before without a message", () => {
   const plain = tempHome();
-  mkdirSync(path.join(plain, "openmausbot"));
+  mkdirSync(path.join(plain, LEGACY_USER_DATA_NAME));
   const kept = fakeStart(plain);
   kept.start();
-  assert.deepEqual(kept.did, { set: [path.join(plain, "openmausbot")], boxes: [], exits: [], logged: [] });
+  assert.deepEqual(kept.did, { set: [path.join(plain, LEGACY_USER_DATA_NAME)], boxes: [], exits: [], logged: [] });
   const fresh = fakeStart(tempHome());
   fresh.start();
   assert.deepEqual(fresh.did, { set: [], boxes: [], exits: [], logged: [] });
