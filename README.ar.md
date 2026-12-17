@@ -23,8 +23,7 @@
 
 **اللغات:** English · العربية · Français · تونسي / Tounsi (الدارجة في نسخة تجريبية، فأخبرنا بما يبدو غير مناسب).
 
-**من تطوير وائل بوسعة.**
-<!-- TODO(launch): add "تابع ما أبنيه لاحقًا: LinkedIn · TikTok · Instagram · YouTube" with Wael's links. -->
+**من تطوير وائل بوسعة.** تابع ما أبنيه لاحقًا على [LinkedIn](https://www.linkedin.com/in/waelboussaa/).
 
 إذا أفادك IntelliAI، فنجمة ⭐ على GitHub تساعد الآخرين على اكتشافه.
 
@@ -37,13 +36,15 @@
 
 ## التنزيل
 
-**[نزّل أحدث إصدار لنظام Windows](https://github.com/waelboussaa/IntelliAI/releases/latest)**: حمّل الملف `IntelliAI-<version>-setup.exe` من صفحة الإصدار.
+**لنظام Windows، طريقتان:**
+- **[احصل عليه من Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL)**: موقّع من Microsoft، يُثبَّت دون رسائل تحذير، ويحدّث نفسه بنفسه.
+- **[نزّل المثبّت](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`، أحدث إصدار). كل الإصدارات موجودة في [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAI/releases).
 
 ### رسالة «Windows protected your PC»
-المثبّت غير موقّع رقميًا حتى الآن، لذلك قد يعرض Windows SmartScreen رسالة «Windows protected your PC» وعبارة «Unknown publisher». تظهر هذه الرسالة للتطبيقات التي لا تملك شهادة توقيع مدفوعة، ولا تعني أنه عُثر على فيروس.
+المثبّت المنزَّل من GitHub غير موقّع رقميًا حتى الآن، لذلك قد يعرض Windows SmartScreen رسالة «Windows protected your PC» وعبارة «Unknown publisher». تظهر هذه الرسالة للتطبيقات التي لا تملك شهادة توقيع مدفوعة، ولا تعني أنه عُثر على فيروس.
 للمتابعة: انقر **More info** ثم **Run anyway**.
 
-**ميزة Smart App Control (في Windows 11):** إذا كانت مفعّلة، فإنها تمنع التطبيقات غير الموقّعة تمامًا، ولا يظهر خيار «Run anyway». في هذه الحالة، انتظر النسخة الموقّعة التي ستصدر قريبًا، وتابع [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAI/releases). يُرجى عدم إيقاف ميزات الأمان لتثبيت IntelliAI.
+**ميزة Smart App Control (في Windows 11):** إذا كانت مفعّلة، فإنها تمنع التطبيقات غير الموقّعة تمامًا، ولا يظهر خيار «Run anyway». في هذه الحالة، ثبّت IntelliAI من [Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL) بدلًا من ذلك. يُرجى عدم إيقاف ميزات الأمان لتثبيت IntelliAI.
 
 ### تحقّق من الملف الذي نزّلته (مستحسن)
 في كل صفحة إصدار ملف اسمه `SHA256SUMS.txt`. للتأكد من أن ملفك هو نفسه الذي نشرناه، افتح PowerShell في مجلد التنزيلات وشغّل:
@@ -51,7 +52,7 @@
 <div dir="ltr" align="left">
 
 ```powershell
-Get-FileHash IntelliAI-<version>-setup.exe -Algorithm SHA256
+Get-FileHash IntelliAI-setup.exe -Algorithm SHA256
 ```
 
 </div>
@@ -70,7 +71,7 @@ Get-FileHash IntelliAI-<version>-setup.exe -Algorithm SHA256
 ## البدء السريع
 
 1. **ثبّت أداة الذكاء الاصطناعي:** ثبّت [Claude Code](https://claude.com/claude-code) أو [Codex](https://github.com/openai/codex) وسجّل الدخول إليها. يستخدم IntelliAI الأداة الموجودة على حاسوبك.
-2. **ثبّت IntelliAI:** شغّل المثبّت (انظر ملاحظة SmartScreen أعلاه).
+2. **ثبّت IntelliAI:** من Microsoft Store، أو شغّل المثبّت (انظر ملاحظة SmartScreen أعلاه).
 3. **اختر لغتك:** English أو العربية أو تونسي أو Tounsi أو Français.
 4. **الربط:** يكتشف IntelliAI أداتك تلقائيًا، وإن لم يجدها يطلب منك ربطها.
 5. **أنشئ بوتك الأول:** امنحه اسمًا ودورًا، ثم أرسل إليه رسالة.
@@ -94,9 +95,15 @@ Get-FileHash IntelliAI-<version>-setup.exe -Algorithm SHA256
 
 تستخدم العربية والدارجة اتجاه الكتابة من اليمين إلى اليسار. **نرحّب بالترجمات:** إذا بدت لك كلمة غير مناسبة في لغتك، فافتح issue أو pull request.
 
-## المساهمة
+## المجتمع
 
-نرحّب ببلاغات الأخطاء والترجمات والشيفرة. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md) قبل أن تفتح pull request. أبلغ عن المشكلات الأمنية بشكل خاص، كما هو موضّح في [SECURITY.md](SECURITY.md).
+نبني IntelliAI بشكل مفتوح، ونريد أن نبنيه معك.
+
+- **سؤال أو فكرة أو شيء صنعته به:** افتح موضوعًا في [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
+- **شيء لا يعمل:** [افتح issue](https://github.com/waelboussaa/IntelliAI/issues/new/choose).
+- **تريد المساعدة؟** نرحّب ببلاغات الأخطاء والترجمات والشيفرة. إن كانت هذه أول مساهمة لك، فابدأ بـ [good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22)، واقرأ [CONTRIBUTING.md](CONTRIBUTING.md) قبل أن تفتح pull request.
+
+أبلغ عن المشكلات الأمنية بشكل خاص، كما هو موضّح في [SECURITY.md](SECURITY.md).
 
 ## إخلاء المسؤولية
 
