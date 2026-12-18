@@ -187,7 +187,7 @@ as it is; the Store package is a second, separate download.
    programs and controls the computer for the person's own bots.
 
 The listing's privacy policy is `site/public/privacy/index.html`, live at
-<https://intelliai-bots.waelboussaa-tn.workers.dev/privacy/>; publish a change with
+<https://getintelliai.com/privacy/>; publish a change with
 `npx wrangler deploy` from `site/`.
 
 A Store install never updates itself from GitHub (`process.windowsStore` turns the updater off);
