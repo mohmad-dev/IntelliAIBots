@@ -5,9 +5,9 @@ This file tells you how to get a working dev setup, what the codebase expects fr
 makes a PR easy to merge. Read it once before opening anything.
 
 New here? Pick an issue labelled
-[good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22),
+[good first issue](https://github.com/waelboussaa/IntelliAIBots/issues?q=is%3Aopen+label%3A%22good+first+issue%22),
 and comment on it so nobody else starts the same work. Questions about the code or an idea you want to
-try first go to [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
+try first go to [Discussions](https://github.com/waelboussaa/IntelliAIBots/discussions).
 
 ## Ground rules
 
@@ -28,7 +28,7 @@ and logged in. Windows is the primary release platform and Ubuntu 24.04 x64 is t
 the harness server itself is portable Node and the test suite runs on Windows, Linux, and macOS.
 
 ```sh
-git clone https://github.com/waelboussaa/IntelliAI && cd IntelliAI
+git clone https://github.com/waelboussaa/IntelliAIBots && cd IntelliAIBots
 pnpm install
 
 pnpm dev:server    # harness server → 127.0.0.1:8799
@@ -339,7 +339,7 @@ commit used as the comparison base, the head branch, and the checks run after th
 Fork maintainers own the binaries and update channels they publish. Before distributing a fork,
 review the application name and identifiers, signing configuration, update metadata, and every
 `electron-builder` publish target. Never upload fork artifacts or update metadata to the official
-IntelliAI release repository (`waelboussaa/IntelliAI`), and never change the publish target in a feature PR unless
+IntelliAI release repository (`waelboussaa/IntelliAIBots`), and never change the publish target in a feature PR unless
 that release migration was explicitly agreed with the maintainer.
 
 An upstream PR should contain only the portable product change. Keep local build paths, account

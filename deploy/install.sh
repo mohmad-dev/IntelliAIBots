@@ -2,7 +2,7 @@
 # IntelliAI on a server of your own: checks the server, then installs the IntelliAI server with HTTPS on your domain.
 # Running it again repairs or updates the install and never touches your data.
 #
-#   curl -fsSL https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/deploy/install.sh | sudo sh -s -- --domain intelliai.example.com
+#   curl -fsSL https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/main/deploy/install.sh | sudo sh -s -- --domain intelliai.example.com
 #   ... | sudo sh -s -- --check --domain intelliai.example.com    only checks the server; changes nothing
 #   ... | sudo sh -s -- --uninstall                          stops the server; keeps your data
 #   ... | sudo sh -s -- --domain intelliai.example.com <code>     also connects the server to IntelliAI with a one-time code
@@ -16,12 +16,12 @@ settings() {
   SYSROOT="${OMB_INSTALL_SYSROOT:-}"
   INSTALL_DIR="${OMB_INSTALL_DIR:-/opt/intelliai}"
   IMAGE_REPO=waelboussaa/intelliai
-  RELEASES_URL=https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest
+  RELEASES_URL=https://api.github.com/repos/waelboussaa/IntelliAIBots/releases/latest
   ADMIN_URL="${INTELLIAI_ADMIN_URL:-}"
-  SCRIPT_URL=https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/deploy/install.sh
+  SCRIPT_URL=https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/main/deploy/install.sh
   # Where the files this installer places come from: this repository at the tag of the version it installs, and at
   # main when that tag does not have them. OMB_INSTALL_SOURCE names one copy to use instead (https://… or file:///…).
-  REPOSITORY_FILES=https://raw.githubusercontent.com/waelboussaa/IntelliAI
+  REPOSITORY_FILES=https://raw.githubusercontent.com/waelboussaa/IntelliAIBots
   SOURCE_ASKED="${OMB_INSTALL_SOURCE:-}"
   SOURCE=""
   SOURCE_NAME=""

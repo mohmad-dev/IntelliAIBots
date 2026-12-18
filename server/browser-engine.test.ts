@@ -647,7 +647,7 @@ describe("finding the browser engine", () => {
     expect(asset).toEqual({
       target: "win32-x64", version: "0.36.0-omb.2",
       asset: "agent-browser-win32-x64-0.36.0-omb.2.exe",
-      url: "https://github.com/waelboussaa/IntelliAI/releases/download/browser-engine-v0.36.0-omb.2/agent-browser-win32-x64-0.36.0-omb.2.exe",
+      url: "https://github.com/waelboussaa/IntelliAIBots/releases/download/browser-engine-v0.36.0-omb.2/agent-browser-win32-x64-0.36.0-omb.2.exe",
       bytes: 13801984, sha256: "7de40f74cc9b5df28506cd0549026a29403387a57628b856be96ccb033d6dda4",
     });
     expect(agentBrowserReleaseVersion(asset)).toBe("0.36.0-omb.2");

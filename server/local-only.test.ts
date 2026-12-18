@@ -30,12 +30,12 @@ describe("the local-only edition", () => {
   });
 
   it("checks for updates, the model list and announcements on IntelliAI's own repository only", () => {
-    expect(INTELLIAI_REPOSITORY).toBe("waelboussaa/IntelliAI");
-    expect(LATEST_RELEASE_URL).toBe("https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest");
-    expect(STABLE_CHANNEL_URL).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAI/channels/stable.json");
-    expect(MODEL_MANIFEST_URL).toBe("https://github.com/waelboussaa/IntelliAI/releases/latest/download/model-manifest.json");
-    expect(ANNOUNCEMENTS_URL).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/announcements/announcements.json");
-    expect(ANNOUNCEMENT_IMAGE_PREFIX).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAI/main/announcements/");
+    expect(INTELLIAI_REPOSITORY).toBe("waelboussaa/IntelliAIBots");
+    expect(LATEST_RELEASE_URL).toBe("https://api.github.com/repos/waelboussaa/IntelliAIBots/releases/latest");
+    expect(STABLE_CHANNEL_URL).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/channels/stable.json");
+    expect(MODEL_MANIFEST_URL).toBe("https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/model-manifest.json");
+    expect(ANNOUNCEMENTS_URL).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/main/announcements/announcements.json");
+    expect(ANNOUNCEMENT_IMAGE_PREFIX).toBe("https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/main/announcements/");
     for (const url of [LATEST_RELEASE_URL, STABLE_CHANNEL_URL, MODEL_MANIFEST_URL, ANNOUNCEMENTS_URL]) expect(url).not.toMatch(/milind-soni|OpenMausBot/i);
     expect(CLOCK_REFERENCE_ORIGIN).toBe("https://api.github.com");
   });

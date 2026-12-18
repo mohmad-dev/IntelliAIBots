@@ -26,6 +26,6 @@ test("blocks upstream hosts and their subdomains only", () => {
 
 test("URL helper", () => {
   assert.equal(isBlockedUpstreamUrl("https://www.openmausbot.com/pricing"), true);
-  assert.equal(isBlockedUpstreamUrl(new URL("https://github.com/waelboussaa/IntelliAI")), false);
+  assert.equal(isBlockedUpstreamUrl(new URL("https://github.com/waelboussaa/IntelliAIBots")), false);
   assert.equal(isBlockedUpstreamUrl("not a url"), false);
 });

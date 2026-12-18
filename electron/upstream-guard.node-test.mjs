@@ -29,10 +29,10 @@ test("fetch refuses blocked hosts and passes every other host through", async ()
     await assert.rejects(target.fetch(url), (error) => error.code === UPSTREAM_BLOCKED_CODE);
   }
   await assert.rejects(target.fetch(new Request("https://accounts.openmausbot.com/v1/x")), (error) => error.code === UPSTREAM_BLOCKED_CODE);
-  for (const url of ["https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest", "https://api.anthropic.com/v1/messages", "http://127.0.0.1:1234/api", "https://example.com/"]) {
+  for (const url of ["https://api.github.com/repos/waelboussaa/IntelliAIBots/releases/latest", "https://api.anthropic.com/v1/messages", "http://127.0.0.1:1234/api", "https://example.com/"]) {
     assert.equal(await (await target.fetch(url)).text(), "ok");
   }
-  assert.deepEqual(seen, ["https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest", "https://api.anthropic.com/v1/messages", "http://127.0.0.1:1234/api", "https://example.com/"]);
+  assert.deepEqual(seen, ["https://api.github.com/repos/waelboussaa/IntelliAIBots/releases/latest", "https://api.anthropic.com/v1/messages", "http://127.0.0.1:1234/api", "https://example.com/"]);
 });
 
 test("http and https requests to blocked hosts fail with an error event, without a connection", async () => {

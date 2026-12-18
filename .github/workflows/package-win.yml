@@ -104,7 +104,7 @@ jobs:
           [ -f "$res/app-update.yml" ] || { echo "::error::missing $res/app-update.yml"; fail=1; }
           if [ -f "$res/app-update.yml" ]; then
             grep -Eq '^owner: waelboussaa$' "$res/app-update.yml" || { echo "::error::app-update.yml does not point at waelboussaa"; fail=1; }
-            grep -Eq '^repo: IntelliAI$' "$res/app-update.yml" || { echo "::error::app-update.yml does not point at IntelliAI"; fail=1; }
+            grep -Eq '^repo: IntelliAIBots$' "$res/app-update.yml" || { echo "::error::app-update.yml does not point at IntelliAI"; fail=1; }
           fi
           echo "--- app-update.yml ---"; cat "$res/app-update.yml" 2>/dev/null || true
           exit $fail

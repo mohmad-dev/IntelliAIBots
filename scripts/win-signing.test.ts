@@ -121,7 +121,7 @@ describe("the signing switch", () => {
     const config = await getConfig(ROOT, null, overlay == null ? null : structuredClone(overlay));
     await expect(validateConfiguration(config, { isEnabled: false, add() {} })).resolves.toBeUndefined();
     // the feed still points at this repository, and carries the publisher names only when signed
-    expect(config.publish).toEqual([{ provider: "github", owner: "waelboussaa", repo: "IntelliAI", ...(overlay ? { publisherName: ["IntelliAI SARL"] } : {}) }]);
+    expect(config.publish).toEqual([{ provider: "github", owner: "waelboussaa", repo: "IntelliAIBots", ...(overlay ? { publisherName: ["IntelliAI SARL"] } : {}) }]);
     expect(config.win.extraResources).toEqual(builderYml.win.extraResources);
     expect(config.win.verifyUpdateCodeSignature).toBeUndefined();
     if (mode === "off") expect(JSON.stringify(config.win)).not.toMatch(/azureSignOptions|signtoolOptions|publisherName/);
@@ -216,7 +216,7 @@ describe("the previous-release gate", () => {
 
 describe("updates for already-installed apps", () => {
   it("reads the publisher names an install will demand from its app-update.yml", () => {
-    expect(appUpdatePublisherNames("owner: waelboussaa\nrepo: IntelliAI\nprovider: github\n")).toBeNull();
+    expect(appUpdatePublisherNames("owner: waelboussaa\nrepo: IntelliAIBots\nprovider: github\n")).toBeNull();
     expect(appUpdatePublisherNames("provider: github\npublisherName:\n  - IntelliAI SARL\n")).toEqual(["IntelliAI SARL"]);
     expect(appUpdatePublisherNames("provider: github\npublisherName: IntelliAI SARL\n")).toEqual(["IntelliAI SARL"]);
   });

@@ -310,7 +310,7 @@ describe("IntelliAI's own source only", () => {
     await subject.manifest.refresh({ force: true });
     expect(subject.manifest.current().engines.claude!.models[0]!.id).toBe("release-model");
     expect(subject.manifest.lastOutcome()).toMatchObject({ result: "updated", source: "download" });
-    expect(asked[0]).toBe("https://github.com/waelboussaa/IntelliAI/releases/latest/download/model-manifest.json");
+    expect(asked[0]).toBe("https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/model-manifest.json");
     for (const url of asked) {
       expect(MANIFEST_HOSTS).toContain(new URL(url).hostname);
       expect(url).not.toMatch(/milind-soni|openmausbot|mausbot|raw\.githubusercontent\.com/i);

@@ -1,6 +1,6 @@
 import { HELP_PAGE_URL } from "../../shared/help-page";
 
-export const APP_REPOSITORY = "https://github.com/waelboussaa/IntelliAI";
+export const APP_REPOSITORY = "https://github.com/waelboussaa/IntelliAIBots";
 /** Whether anyone can open the repository. While it is private every link into it is a 404, so the app shows none. */
 export const REPOSITORY_PUBLIC: boolean = false;
 export { HELP_PAGE_URL };

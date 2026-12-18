@@ -16,7 +16,7 @@ protocols:
 publish:
   - provider: github
     owner: waelboussaa
-    repo: IntelliAI
+    repo: IntelliAIBots
 
 directories:
   buildResources: build
