@@ -38,7 +38,7 @@
 
 **لنظام Windows، طريقتان:**
 - **[احصل عليه من Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL)**: موقّع من Microsoft، يُثبَّت دون رسائل تحذير، ويحدّث نفسه بنفسه.
-- **[نزّل المثبّت](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`، أحدث إصدار). كل الإصدارات موجودة في [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAI/releases).
+- **[نزّل المثبّت](https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`، أحدث إصدار). كل الإصدارات موجودة في [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAIBots/releases).
 
 ### رسالة «Windows protected your PC»
 المثبّت المنزَّل من GitHub غير موقّع رقميًا حتى الآن، لذلك قد يعرض Windows SmartScreen رسالة «Windows protected your PC» وعبارة «Unknown publisher». تظهر هذه الرسالة للتطبيقات التي لا تملك شهادة توقيع مدفوعة، ولا تعني أنه عُثر على فيروس.
@@ -60,7 +60,7 @@ Get-FileHash IntelliAI-setup.exe -Algorithm SHA256
 قارن الرمز الطويل الذي يظهر بالسطر الخاص بالملف نفسه في `SHA256SUMS.txt`. إذا تطابقا، فالملف سليم. وإذا لم يتطابقا، فاحذف الملف ولا تشغّله.
 
 ### Linux (نسخة تجريبية)
-نسخة Linux (64 بت) متوفرة كنسخة تجريبية: من [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAI/releases) نزّل ملف `.deb` (لـ Ubuntu وDebian) أو ملف `.AppImage`. لتثبيت ملف `.deb`، افتح الطرفية في مجلد التنزيلات وشغّل `sudo apt install ./<file>.deb`. إذا لم يعمل شيء كما يجب، أخبرنا بفتح issue. نظام macOS غير مدعوم.
+نسخة Linux (64 بت) متوفرة كنسخة تجريبية: من [صفحة الإصدارات](https://github.com/waelboussaa/IntelliAIBots/releases) نزّل ملف `.deb` (لـ Ubuntu وDebian) أو ملف `.AppImage`. لتثبيت ملف `.deb`، افتح الطرفية في مجلد التنزيلات وشغّل `sudo apt install ./<file>.deb`. إذا لم يعمل شيء كما يجب، أخبرنا بفتح issue. نظام macOS غير مدعوم.
 
 ## ما تحتاج إليه
 
@@ -99,9 +99,9 @@ Get-FileHash IntelliAI-setup.exe -Algorithm SHA256
 
 نبني IntelliAI بشكل مفتوح، ونريد أن نبنيه معك.
 
-- **سؤال أو فكرة أو شيء صنعته به:** افتح موضوعًا في [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
-- **شيء لا يعمل:** [افتح issue](https://github.com/waelboussaa/IntelliAI/issues/new/choose).
-- **تريد المساعدة؟** نرحّب ببلاغات الأخطاء والترجمات والشيفرة. إن كانت هذه أول مساهمة لك، فابدأ بـ [good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22)، واقرأ [CONTRIBUTING.md](CONTRIBUTING.md) قبل أن تفتح pull request.
+- **سؤال أو فكرة أو شيء صنعته به:** افتح موضوعًا في [Discussions](https://github.com/waelboussaa/IntelliAIBots/discussions).
+- **شيء لا يعمل:** [افتح issue](https://github.com/waelboussaa/IntelliAIBots/issues/new/choose).
+- **تريد المساعدة؟** نرحّب ببلاغات الأخطاء والترجمات والشيفرة. إن كانت هذه أول مساهمة لك، فابدأ بـ [good first issue](https://github.com/waelboussaa/IntelliAIBots/issues?q=is%3Aopen+label%3A%22good+first+issue%22)، واقرأ [CONTRIBUTING.md](CONTRIBUTING.md) قبل أن تفتح pull request.
 
 أبلغ عن المشكلات الأمنية بشكل خاص، كما هو موضّح في [SECURITY.md](SECURITY.md).
 

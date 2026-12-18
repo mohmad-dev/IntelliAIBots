@@ -35,7 +35,7 @@ If IntelliAI helps you, a ⭐ on GitHub helps others find it.
 
 **Windows, two ways:**
 - **[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N4FF9K7D5SL)**: signed by Microsoft, installs without warnings, and updates itself.
-- **[Download the installer](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`, the latest version). Every version is on the [releases page](https://github.com/waelboussaa/IntelliAI/releases).
+- **[Download the installer](https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/IntelliAI-setup.exe)** (`IntelliAI-setup.exe`, the latest version). Every version is on the [releases page](https://github.com/waelboussaa/IntelliAIBots/releases).
 
 ### "Windows protected your PC"
 The installer from GitHub is not code-signed yet, so Windows SmartScreen may show "Windows protected your PC" and "Unknown publisher". This warning appears for apps without a paid signing certificate; it does not mean a virus was found.
@@ -53,7 +53,7 @@ Get-FileHash IntelliAI-setup.exe -Algorithm SHA256
 Compare the long code it prints with the line for the same file in `SHA256SUMS.txt`. If they match, the file is intact. If they don't, delete the file and don't run it.
 
 ### Linux (beta)
-A Linux build (64-bit) is in beta: on the [releases page](https://github.com/waelboussaa/IntelliAI/releases), get the `.deb` (Ubuntu, Debian) or the `.AppImage`. To install the `.deb`, open a terminal in your Downloads folder and run `sudo apt install ./<file>.deb`. Please report anything that doesn't work by opening an issue. macOS isn't supported.
+A Linux build (64-bit) is in beta: on the [releases page](https://github.com/waelboussaa/IntelliAIBots/releases), get the `.deb` (Ubuntu, Debian) or the `.AppImage`. To install the `.deb`, open a terminal in your Downloads folder and run `sudo apt install ./<file>.deb`. Please report anything that doesn't work by opening an issue. macOS isn't supported.
 
 ## What you need
 
@@ -92,9 +92,9 @@ Arabic and Derja use a right-to-left layout. **Translations are welcome:** if a 
 
 IntelliAI is built in the open, and we'd like to build it with you.
 
-- **Questions, ideas, or something you made with it:** start a thread in [Discussions](https://github.com/waelboussaa/IntelliAI/discussions).
-- **Something broken:** [open an issue](https://github.com/waelboussaa/IntelliAI/issues/new/choose).
-- **Want to help?** Bug reports, translations and code are all welcome. New here? Start with a [good first issue](https://github.com/waelboussaa/IntelliAI/issues?q=is%3Aopen+label%3A%22good+first+issue%22), and read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+- **Questions, ideas, or something you made with it:** start a thread in [Discussions](https://github.com/waelboussaa/IntelliAIBots/discussions).
+- **Something broken:** [open an issue](https://github.com/waelboussaa/IntelliAIBots/issues/new/choose).
+- **Want to help?** Bug reports, translations and code are all welcome. New here? Start with a [good first issue](https://github.com/waelboussaa/IntelliAIBots/issues?q=is%3Aopen+label%3A%22good+first+issue%22), and read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
 
 Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 

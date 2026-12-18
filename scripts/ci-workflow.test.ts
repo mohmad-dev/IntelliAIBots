@@ -263,10 +263,10 @@ describe("Release", () => {
   it("checks the feed in the packaged tree, and keeps electron-builder.yml unsigned", () => {
     const verify = steps(release.jobs.windows).find((step) => step.name === "Verify the packaged tree and start the packaged server")!.run!;
     expect(verify).toContain("grep -Eq '^owner: waelboussaa$'");
-    expect(verify).toContain("grep -Eq '^repo: IntelliAI$'");
+    expect(verify).toContain("grep -Eq '^repo: IntelliAIBots$'");
     const builder = readFileSync(new URL("../electron-builder.yml", import.meta.url), "utf8");
     expect(builder).toMatch(/owner: waelboussaa/);
-    expect(builder).toMatch(/repo: IntelliAI/);
+    expect(builder).toMatch(/repo: IntelliAIBots/);
     expect(builder).not.toMatch(/^\s*publisherName:/m);
     expect(builder).toMatch(/artifactName: IntelliAI-\$\{version\}-setup\.\$\{ext\}/);
   });

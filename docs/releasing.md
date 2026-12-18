@@ -3,7 +3,7 @@
 Each IntelliAI release ships three ways, under one version number:
 
 - a Windows x64 NSIS installer on this repository's GitHub Releases. electron-builder publishes the
-  update feed for `waelboussaa/IntelliAI` (`electron-builder.yml`), so installed apps update from
+  update feed for `waelboussaa/IntelliAIBots` (`electron-builder.yml`), so installed apps update from
   the same releases;
 - Linux x64 packages (`.deb` and AppImage, beta) attached to the same GitHub release;
 - a Microsoft Store package, submitted by hand in Partner Center.
@@ -53,7 +53,7 @@ package's version is `X.Y.Z.0`: the fourth part must be 0.
    read is only a warning; a signed previous release still stops an unsigned one. Then the bundled
    browser starts with an empty home; the packaged server finds its browser and serves
    `/api/health`; the server files load as ES modules; `cloudflared` has the pinned hash and
-   version; and `app-update.yml` points at `waelboussaa/IntelliAI`.
+   version; and `app-update.yml` points at `waelboussaa/IntelliAIBots`.
 4. **Assemble** the draft:
    - the asset set is exactly `IntelliAI-X.Y.Z-setup.exe`, its `.blockmap`, `latest.yml` and the
      stable-named copy `IntelliAI-setup.exe` (for the README's `/releases/latest/download/` link);

@@ -75,7 +75,7 @@ test("local-only: every session cancels upstream hosts and nothing else", async 
     for (const url of ["https://cloud.openmausbot.com/api/cloud/desktop/session", "wss://relay3.openmausbot.com/x", "https://www.openmausbot.com/pricing", "https://a.mausbot.page/", "https://us.i.posthog.com/e/", "https://openmausbot-composio.milindsoni201.workers.dev/"]) {
       assert.equal(await request(session, url), true, url);
     }
-    for (const url of ["https://github.com/waelboussaa/IntelliAI/releases", "https://www.google.com/", "https://api.anthropic.com/v1/messages", "https://other.workers.dev/", "data:text/html,x"]) {
+    for (const url of ["https://github.com/waelboussaa/IntelliAIBots/releases", "https://www.google.com/", "https://api.anthropic.com/v1/messages", "https://other.workers.dev/", "data:text/html,x"]) {
       assert.equal(await request(session, url), false, url);
     }
   }

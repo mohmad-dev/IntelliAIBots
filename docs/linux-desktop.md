@@ -34,12 +34,12 @@ upstream issue #109.
 
 Choose one Ubuntu 24.04 x86_64 package from the latest release:
 
-- [Debian package (`IntelliAI-amd64.deb`)](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI-amd64.deb) — recommended; APT installs its desktop dependencies and configures the bundled bot browser's sandbox.
-- [Portable AppImage (`IntelliAI.AppImage`)](https://github.com/waelboussaa/IntelliAI/releases/latest/download/IntelliAI.AppImage) — does not install system files.
-- [SHA-256 checksums](https://github.com/waelboussaa/IntelliAI/releases/latest/download/SHA256SUMS-ubuntu-x64.txt)
+- [Debian package (`IntelliAI-amd64.deb`)](https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/IntelliAI-amd64.deb) — recommended; APT installs its desktop dependencies and configures the bundled bot browser's sandbox.
+- [Portable AppImage (`IntelliAI.AppImage`)](https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/IntelliAI.AppImage) — does not install system files.
+- [SHA-256 checksums](https://github.com/waelboussaa/IntelliAIBots/releases/latest/download/SHA256SUMS-ubuntu-x64.txt)
 
 Versioned packages and previous releases remain available on the
-[releases page](https://github.com/waelboussaa/IntelliAI/releases).
+[releases page](https://github.com/waelboussaa/IntelliAIBots/releases).
 
 ## Build packages
 
@@ -50,7 +50,7 @@ Requirements for building from source:
 - pnpm 10.33.0 (Corepack can install the version declared by the project)
 
 ```sh
-git clone https://github.com/waelboussaa/IntelliAI.git
+git clone https://github.com/waelboussaa/IntelliAIBots.git
 cd IntelliAI
 corepack enable
 pnpm install --frozen-lockfile

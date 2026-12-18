@@ -39,8 +39,8 @@ trap '' HUP PIPE
 
 REPO="ghcr.io/waelboussaa/intelliai"
 PINNED="^ghcr\.io/waelboussaa/intelliai@sha256:[0-9a-f]{64}$"
-STABLE_URL=${OMB_STABLE_URL:-https://raw.githubusercontent.com/waelboussaa/IntelliAI/channels/stable.json}
-NEWEST_URL=${OMB_NEWEST_URL:-https://api.github.com/repos/waelboussaa/IntelliAI/releases/latest}
+STABLE_URL=${OMB_STABLE_URL:-https://raw.githubusercontent.com/waelboussaa/IntelliAIBots/channels/stable.json}
+NEWEST_URL=${OMB_NEWEST_URL:-https://api.github.com/repos/waelboussaa/IntelliAIBots/releases/latest}
 SERVICE=${OMB_UPDATE_SERVICE:-omb}
 # A healthy server answers within seconds of starting; two minutes leaves room for a slow first start after an update,
 # and is how long the server is down before a version that never answers is rolled back. OMB_UPDATE_WAIT_S for more.

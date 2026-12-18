@@ -8,7 +8,7 @@
 export const LOCAL_ONLY = true;
 
 /** The GitHub repository IntelliAI publishes its releases and its own feeds from (electron-builder.yml `publish`). */
-export const INTELLIAI_REPOSITORY = "waelboussaa/IntelliAI";
+export const INTELLIAI_REPOSITORY = "waelboussaa/IntelliAIBots";
 /** Raw files on IntelliAI's main branch. Until the repository is public they answer 404, which every reader takes
  * quietly as "nothing published yet" and keeps its bundled copy. */
 export const INTELLIAI_RAW_MAIN = `https://raw.githubusercontent.com/${INTELLIAI_REPOSITORY}/main`;
