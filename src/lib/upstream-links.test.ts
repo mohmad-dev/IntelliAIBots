@@ -22,7 +22,7 @@ describe("links the app opens", () => {
   });
 
   it("send feedback as an email draft", () => {
-    expect(links.FEEDBACK_URL).toBe("mailto:wael@intelliaihq.com");
+    expect(links.FEEDBACK_URL).toBe("mailto:waelboussaa.tn@gmail.com");
   });
 
   it("reach the repository only behind REPOSITORY_PUBLIC, which is off", () => {

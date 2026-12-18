@@ -201,7 +201,7 @@ describe("outward links", () => {
   });
 
   it("sends Send Feedback to an email draft", () => {
-    expect(FEEDBACK_URL).toBe("mailto:wael@intelliaihq.com");
+    expect(FEEDBACK_URL).toBe("mailto:waelboussaa.tn@gmail.com");
   });
 });
 

@@ -4,7 +4,7 @@
 
 Please **do not open a public issue** for security problems.
 
-- **Email** **wael@intelliaihq.com** with the details.
+- **Email** **waelboussaa.tn@gmail.com** with the details.
 - **Or** use GitHub's private vulnerability reporting:
   <https://github.com/waelboussaa/IntelliAIBots/security/advisories/new>. The report stays visible
   only to you and the maintainers until a fix is published.
