@@ -8,7 +8,7 @@ export const DOCS_URL = HELP_PAGE_URL;
 export const HELP_CENTER_URL = HELP_PAGE_URL;
 export const APPROVAL_LEVELS_URL = HELP_PAGE_URL;
 export const PASSKEY_HELP_URL = HELP_PAGE_URL;
-export const FEEDBACK_URL = "mailto:wael@intelliaihq.com";
+export const FEEDBACK_URL = "mailto:waelboussaa.tn@gmail.com";
 export const RELEASES_URL = `${APP_REPOSITORY}/releases`;
 /** IntelliAI has no Cloud, plans or pricing page; the local-only edition hides every way in. */
 export const PRICING_URL = HELP_PAGE_URL;
